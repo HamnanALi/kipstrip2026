@@ -307,6 +307,497 @@
       font-size: 10px
     }
 
+    /* ===== Trending pass (black ink on red paper) ===== */
+    .pass.tk {
+      display: block;
+      background: none;
+      border: 0;
+      padding: 0;
+      --pp: #ef5a4e
+    }
+
+    @media screen {
+      .pass.tk {
+        background: #ef5a4e
+      }
+    }
+
+    @media print {
+      .pass.tk {
+        background: none !important;
+        --pp: #fff
+      }
+
+      .pgs>.lst {
+        break-after: page;
+        page-break-after: always
+      }
+
+      .pgs>.lst:last-child {
+        break-after: auto;
+        page-break-after: auto
+      }
+
+      #pub {
+        display: none !important
+      }
+    }
+
+    #pub {
+      display: none
+    }
+
+    body.pubmode {
+      background: #fff3d6 !important;
+      background-image: none !important
+    }
+
+    .pb .prow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px
+    }
+
+    .pb .pst {
+      border: 3px solid #000;
+      border-radius: 999px;
+      padding: 5px 15px;
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: 1.4px;
+      background: #fff;
+      color: #000
+    }
+
+    .pb .pst.ok {
+      background: #000;
+      color: #fff
+    }
+
+    .pb .pst.pt {
+      background: repeating-linear-gradient(135deg, #fff 0 5px, #ddd 5px 8px)
+    }
+
+    body.pubmode>*:not(#pub):not(#toast):not(script):not(style) {
+      display: none !important
+    }
+
+    body.pubmode #pub {
+      display: block
+    }
+
+    .pb {
+      max-width: 470px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000
+    }
+
+    .pb .pk {
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 22px;
+      box-shadow: 7px 7px 0 #000;
+      margin: 8px 0 24px;
+      overflow: hidden
+    }
+
+    .pb .phd {
+      background: #000;
+      color: #fff;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px
+    }
+
+    .pb .phd img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #fff;
+      object-fit: cover
+    }
+
+    .pb .phd b {
+      display: block;
+      font-size: 16px;
+      letter-spacing: .3px;
+      font-weight: 900
+    }
+
+    .pb .phd span {
+      font-size: 12.5px;
+      opacity: .85;
+      letter-spacing: .6px
+    }
+
+    .pb .ptape {
+      background: repeating-linear-gradient(135deg, #000 0 7px, #fff 7px 14px);
+      border-top: 3px solid #000;
+      border-bottom: 3px solid #000;
+      height: 26px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      overflow: hidden;
+      white-space: nowrap;
+      color: transparent
+    }
+
+    .pb .pbody {
+      padding: 16px
+    }
+
+    .pb .pid {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .pb .pav {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 3px solid #000;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      flex: none;
+      box-shadow: 3px 3px 0 #000
+    }
+
+    .pb h1 {
+      font-size: 21px;
+      line-height: 1.15;
+      margin: 0;
+      font-weight: 900;
+      text-transform: uppercase;
+      word-break: break-word
+    }
+
+    .pb .pid p {
+      margin: 3px 0 6px;
+      font-size: 13.5px;
+      font-weight: 700
+    }
+
+    .pb .pbadge {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      transform: rotate(-3deg)
+    }
+
+    .pb .pno {
+      margin-left: auto;
+      text-align: center;
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 5px 9px
+    }
+
+    .pb .pno small {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 2px
+    }
+
+    .pb .pno b {
+      font-size: 22px;
+      font-weight: 900
+    }
+
+    .pb .ptg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px
+    }
+
+    .pb .ptl {
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 8px 11px;
+      min-width: 0
+    }
+
+    .pb .ptl small,
+    .pb .ptrip small,
+    .pb .pm3 small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      opacity: .75
+    }
+
+    .pb .ptl b {
+      font-size: 15.5px;
+      font-weight: 900;
+      word-break: break-word
+    }
+
+    .pb .ptrip {
+      margin-top: 12px;
+      background: #000;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 13px
+    }
+
+    .pb .ptrip b {
+      font-size: 14.5px
+    }
+
+    .pb .pm3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center
+    }
+
+    .pb .pm3>div {
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 8px 4px
+    }
+
+    .pb .pm3 b {
+      font-size: 14.5px;
+      font-weight: 900
+    }
+
+    .pb .pbr {
+      height: 14px;
+      border: 3px solid #000;
+      border-radius: 8px;
+      margin: 12px 0;
+      overflow: hidden
+    }
+
+    .pb .pbr i {
+      display: block;
+      height: 100%;
+      background: repeating-linear-gradient(135deg, #000 0 5px, #fff 5px 9px)
+    }
+
+    .pb .prl>div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 2px dotted #000;
+      font-size: 13.5px
+    }
+
+    .pb .prl>div span small {
+      display: block;
+      font-size: 10.5px;
+      opacity: .7;
+      word-break: break-all
+    }
+
+    .pb .pmuted {
+      font-size: 12px;
+      opacity: .7;
+      margin: 8px 0 0
+    }
+
+    .pb .pbtn {
+      display: block;
+      width: 100%;
+      background: #000;
+      color: #fff;
+      border: 3px solid #000;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0 0 14px;
+      box-shadow: 5px 5px 0 #888;
+      cursor: pointer
+    }
+
+    .pb .pbtn.alt {
+      background: #fff;
+      color: #000;
+      box-shadow: 5px 5px 0 #000
+    }
+
+    .pb .pbtn:disabled {
+      opacity: .4;
+      box-shadow: none
+    }
+
+    .pb .pbtn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000
+    }
+
+    .ahead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px
+    }
+
+    .ahead b {
+      font-size: 20px;
+      display: block
+    }
+
+    .ahead span {
+      font-size: 12.5px;
+      color: var(--mut)
+    }
+
+    .ash {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 26px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bd)
+    }
+
+    .ash i {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--pri);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font: 800 14px system-ui;
+      font-style: normal;
+      flex: none
+    }
+
+    .ash b {
+      display: block;
+      font-size: 16.5px
+    }
+
+    .ash span {
+      font-size: 12.5px;
+      color: var(--mut)
+    }
+
+    .acap {
+      font-size: 12px;
+      color: var(--mut);
+      margin: 3px 0 10px;
+      line-height: 1.45
+    }
+
+    .adot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px
+    }
+
+    .agd {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px
+    }
+
+    .akp {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-left: 5px solid var(--pt);
+      border-radius: 14px;
+      padding: 13px 14px
+    }
+
+    .akp.k-ok {
+      border-left-color: var(--ok)
+    }
+
+    .akp.k-no {
+      border-left-color: #f59e0b
+    }
+
+    .akp .ai {
+      font-size: 24px;
+      line-height: 1
+    }
+
+    .akp small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--mut)
+    }
+
+    .akp b {
+      display: block;
+      font-size: 23px;
+      margin: 2px 0
+    }
+
+    .akp span {
+      display: block;
+      font-size: 12.5px
+    }
+
+    .akp em {
+      display: block;
+      font-style: normal;
+      font-size: 11.5px;
+      color: var(--mut);
+      margin-top: 3px
+    }
+
+    .agl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: minmax(130px, 200px) 1fr;
+      gap: 8px 16px;
+      font-size: 13px
+    }
+
+    .agl dt {
+      font-weight: 700
+    }
+
+    .agl dd {
+      margin: 0;
+      color: var(--mut)
+    }
+
+    @media (max-width:560px) {
+      .agl {
+        grid-template-columns: 1fr;
+        gap: 2px
+      }
+
+      .agl dd {
+        margin-bottom: 8px
+      }
+    }
+
     .btn.pri {
       background: var(--pri);
       color: #fff;
@@ -3346,6 +3837,7 @@
       <div class="devl" style="margin-top:16px">Software Developed by: Hamnan Ali</div>
     </div>
   </div>
+  <div id="pub"></div>
   <div id="modal">
     <div id="mb" style="width:100%"></div>
   </div>
@@ -3360,6 +3852,10 @@
       { id: 'lahore', root: false, years: [1], name: 'KIPS College Sheikhupura (Boys)', place: 'Lahore Road Campus', pass1: 'KIPS COLLEGE SHEIKHUPURA', pass2: 'Lahore Road · Boys Campus', list1: 'KIPS COLLEGE SHEIKHUPURA – BOYS (LAHORE ROAD CAMPUS)' }
     ];
     let CUR = CAMPUSES[0]; try { CUR = CAMPUSES.find(c => c.id == localStorage.getItem('kipsCampus')) || CAMPUSES[0] } catch (_) { }
+    /* which login (e-mail) may open which campus */
+    const ACCESS = { 'umar@kips.com': ['main'], 'trip@kips.com': ['lahore'], 'athar@kips.com': ['main', 'lahore'] };
+    let ALLOWED = CAMPUSES;
+    const allowedFor = em => (ACCESS[String(em || '').trim().toLowerCase()] || []).map(id => CAMPUSES.find(c => c.id == id)).filter(Boolean);
     const YRS = () => CUR.years, BKEY = () => 'kipsTripBackup' + (CUR.root ? '' : '_' + CUR.id);
     /* every campus keeps its own data in the same collections; other campuses' documents carry an "id~" prefix */
     function scoped(raw) {
@@ -3410,19 +3906,164 @@
       const l = PPL().filter(s => info(s.k).bus && !info(s.k).pn).sort((x, y) => info(x.k).bus - info(y.k).bus || x.s.localeCompare(y.s) || x.r.localeCompare(y.r, undefined, { numeric: true }));
       if (l.length) await Promise.all(l.map(s => put('info', s.k, { ...info(s.k), pn: ++m }, true)))
     }
+    /* ===== QR code (offline generator) ===== */
+    /* ===== Minimal QR Code generator (byte mode, error-correction level L, versions 1-40) ===== */
+    function qrEncode(text) {
+      const ECC = [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30];
+      const NB = [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25];
+      const raw = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v >= 7) r -= 36 } return r };
+      const dcw = v => Math.floor(raw(v) / 8) - ECC[v] * NB[v];
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1; for (; ver <= 40; ver++) { if (Math.ceil((4 + (ver < 10 ? 8 : 16) + bytes.length * 8) / 8) <= dcw(ver)) break }
+      if (ver > 40) throw new Error('QR too long');
+      const bits = []; const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1) };
+      put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+      const cap = dcw(ver) * 8; put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+      for (let p = 0xEC; bits.length < cap; p ^= 0xEC ^ 0x11) put(p, 8);
+      const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b) }
+      /* Reed-Solomon */
+      const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x } return z };
+      const eLen = ECC[ver], div = new Array(eLen).fill(0); div[eLen - 1] = 1;
+      for (let i = 0, root = 1; i < eLen; i++) { for (let j = 0; j < eLen; j++) { div[j] = mul(div[j], root); if (j + 1 < eLen) div[j] ^= div[j + 1] } root = mul(root, 0x02) }
+      const rs = d => { const r = new Array(eLen).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => r[i] ^= mul(c, f)) }); return r };
+      const nb = NB[ver], rawCw = Math.floor(raw(ver) / 8), nShort = nb - rawCw % nb, shortLen = Math.floor(rawCw / nb), blocks = [];
+      for (let i = 0, k = 0; i < nb; i++) { const dl = shortLen - eLen + (i < nShort ? 0 : 1), dat = data.slice(k, k + dl); k += dl; const ec = rs(dat); if (i < nShort) dat.push(0); blocks.push(dat.concat(ec)) }
+      const all = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i != shortLen - eLen || j >= nShort) all.push(b[i]) });
+      /* matrix */
+      const N = ver * 4 + 17, M = Array.from({ length: N }, () => new Array(N).fill(false)), F = Array.from({ length: N }, () => new Array(N).fill(false));
+      const setF = (x, y, d) => { M[y][x] = d; F[y][x] = true };
+      for (let i = 0; i < N; i++) { setF(6, i, i % 2 == 0); setF(i, 6, i % 2 == 0) }
+      const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < N && y >= 0 && y < N) setF(x, y, d != 2 && d != 4) } };
+      finder(3, 3); finder(N - 4, 3); finder(3, N - 4);
+      const al = []; if (ver > 1) { const n = Math.floor(ver / 7) + 2, step = ver == 32 ? 26 : Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2; al.push(6); for (let p = N - 7; al.length < n; p -= step) al.splice(1, 0, p) }
+      al.forEach((ax, i) => al.forEach((ay, j) => { if ((i == 0 && j == 0) || (i == 0 && j == al.length - 1) || (i == al.length - 1 && j == 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) != 1) }));
+      const fmt = mask => { const d = (1 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) != 0;
+        for (let i = 0; i <= 5; i++) setF(8, i, g(i)); setF(8, 7, g(6)); setF(8, 8, g(7)); setF(7, 8, g(8)); for (let i = 9; i < 15; i++) setF(14 - i, 8, g(i));
+        for (let i = 0; i < 8; i++) setF(N - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) setF(8, N - 15 + i, g(i)); setF(8, N - 8, true) };
+      fmt(0);
+      if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r; for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) != 0, a = N - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit); setF(c, a, bit) } }
+      /* place data */
+      let bi = 0; for (let right = N - 1; right >= 1; right -= 2) { if (right == 6) right = 5; for (let v = 0; v < N; v++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) == 0, y = up ? N - 1 - v : v; if (!F[y][x] && bi < all.length * 8) { M[y][x] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) != 0; bi++ } } }
+      const mk = [(x, y) => (x + y) % 2 == 0, (x, y) => y % 2 == 0, (x, y) => x % 3 == 0, (x, y) => (x + y) % 3 == 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 == 0, (x, y) => x * y % 2 + x * y % 3 == 0, (x, y) => (x * y % 2 + x * y % 3) % 2 == 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 == 0];
+      const pen = () => { let p = 0;
+        const run = get => { for (let a = 0; a < N; a++) { let c = get(a, 0), n = 1; for (let b = 1; b < N; b++) { const v = get(a, b); if (v == c) { n++; if (n == 5) p += 3; else if (n > 5) p++ } else { c = v; n = 1 } } } };
+        run((a, b) => M[a][b]); run((a, b) => M[b][a]);
+        for (let y = 0; y < N - 1; y++) for (let x = 0; x < N - 1; x++) { const c = M[y][x]; if (c == M[y][x + 1] && c == M[y + 1][x] && c == M[y + 1][x + 1]) p += 3 }
+        const pat = [true, false, true, true, true, false, true], chk = get => { for (let a = 0; a < N; a++) for (let b = 0; b + 7 <= N; b++) { let ok = true; for (let k = 0; k < 7; k++) if (get(a, b + k) !== pat[k]) { ok = false; break } if (!ok) continue; const light = (s, e) => { for (let k = s; k < e; k++) if (k >= 0 && k < N && get(a, k)) return false; return true }; if (light(b - 4, b) || light(b + 7, b + 11)) p += 40 } };
+        chk((a, b) => M[a][b]); chk((a, b) => M[b][a]);
+        let dark = 0; M.forEach(r => r.forEach(v => { if (v) dark++ })); p += Math.floor(Math.abs(dark * 20 - N * N * 10) / (N * N)) * 10; return p };
+      let best = 0, bp = 1e9;
+      for (let m = 0; m < 8; m++) { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!F[y][x] && mk[m](x, y)) M[y][x] = !M[y][x]; fmt(m); const p = pen(); if (p < bp) { bp = p; best = m } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!F[y][x] && mk[m](x, y)) M[y][x] = !M[y][x] }
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!F[y][x] && mk[best](x, y)) M[y][x] = !M[y][x];
+      fmt(best); return { n: N, m: M, ver }
+    }
+    const b64u = s => { let t = ''; new TextEncoder().encode(s).forEach(b => t += String.fromCharCode(b)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
+    const ub64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const t = atob(s), by = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) by[i] = t.charCodeAt(i); return new TextDecoder().decode(by) };
+    const fdd = x => new Date(x).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const dnum = t => Math.floor((new Date(t) - new Date('2020-01-01T00:00:00Z')) / 864e5), clean = t => String(t == null ? '' : t).replace(/[|~^]/g, ' ').replace(/\s+/g, ' ').trim();
+    const qrBase = () => { let ls = ''; try { ls = localStorage.getItem('kipsQrBase') || '' } catch (_) { } const b = String((C() || {}).qrb || ls).trim(); if (b) return b.replace(/#.*$/, ''); return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : location.href.replace(/#.*$/, '') };
+    let PUBM = null;
+    function passModel(s) {
+      const c = C(), i = info(s.k), b = i.bus || 0, I = c.bi[b] || {}, role = s.y == 5 ? 'T' : s.y == 3 ? 'O' : 'S', ht = hotelOf(s.k), rm = roomOf(s.k);
+      return { ci: Math.max(0, CAMPUSES.findIndex(x => x.id == CUR.id)), pn: pnf(s), role, n: s.n, f: role == 'S' || role == 'O' ? (s.f || '') : '', val: role == 'T' ? (s.subj || 'Staff') : role == 'O' ? (s.ref || '') : s.s + ' / ' + s.r, bus: b, bn: b ? busName(b) : '', seat: i.seat || '', ht: ht ? ht.name : '', rm: rm ? String(rm.no) : '', fee: role == 'T' ? 0 : feeOf(s.k), pd: role == 'T' ? 0 : paid(s.k), ts: new Date().toISOString(), trip: c.trip, dest: c.dest || '', tdate: c.date || '', pays: role == 'T' ? [] : pays(s.k).map(p => [p.a, p.at, p.rc, p.m || '']), ics: [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]) }
+    }
+    function qrUrl(m) {
+      const f = [1, m.ci, m.pn, m.role, m.n, m.f, m.val, m.bus, m.bn, m.seat, m.ht, m.rm, m.fee, m.pd, dnum(m.ts).toString(36), m.trip, m.dest, m.tdate, m.pays.length].map(clean);
+      f.push(m.pays.slice(-3).map(p => [p[0], dnum(p[1]).toString(36), clean(p[2]), clean(String(p[3]).slice(0, 14))].join('^')).join('~'));
+      return qrBase() + '#v=' + b64u(f.join('|'))
+    }
+    function pubDecode(h) {
+      const f = ub64(h).split('|'); if (f[0] != '1' || f.length < 19) throw 0; const t0 = new Date('2020-01-01T00:00:00Z').getTime(), dt = x => new Date(t0 + parseInt(x, 36) * 864e5).toISOString();
+      return { ci: +f[1] || 0, pn: f[2], role: f[3], n: f[4], f: f[5], val: f[6], bus: +f[7] || 0, bn: f[8], seat: f[9], ht: f[10], rm: f[11], fee: +f[12] || 0, pd: +f[13] || 0, ts: dt(f[14]), trip: f[15], dest: f[16], tdate: f[17], npay: +f[18] || 0, pays: (f[19] || '').split('~').filter(Boolean).map(p => { const q = p.split('^'); return [+q[0] || 0, dt(q[1]), q[2] || '', q[3] || ''] }), ics: [] }
+    }
+    function qrSvg(url, x, y, size) {
+      const q = qrEncode(url), u = size / q.n; let d = '';
+      for (let r = 0; r < q.n; r++) { let c = 0; while (c < q.n) { if (q.m[r][c]) { let e = c; while (e < q.n && q.m[r][e]) e++; d += `M${(x + c * u).toFixed(2)} ${(y + r * u).toFixed(2)}h${((e - c) * u).toFixed(2)}v${u.toFixed(2)}h-${((e - c) * u).toFixed(2)}z`; c = e } else c++ } }
+      return `<path d="${d}" fill="#000" shape-rendering="crispEdges"/>`
+    }
+    const fsz = (t, max, size, k) => Math.max(7, Math.min(size, max / (Math.max(1, String(t).length) * (k || .66))));
+    const TKP = 'M34 14H387A13 13 0 0 0 413 14H534A26 26 0 0 1 560 40V368A26 26 0 0 1 534 394H413A13 13 0 0 0 387 394H34A26 26 0 0 1 8 368V40A26 26 0 0 1 34 14Z';
+    const FONT = `font-family="Arial,Helvetica,'Liberation Sans',sans-serif"`;
+    const wrapTxt = (t, maxW, size, k) => { t = String(t || '').trim(); for (let sz = size; sz >= 11; sz -= 1) { const L = []; let cur = ''; t.split(/\s+/).forEach(x => { const n = cur ? cur + ' ' + x : x; if (n.length * sz * k <= maxW) cur = n; else { if (cur) L.push(cur); cur = x } }); if (cur) L.push(cur); if (L.length <= 2 && L.every(l => l.length * sz * k <= maxW)) return { L, sz } } return { L: [t.slice(0, Math.max(3, Math.floor(maxW / (11 * k)) - 1)) + '…'], sz: 11 } };
+    /* Pass: same layout as the original pass, drawn in pure black so it prints sharply on red paper with a black & white printer (white = unprinted = paper colour) */
+    function passSvg(m, o) {
+      o = o || {}; const P = 'style="fill:var(--pp,#fff)"', X = (x, y, t, sz, w, ex) => `<text x="${x}" y="${y}" font-size="${sz.toFixed ? +sz.toFixed(2) : sz}" font-weight="${w}" ${ex || ''}>${esc(t)}</text>`;
+      const role = m.role == 'T' ? 'TEACHER' : m.role == 'O' ? 'OUTSIDER' : 'STUDENT', tc = m.role == 'T', lab = tc ? 'ROLE / SUBJECT' : m.role == 'O' ? 'REFERENCE' : 'SECTION / ROLL #', nl = tc ? 'TEACHER NAME' : 'STUDENT NAME';
+      const sub = CUR.pass2 + (m.tdate ? ' · ' + fdd(m.tdate) : ''), nw = wrapTxt(m.n, 238, 21, .58), nb = 136 + (nw.L.length - 1) * nw.sz * 1.14, yA = nb + 26, yB = yA + 44, yC = yB + 44;
+      const logo = o.ref ? `<g clip-path="url(#tkl)"><use href="#lgS" x="20" y="16" width="48" height="48"/></g>` : `<image href="${LOGO}" x="20" y="16" width="48" height="48" clip-path="url(#tkl)"/>`;
+      const sign = o.ref ? `<use href="#sgS" x="410" y="336" width="98" height="48"/>` : `<image href="${SIGN}" x="410" y="336" width="98" height="48"/>`;
+      const kv = (x, y, l, v, w) => X(x, y, l, 9, 800, 'letter-spacing="1.8"') + X(x, y + 18, v || '—', fsz(v || '—', w, 15, .56), 700);
+      const ics = m.ics && m.ics.length ? m.ics.slice(0, 2).map((c, j) => { const x = 22 + j * 158; return X(x, 347, m.ics.length > 1 ? 'INCHARGE ' + (j + 1) : 'BUS INCHARGE', 9, 800, 'letter-spacing="1.8"') + X(x, 364, c[0] || '—', fsz(c[0] || '—', 150, 15.5, .58), 800) + X(x, 380, '☎ ' + (c[1] || '—'), 13.5, 800) }).join('') : (o.noIc ? X(22, 360, 'Bus incharge: contact the college trip desk', 12, 700) : X(22, 364, 'BUS INCHARGE  —', 12, 800));
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 410" ${o.ref ? 'style="display:block;width:100%;height:100%"' : 'width="1160" height="820"'}><defs><clipPath id="tkc"><rect x="2.5" y="2.5" width="575" height="405" rx="14"/></clipPath><clipPath id="tkl"><circle cx="44" cy="40" r="24"/></clipPath><pattern id="tks" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#000"/></pattern></defs>
+<rect x="2.5" y="2.5" width="575" height="405" rx="14" ${P}/>
+<g clip-path="url(#tkc)" ${FONT} fill="#000">
+<rect x="0" y="0" width="580" height="76"/><circle cx="44" cy="40" r="27" ${P}/>${logo}
+<g ${P}>${X(82, 38, CUR.pass1, fsz(CUR.pass1, 368, 25, .72), 900, 'letter-spacing=".3"')}${X(82, 61, sub, fsz(sub, 368, 13.5, .58), 700, 'letter-spacing=".4"')}</g>
+<rect x="466" y="10" width="98" height="56" rx="10" ${P}/><g text-anchor="middle">${X(515, 28, 'TRIP PASS', 9.5, 800, 'letter-spacing="2"')}${X(515, 58, m.pn, 29, 900)}</g>
+<rect x="0" y="76" width="580" height="9" fill="url(#tks)"/><rect x="0" y="76" width="580" height="2.5"/><rect x="0" y="82.5" width="580" height="2.5"/>
+<rect x="20" y="96" width="130" height="224" rx="16"/><g ${P} text-anchor="middle">${X(85, 128, 'BUS', 15, 800, 'letter-spacing="5"')}${X(85, 236, m.bus || '—', fsz(String(m.bus || '—'), 112, 98, .6), 900)}</g>
+<rect x="34" y="276" width="102" height="25" rx="12.5" ${P}/><text x="85" y="293.5" text-anchor="middle" font-size="12" font-weight="900" letter-spacing="1.6">${role}</text>
+${X(168, 114, nl, 9.5, 800, 'letter-spacing="2"')}${nw.L.map((l, i) => X(168, 138 + i * nw.sz * 1.14, l, nw.sz, 900)).join('')}
+${kv(168, yA, lab, m.val, 112)}${kv(292, yA, 'ROOM #', m.rm, 112)}${kv(168, yB, 'HOTEL', m.ht, 238)}${kv(168, yC, 'TRIP', m.trip + (m.dest ? ' · ' + m.dest : ''), 238)}
+<line x1="410" y1="100" x2="410" y2="316" stroke="#000" stroke-width="3" stroke-dasharray="7 6"/>
+<rect x="420" y="96" width="140" height="140" rx="12" ${P} stroke="#000" stroke-width="3.5"/>${qrSvg(o.url || qrUrl(m), 426, 102, 128)}
+<g text-anchor="middle">${X(490, 258, 'SCAN ME', 16, 900, 'letter-spacing="1.5"')}${X(490, 271, 'Details • Pass • Receipt', 8.5, 700)}</g>
+<rect x="436" y="284" width="108" height="26" rx="13"/><text x="490" y="302" text-anchor="middle" font-size="12.5" font-weight="900" letter-spacing="2" ${P}>ADMIT ONE</text>
+<rect x="0" y="328" width="580" height="4"/>${ics}
+${X(334, 372, 'Head of QEC:', 11, 800)}${sign}<rect x="408" y="379" width="154" height="2.5"/>
+<rect x="0" y="389" width="580" height="21"/><text x="290" y="403" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1.2" ${P}>Software Developed by: Hamnan Ali</text>
+</g><rect x="2.5" y="2.5" width="575" height="405" rx="14" fill="none" stroke="#000" stroke-width="5"/></svg>`
+    }
+    function passDefs() { return `<svg width="0" height="0" style="position:absolute"><defs><symbol id="lgS" viewBox="0 0 225 225"><image href="${LOGO}" width="225" height="225"/></symbol><symbol id="sgS" viewBox="0 0 420 206"><image href="${SIGN}" width="420" height="206"/></symbol></defs></svg>` }
+    function receiptSvg(m) {
+      const P = 'style="fill:var(--pp,#fff)"', X = (x, y, t, sz, w, ex) => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" ${ex || ''}>${esc(t)}</text>`, W = 600, pays = m.pays, rows = Math.max(1, pays.length), bal = Math.max(0, m.fee - m.pd);
+      const y0 = 150, tY = y0 + 118, sY = tY + 34 + rows * 32 + 24, H = sY + 190, st = m.pd >= m.fee && m.fee > 0 ? 'PAID IN FULL' : m.pd > 0 ? 'PARTIALLY PAID' : 'NOT PAID YET';
+      const kv = (x, y, l, v) => X(x, y, l, 9, 800, 'letter-spacing="1.6"') + X(x, y + 19, v || '—', fsz(v || '—', 250, 16, .6), 900);
+      const trs = pays.map((p, i) => { const y = tY + 34 + i * 32; return `${i ? `<line x1="34" y1="${y}" x2="566" y2="${y}" stroke="#000" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>` : ''}${X(40, y + 21, i + 1 + (m.npay - pays.length), 12, 800)}${X(72, y + 21, fdd(p[1]), 12, 700)}${X(170, y + 21, p[2], fsz(p[2], 200, 11.5, .6), 700)}${X(388, y + 21, p[3] || '—', fsz(p[3] || '—', 90, 11.5, .6), 700)}${X(560, y + 21, 'Rs ' + Math.round(p[0]).toLocaleString('en-US'), 13, 900, 'text-anchor="end"')}` }).join('') || X(40, tY + 56, 'No payment recorded yet', 12, 700);
+      return { w: W * 2, h: H * 2, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}"><defs><clipPath id="rc"><rect x="10" y="10" width="580" height="${H - 36}" rx="22"/></clipPath><clipPath id="rl"><circle cx="62" cy="55" r="29"/></clipPath></defs>
+<rect x="18" y="18" width="580" height="${H - 36}" rx="22" fill="#000"/><rect x="10" y="10" width="580" height="${H - 36}" rx="22" ${P} stroke="#000" stroke-width="5"/>
+<g clip-path="url(#rc)" ${FONT} fill="#000"><rect x="10" y="10" width="580" height="92"/><circle cx="62" cy="56" r="33" ${P}/><image href="${LOGO}" x="33" y="27" width="58" height="58" clip-path="url(#rl)"/>
+<g ${P}>${X(112, 52, 'PAYMENT RECEIPT', 27, 900, 'letter-spacing=".6"')}${X(112, 76, CUR.pass1 + '  •  ' + CUR.pass2, fsz(CUR.pass1 + '  •  ' + CUR.pass2, 460, 12.5, .62), 700)}</g>
+<rect x="10" y="102" width="580" height="22" fill="url(#rs)"/><rect x="10" y="102" width="580" height="3.5"/><rect x="10" y="120.5" width="580" height="3.5"/>
+${X(34, 146, [m.trip, m.dest].filter(Boolean).join('  •  ').toUpperCase(), 12, 900, 'letter-spacing=".8"')}
+${kv(34, y0 + 14, 'STUDENT NAME', String(m.n).toUpperCase())}${kv(330, y0 + 14, m.role == 'S' ? 'FATHER NAME' : 'REFERENCE', m.role == 'S' ? m.f : m.val)}
+${kv(34, y0 + 64, m.role == 'S' ? 'SECTION / ROLL #' : 'DETAIL', m.val)}${kv(330, y0 + 64, 'PASS NO.  /  BUS  /  SEAT', m.pn + '  /  ' + (m.bus || '—') + '  /  ' + (m.seat || '—'))}
+<rect x="24" y="${tY}" width="552" height="30" rx="8"/><g ${P}>${X(40, tY + 20, '#', 11, 800)}${X(72, tY + 20, 'DATE', 11, 800, 'letter-spacing="1.5"')}${X(170, tY + 20, 'RECEIPT NO.', 11, 800, 'letter-spacing="1.5"')}${X(388, tY + 20, 'METHOD', 11, 800, 'letter-spacing="1.5"')}${X(560, tY + 20, 'AMOUNT', 11, 800, 'letter-spacing="1.5" text-anchor="end"')}</g>
+${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length + ' of ' + m.npay + ' payments', 10, 700) : ''}
+<g transform="rotate(-6 150 ${sY + 62})"><rect x="40" y="${sY + 30}" width="214" height="62" rx="14" ${P} stroke="#000" stroke-width="5"/><text x="147" y="${sY + 69}" text-anchor="middle" font-size="${st.length > 12 ? 19 : 24}" font-weight="900" letter-spacing="1.2">${st}</text></g>
+<g>${X(312, sY + 22, 'TOTAL FEE', 11, 800, 'letter-spacing="1.5"')}${X(566, sY + 22, 'Rs ' + Math.round(m.fee).toLocaleString('en-US'), 15, 900, 'text-anchor="end"')}${X(312, sY + 48, 'AMOUNT PAID', 11, 800, 'letter-spacing="1.5"')}${X(566, sY + 48, 'Rs ' + Math.round(m.pd).toLocaleString('en-US'), 15, 900, 'text-anchor="end"')}
+<rect x="304" y="${sY + 62}" width="272" height="38" rx="10"/><g ${P}>${X(318, sY + 86, 'BALANCE DUE', 11, 800, 'letter-spacing="1.5"')}${X(566, sY + 88, 'Rs ' + Math.round(bal).toLocaleString('en-US'), 18, 900, 'text-anchor="end"')}</g></g>
+<rect x="10" y="${H - 84}" width="580" height="3.5"/>${X(34, H - 58, 'Details as printed on ' + fdd(m.ts) + '. Computer generated receipt – no signature required.', 10, 700)}${X(34, H - 42, 'Software Developed by: Hamnan Ali', 9, 700)}
+</g><defs><pattern id="rs" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#000"/></pattern></defs></svg>` }
+    }
+    function dlSvg(svg, w, h, name) {
+      const img = new Image(); img.onload = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500) }, 'image/png') };
+      img.onerror = () => toast('Could not create the image'); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+    }
+    function pubDownload(kind) {
+      const m = PUBM; if (!m) return; const nm = 'KIPS_' + (kind == 'pass' ? 'Pass_' : 'Receipt_') + m.pn + '_' + String(m.n).replace(/\W+/g, '_') + '.png';
+      if (kind == 'pass') dlSvg(passSvg(m, { url: location.href.split('?')[0], noIc: true }), 1160, 820, nm); else { const r = receiptSvg(m); dlSvg(r.svg, r.w, r.h, nm) }
+    }
+    function showPub() {
+      document.body.classList.add('pubmode'); const el = $('pub'); let m = null; try { m = pubDecode(location.hash.slice(3)) } catch (_) { }
+      if (!m) { el.innerHTML = `<div class="pb"><div class="pk"><div class="pbody"><h2>Pass link is not valid</h2><p>This QR code looks damaged or incomplete. Please scan the pass again.</p></div></div></div>`; return }
+      PUBM = m; CUR = CAMPUSES[m.ci] || CAMPUSES[0]; document.title = m.n + ' – Trip Pass';
+      const t = m.role == 'T', bal = Math.max(0, m.fee - m.pd), pc = m.fee ? Math.min(100, Math.round(m.pd / m.fee * 100)) : 0, stt = m.pd >= m.fee && m.fee > 0 ? ['Paid', 'ok'] : m.pd > 0 ? ['Partial', 'pt'] : ['Pending', 'no'], lab = t ? 'Role / Subject' : m.role == 'O' ? 'Reference' : 'Section / Roll #';
+      const tile = (l, v) => `<div class="ptl"><small>${l}</small><b>${esc(v || '—')}</b></div>`;
+      el.innerHTML = `<div class="pb"><div class="pk"><div class="phd"><img src="${LOGO}" alt=""><div><b>${esc(CUR.pass1)}</b><span>${esc(CUR.pass2)}</span></div></div>
+ <div class="ptape">TRIP PASS • ADMIT ONE • TRIP PASS • ADMIT ONE •</div>
+ <div class="pbody"><div class="pid"><div class="pav">${esc(ini(m.n))}</div><div style="min-width:0"><h1>${esc(m.n)}</h1>${m.f ? `<p>S/O ${esc(m.f)}</p>` : ''}<span class="pbadge">${t ? 'TEACHER' : m.role == 'O' ? 'OUTSIDER' : 'STUDENT'}</span></div><div class="pno"><small>PASS NO.</small><b>${esc(m.pn)}</b></div></div>
+ <div class="ptg">${tile(lab, m.val)}${tile('Bus', m.bus ? (m.bn || 'Bus ' + m.bus) : '—')}${tile('Seat', m.seat)}${tile('Hotel', m.ht)}${tile('Room', m.rm)}${tile('Trip date', m.tdate ? fdd(m.tdate) : '—')}</div>
+ <div class="ptrip"><small>TRIP</small><b>${esc(m.trip)}${m.dest ? ' – ' + esc(m.dest) : ''}</b></div></div></div>
+ ${t ? '' : `<div class="pk"><div class="pbody"><div class="prow"><b style="font-size:19px;font-weight:900">Payment</b><span class="pst ${stt[1]}">${stt[0].toUpperCase()}</span></div><div class="pm3"><div><small>Fee</small><b>${rs(m.fee)}</b></div><div><small>Paid</small><b>${rs(m.pd)}</b></div><div><small>Balance</small><b>${rs(bal)}</b></div></div><div class="pbr"><i style="width:${pc}%"></i></div>${m.pays.length ? `<div class="prl">${m.pays.map(p => `<div><span>${fdd(p[1])}<small>${esc(p[2])}</small></span><b>${rs(p[0])}</b></div>`).join('')}${m.npay > m.pays.length ? `<small class="pmuted">Showing the latest ${m.pays.length} of ${m.npay} payments</small>` : ''}</div>` : '<p class="pmuted">No payment recorded yet.</p>'}</div></div>`}
+ <button class="pbtn" data-a="pubpass">⬇ Download pass</button>${t ? '' : `<button class="pbtn alt" data-a="pubrec" ${m.pd > 0 ? '' : 'disabled'}>⬇ Download payment receipt</button>`}
+ <p class="pmuted" style="text-align:center;margin-top:14px">Details as printed on ${fdd(m.ts)}.<br>Software Developed by: Hamnan Ali</p></div>`
+    }
     function showPasses(list, title) {
       POP = null; PL = { list, title }; const c = C(), Q = PO == 'q', fd = x => new Date(x).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const ph = s => {
-        const i = info(s.k), b = i.bus, I = c.bi[b] || {}, o = s.y == 3, tc = s.y == 5, ics = [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]), ht = hotelOf(s.k), rm = roomOf(s.k);
-        return `<div class="pass"><div class="pt"><img class="lg2" src="${LOGO}" alt=""><div class="pn1"><b>${esc(CUR.pass1)}</b><span>${esc(CUR.pass2)}${c.date ? ' · ' + fd(c.date) : ''}</span></div><div class="tg"><small>TRIP PASS</small><b>${pnf(s)}</b></div></div><div class="gold"></div>
-  <div class="pm"><div class="bb"><small>BUS</small><b>${b}</b><em>${tc ? 'TEACHER' : o ? 'OUTSIDER' : 'STUDENT'}</em></div>
-  <div class="pd"><label>${tc ? 'Teacher name' : 'Student name'}</label><h4 style="font-size:${s.n.length > 26 ? '13pt' : '16pt'}">${esc(s.n)}</h4>
-  <div class="g2"><div><label>${tc ? 'Role / Subject' : o ? 'Reference' : 'Section / Roll #'}</label><p>${tc ? esc(s.subj || 'Staff') : o ? esc(s.ref) || '—' : esc(s.s) + ' / ' + esc(s.r)}</p></div><div><label>Hotel</label><p>${ht ? esc(ht.name) : '—'}</p></div></div>
-  <div class="g2"><div><label>Room #</label><p>${rm ? esc(rm.no) : '—'}</p></div><div><label>Trip</label><p>${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</p></div></div></div></div>
-  <div class="pf2"><div class="ics">${(ics.length ? ics : [['', '']]).map((x, j) => `<div class="ic"><label>${ics.length > 1 ? 'Incharge ' + (j + 1) : 'Bus Incharge'}</label><b>${esc(x[0]) || '—'}</b><span>☎ ${esc(x[1]) || '—'}</span></div>`).join('')}</div><div class="sg2"><span>Head of QEC:</span><b class="ln"><img src="${SIGN}" alt=""></b></div></div><div class="dev">Software Developed by: Hamnan Ali</div></div>`
-      };
+      const ph = s => `<div class="pass tk">${passSvg(passModel(s), { ref: true })}</div>`;
       let pg = ''; if (Q) { for (let i = 0; i < list.length; i += 4) { const ch = list.slice(i, i + 4); pg += `<div class="pgq">${ch.map(s => `<div class="cell">${ph(s)}</div>`).join('')}${'<div class="cell"></div>'.repeat(4 - ch.length)}</div>` } } else pg = list.map(ph).join('');
-      modal(`<div class="tools noprint" style="max-width:760px"><b>${esc(title)}</b><span class="k">${list.length} pass(es)${Q ? ' · ' + Math.ceil(list.length / 4) + ' A4 page(s)' : ''}</span><select data-c="po"><option value="q" ${Q ? 'selected' : ''}>4 passes per A4 (landscape)</option><option value="s" ${Q ? '' : 'selected'}>1 pass per page (5.8 × 4.1 in)</option></select><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">In the print window choose <b>Save as PDF</b> (or your printer), paper <b>${Q ? 'A4' : '5.8 × 4.1 in'}</b>, Margins: <b>${Q ? 'Default / Minimum' : 'None'}</b>, Scale: <b>100%</b>, and turn Headers and footers off.</span></div><div class="pgs">${pg}</div>`);
+      modal(`<div class="tools noprint" style="max-width:760px"><b>${esc(title)}</b><span class="k">${list.length} pass(es)${Q ? ' · ' + Math.ceil(list.length / 4) + ' A4 page(s)' : ''}</span><select data-c="po"><option value="q" ${Q ? 'selected' : ''}>4 passes per A4 (landscape)</option><option value="s" ${Q ? '' : 'selected'}>1 pass per page (5.8 × 4.1 in)</option></select><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">In the print window choose <b>Save as PDF</b> (or your printer), paper <b>${Q ? 'A4' : '5.8 × 4.1 in'}</b>, Margins: <b>${Q ? 'Default / Minimum' : 'None'}</b>, Scale: <b>100%</b>, and turn Headers and footers off.<br>🖨 <b>Black &amp; white printer + red paper:</b> the pass is drawn in pure black only — white parts are left unprinted, so the red paper shows through. The preview below is tinted red to show the final look. Use a lighter red paper if the QR code is hard to scan.</span></div><div class="pgs">${passDefs()}${pg}</div>`);
       $('pgs').textContent = Q ? '@page{size:A4 landscape;margin:6mm}' : '@page{size:5.8in 4.1in;margin:0}'
     }
     function passes(b) {
@@ -3431,18 +4072,38 @@
       if (!(I.inc && I.ph) && !confirm('Bus incharge name or phone is missing. Print anyway?')) return;
       showPasses(l, busName(b) + ' – all passes')
     }
-    function showList(b) {
-      POP = null; const c = C(), I = c.bi[b] || {}, cap = capOf(b), TK = 7, l = PPL().filter(s => info(s.k).bus == b).sort((x, y) => (+info(x.k).seat || 999) - (+info(y.k).seat || 999) || (x.y == 5 ? -1 : x.y == 3 ? 1 : 0) - (y.y == 5 ? -1 : y.y == 3 ? 1 : 0) || x.s.localeCompare(y.s) || x.r.localeCompare(y.r, undefined, { numeric: true }));
-      if (!l.length) return toast('No passengers in ' + busName(b)); PL = { list: [], title: '' };
+    function listPage(b) {
+      const c = C(), I = c.bi[b] || {}, cap = capOf(b), TK = 7, l = PPL().filter(s => info(s.k).bus == b).sort((x, y) => (+info(x.k).seat || 999) - (+info(y.k).seat || 999) || (x.y == 5 ? -1 : x.y == 3 ? 1 : 0) - (y.y == 5 ? -1 : y.y == 3 ? 1 : 0) || x.s.localeCompare(y.s) || x.r.localeCompare(y.r, undefined, { numeric: true }));
+      if (!l.length) return '';
       const rh = Math.max(4.4, Math.min(8, 146 / (l.length + 0.5))).toFixed(2), fs = rh < 5.6 ? 8 : rh < 6.8 ? 8.5 : 9;
       const ics = [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]), rows = l.map((s, i) => { const o = info(s.k); return `<tr><td>${i + 1}</td><td>${pnf(s)}</td><td>${o.seat || ''}</td><td><b>${esc(s.n)}</b></td><td>${s.y == 5 ? 'Teacher' : esc(s.f)}</td><td>${s.y == 5 ? esc(s.subj || 'Staff') : s.y == 3 ? 'Ref: ' + esc(s.ref) : esc(s.s) + ' / ' + esc(s.r)}</td><td>${esc([o.ph, o.ph2].filter(Boolean).join(' / '))}</td>${'<td class="ck"></td>'.repeat(TK)}</tr>` }).join('');
-      modal(`<div class="tools noprint" style="max-width:760px"><b>${esc(busName(b))} – incharge list</b><span class="k">${l.length} passengers</span><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">Choose <b>Save as PDF</b>, paper size A4, <b>Landscape</b>, Margins: <b>None</b>, Scale: <b>100%</b>. It fits on one page automatically.</span></div>
- <div class="pgs"><div class="lst" style="--rh:${rh}mm;--fs:${fs}pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Passenger list · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">${esc(busName(b).toUpperCase())}</div></div>
+      return `<div class="lst" style="--rh:${rh}mm;--fs:${fs}pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Passenger list · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">${esc(busName(b).toUpperCase())}</div></div>
  <div class="li">${ics.map((x, j) => `<span><b>Incharge ${j + 1}:</b> ${esc(x[0]) || '—'} ☎ ${esc(x[1]) || '—'}</span>`).join('') || '<span><b>Incharge:</b> —</span>'}<span><b>Passengers:</b> ${l.length} / ${cap}</span></div>
  <table class="lt"><thead><tr><th>#</th><th>Pass</th><th>Seat</th><th>Name</th><th>Father / Role</th><th>Section / Roll #</th><th>Contact</th>${'<th class="ck">✓</th>'.repeat(TK)}</tr></thead><tbody>${rows}</tbody></table>
- <div class="lf"><span>Bus Incharge</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal / Trip Head</span></div></div></div>`);
+ <div class="lf"><span>Bus Incharge</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal / Trip Head</span></div></div>`
+    }
+    function dirPage() {
+      const c = C(), bs = Array.from({ length: c.buses }, (_, i) => i + 1), rh = Math.max(8, Math.min(13, 128 / (bs.length + 1))).toFixed(2);
+      const rows = bs.map(b => { const I = c.bi[b] || {}, n = PPL().filter(s => info(s.k).bus == b).length; return `<tr><td>${b}</td><td><b>${esc(busName(b))}</b></td><td><b>${esc(I.inc) || '—'}</b></td><td>${esc(I.ph) || '—'}</td><td><b>${esc(I.inc2) || '—'}</b></td><td>${esc(I.ph2) || '—'}</td><td>${n} / ${capOf(b)}</td><td style="width:38mm"></td></tr>` }).join('');
+      return `<div class="lst" style="--rh:${rh}mm;--fs:10.5pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Bus incharges directory · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">ALL BUSES</div></div>
+ <div class="li"><span><b>Total buses:</b> ${c.buses}</span><span><b>Passengers:</b> ${PPL().filter(s => info(s.k).bus).length}</span></div>
+ <table class="lt"><thead><tr><th>#</th><th>Bus</th><th>Incharge 1</th><th>Phone</th><th>Incharge 2</th><th>Phone</th><th>Passengers</th><th>Signature</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="lf"><span>Trip Head</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal</span></div></div>`
+    }
+    function showList(b) {
+      POP = null; const h = listPage(b); if (!h) return toast('No passengers in ' + busName(b)); PL = { list: [], title: '' };
+      modal(`<div class="tools noprint" style="max-width:760px"><b>${esc(busName(b))} – incharge list</b><span class="k">${PPL().filter(s => info(s.k).bus == b).length} passengers</span><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">Choose <b>Save as PDF</b>, paper size A4, <b>Landscape</b>, Margins: <b>None</b>, Scale: <b>100%</b>. It fits on one page automatically.</span></div>
+ <div class="pgs">${h}</div>`);
       $('pgs').textContent = '@page{size:A4 landscape;margin:0}'
     }
+    async function showAllLists() {
+      await ensurePn(); POP = null; const c = C(), bl = []; for (let b = 1; b <= c.buses; b++) if (PPL().some(s => info(s.k).bus == b)) bl.push(b);
+      if (!bl.length) return toast('No passengers in any bus yet'); PL = { list: [], title: '' };
+      modal(`<div class="tools noprint" style="max-width:760px"><b>All incharge lists</b><span class="k">${bl.length} bus list(s) + 1 directory page</span><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">Page 1 shows every bus incharge with phone numbers, then one list page per bus. Choose <b>Save as PDF</b> (or your printer), paper <b>A4 Landscape</b>, Margins: <b>None</b>, Scale: <b>100%</b>.</span></div>
+ <div class="pgs">${dirPage()}${bl.map(b => listPage(b)).join('')}</div>`);
+      $('pgs').textContent = '@page{size:A4 landscape;margin:0}'
+    }
+    async function printAllPasses() { await ensurePn(); const c = C(), l = []; for (let b = 1; b <= c.buses; b++) l.push(...busPax(b)); if (!l.length) return toast('No passengers in any bus yet'); showPasses(l, 'All buses – all passes') }
     const nz = x => cl(x).toUpperCase().replace(/[^A-Z0-9]/g, ''); let PI = {};
     async function readTab(files) { const out = []; for (const f of files) { const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' }); wb.SheetNames.forEach(sn => { const R = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' }), h = R.findIndex(r => r.some(c => /roll|name/i.test(cl(c)))); if (h < 0) return; const H = R[h].map(c => cl(c).toLowerCase()), fi = re => H.findIndex(c => re.test(c)); out.push({ R: R.slice(h + 1), iR: fi(/roll/), iN: H.findIndex(c => c.includes('name') && !/father|guardian/.test(c)), iF: fi(/father|guardian/), iP: fi(/contact|phone|mobile|cell|whatsapp/), iRef: fi(/ref/), iA: fi(/amount|received|paid/) }) }) } return out }
     function matchStu(ro, n) { const own = D.filter(s => s.y != 3), r = nz(ro); let m = r ? own.filter(s => nz(s.r) == r) : []; if (!m.length && r.length >= 5) m = own.filter(s => nz(s.r).endsWith(r) || r.endsWith(nz(s.r))); if (!m.length && n) { const q = nz(n); m = own.filter(s => nz(s.n) == q) } return m.length == 1 ? m[0] : null }
@@ -3482,9 +4143,9 @@
 <label>Student name<input id="on" value="${esc(o.n || '')}"></label><label>Father name<input id="of" value="${esc(o.f || '')}"></label><label>Contact / WhatsApp no.<input id="op" type="tel" value="${esc(k ? info(k).ph || o.ph || '' : '')}" placeholder="03xx xxxxxxx"></label><label>Reference (who referred)<input id="orf" value="${esc(o.ref || '')}"></label><label>Section of the reference (optional)<input id="osec" value="${esc(o.sec || '')}"></label><label>Trip fee (empty = Rs ${C().fee})<input id="ofee" type="number" min="0" value="${k ? info(k).fee || '' : ''}"></label>
 <div class="row" style="margin-top:12px"><button class="btn pri" data-a="outok" data-k="${k || ''}">Save</button>${k ? '' : '<button class="btn pay" data-a="outok" data-k="" data-pay="1">Save &amp; take payment</button>'}<button class="btn" data-a="x">Cancel</button></div></div>`)
     }
-    function campusModal() { modal(`<div class="mc" style="margin:auto;max-width:460px"><h3>🏫 Choose campus</h3>${CAMPUSES.map(x => `<div class="row" style="margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:10px"><div><b>${esc(x.place)}</b><div class="k">${esc(x.name)}</div></div>${x.id == CUR.id ? '<span class="pill ok">Open</span>' : `<button class="btn sm pri" data-a="campus" data-id="${x.id}">Open ›</button>`}</div>`).join('')}<div class="row" style="margin-top:12px"><button class="btn" data-a="x">Close</button></div></div>`) }
+    function campusModal() { modal(`<div class="mc" style="margin:auto;max-width:460px"><h3>🏫 Choose campus</h3>${ALLOWED.map(x => `<div class="row" style="margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:10px"><div><b>${esc(x.place)}</b><div class="k">${esc(x.name)}</div></div>${x.id == CUR.id ? '<span class="pill ok">Open</span>' : `<button class="btn sm pri" data-a="campus" data-id="${x.id}">Open ›</button>`}</div>`).join('')}<div class="row" style="margin-top:12px"><button class="btn" data-a="x">Close</button></div></div>`) }
     function switchCampus(id) {
-      const n = CAMPUSES.find(c => c.id == id); if (!n || n.id == CUR.id) return close();
+      const n = ALLOWED.find(c => c.id == id); if (!n) return toast('You do not have access to that campus'); if (n.id == CUR.id) return close();
       CUR = n; try { localStorage.setItem('kipsCampus', n.id) } catch (_) { }
       close(); startData(); toast('Opened: ' + n.place)
     }
@@ -3802,7 +4463,7 @@
     }
     function buses() {
       const c = C(), tot = totSeats(), used = Object.values(BC).reduce((x, y) => x + y, 0), un = PPL().filter(s => !info(s.k).bus && elig(s)).length;
-      let h = `<div class="sum"><div class="sx"><b>${c.buses}</b><span>Buses</span></div><div class="sx" data-a="dl" data-t="bus" data-b="0"><b>${used}</b><span>Seats booked</span></div><div class="sx"><b>${tot - used}</b><span>Seats free</span></div><div class="sx" data-a="dl" data-t="wait" data-b="0"><b>${un}</b><span>Waiting for a bus</span></div>${c.buses > 1 && !BC[c.buses] ? `<button class="btn" data-a="rmbus">Remove last bus</button>` : ''}</div><div class="bgrid">`;
+      let h = `<div class="sum"><div class="sx"><b>${c.buses}</b><span>Buses</span></div><div class="sx" data-a="dl" data-t="bus" data-b="0"><b>${used}</b><span>Seats booked</span></div><div class="sx"><b>${tot - used}</b><span>Seats free</span></div><div class="sx" data-a="dl" data-t="wait" data-b="0"><b>${un}</b><span>Waiting for a bus</span></div>${c.buses > 1 && !BC[c.buses] ? `<button class="btn" data-a="rmbus">Remove last bus</button>` : ''}<button class="btn pri" data-a="allpass">🎫 Print all passes</button><button class="btn pri" data-a="alllist">📋 Print all incharge lists</button></div><div class="bgrid">`;
       for (let b = 1; b <= c.buses; b++) {
         const I = c.bi[b] || {}, cap = capOf(b), n = BC[b] || 0, ic = [I.inc, I.inc2].filter(Boolean).map(esc).join(' · ');
         h += `<div class="bcard ${n >= cap ? 'full' : ''}" data-a="bus" data-b="${b}" style="animation-delay:${b * 35}ms"><div class="bnum">${b}</div><div class="binfo"><b>${esc(busName(b))}</b><span>${ic || 'Tap to set incharge / rename'}</span><div class="bar2"><i style="width:${Math.min(100, n / cap * 100)}%"></i></div><small>${n}/${cap} booked · ${cap - n} left</small></div>${n >= cap ? '<span class="pill ok">Complete</span>' : ''}</div>`
@@ -3815,7 +4476,7 @@
       PBK = b; const c = C(); let inner, title, sub;
       if (b == -1) {
         const l = []; for (let i = 1; i <= c.buses; i++) l.push(...busPax(i)); title = 'All buses'; sub = l.length + ' passes · sorted bus by bus';
-        inner = `<div class="ptool"><button class="btn pri" data-a="passall" ${l.length ? '' : 'disabled'}>🖨 Print all ${l.length} passes</button><button class="btn" data-a="x">Close</button></div>` + Array.from({ length: c.buses }, (_, i) => i + 1).map(i => `<div class="pxr"><span class="pn">${i}</span><span style="flex:1"><b>${esc(busName(i))}</b><div class="k">${busPax(i).length} passes</div></span><button class="btn sm" data-a="psbus" data-b="${i}">Open ›</button></div>`).join('')
+        inner = `<div class="ptool"><button class="btn pri" data-a="passall" ${l.length ? '' : 'disabled'}>🖨 Print all ${l.length} passes</button><button class="btn" data-a="alllist" ${l.length ? '' : 'disabled'}>📋 Print all incharge lists</button><button class="btn" data-a="x" style="margin-left:auto">Close</button></div>` + Array.from({ length: c.buses }, (_, i) => i + 1).map(i => `<div class="pxr"><span class="pn">${i}</span><span style="flex:1"><b>${esc(busName(i))}</b><div class="k">${busPax(i).length} passes</div></span><button class="btn sm" data-a="psbus" data-b="${i}">Open ›</button></div>`).join('')
       } else {
         const l = busPax(b), I = c.bi[b] || {}; title = esc(busName(b)); sub = l.length + ' passenger' + (l.length == 1 ? '' : 's') + (!(I.inc && I.ph) ? ' · ⚠ incharge name / phone missing' : '');
         inner = `<div class="ptool"><button class="btn pri" data-a="passes" data-b="${b}" ${l.length ? '' : 'disabled'}>🖨 Print all ${l.length} passes</button><button class="btn" data-a="list" data-b="${b}" ${l.length ? '' : 'disabled'}>📋 Incharge list</button><button class="btn" data-a="x" style="margin-left:auto">Close</button></div>` +
@@ -3867,8 +4528,7 @@
       const c = C(), { ST, a, secs, days, methods, dues, funnel } = anaData(), P = PPL();
       const chips = [['all', 'All'], ...YRS().map(y => [y, yn(y)]), [3, 'Outsiders']].map(x => `<button class="chip ${ANF == x[0] ? 'on' : ''}" data-a="anf" data-y="${x[0]}">${x[1]}</button>`).join('');
       const last7 = (() => { const lim = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10); return days.filter(x => x.d >= lim).reduce((t, x) => t + x.a, 0) })(), best = days.slice().sort((x, y) => y.a - x.a)[0];
-      const kp = (l, v, sub, cls) => `<div class="card"><div class="k">${l}</div><div class="v ${cls || ''}">${v}</div><div class="k">${sub}</div></div>`;
-      const ins = []; if (!a.t) ins.push(['ℹ️', 'No students in this view yet.']); else {
+            const ins = []; if (!a.t) ins.push(['ℹ️', 'No students in this view yet.']); else {
         ins.push(['💰', `${a.pc}% of the expected ${rs(a.f)} is collected — ${rs(a.c)} received, ${rs(a.due)} still due.`]);
         const ranked = secs.filter(g => g.t >= 3).sort((x, y) => x.pc - y.pc); if (ranked.length > 1) { const w = ranked[0], b = ranked[ranked.length - 1]; ins.push(['⚠️', `Lowest collection: ${w.l} at ${w.pc}% (${w.Paid}/${w.t} paid, ${rs(w.due)} due).`]); ins.push(['🏆', `Best collection: ${b.l} at ${b.pc}% (${b.Paid}/${b.t} paid).`]) }
         const big = secs.slice().sort((x, y) => y.due - x.due)[0]; if (big && big.due > 0) ins.push(['📌', `Most money pending: ${big.l} — ${rs(big.due)}.`]);
@@ -3883,17 +4543,28 @@
       const busRows = Array.from({ length: c.buses }, (_, i) => i + 1).map(b => { const n = BC[b] || 0, cap = capOf(b); return { l: busName(b), parts: [{ v: n / cap * 100, c: n >= cap ? '#0f9d6b' : '#2563eb' }], t: `${n}/${cap}` } });
       const hotRows = (c.hotels || []).map(h => { const rr = h.rooms || [], bd = rr.reduce((x, r) => x + (+r.cap || 0), 0), oc = rr.reduce((x, r) => x + rcount(r.id), 0); return { l: h.name, parts: [{ v: bd ? oc / bd * 100 : 0, c: '#7c3aed' }], t: `${oc}/${bd} beds` } });
       const fRows = funnel.map((f, i) => ({ l: f[0], parts: [{ v: funnel[0][1] ? f[1] / funnel[0][1] * 100 : 0, c: ['#64748b', '#2563eb', '#0f9d6b', '#f59e0b', '#7c3aed', '#db2777'][i] }], t: `${f[1]} · ${funnel[0][1] ? Math.round(f[1] / funnel[0][1] * 100) : 0}%` }));
-      return `<div class="row" style="margin-bottom:10px"><div><b style="font-size:19px">📈 Trip Analysis</b><div class="k">${esc(CUR.place)} · live charts, collection, buses and hotels</div></div><button class="btn pay" data-a="anx">⬇ Download analysis (Excel)</button></div>
+      const sh = (n, t, d) => `<div class="ash"><i>${n}</i><div><b>${t}</b><span>${d}</span></div></div>`, cap = t => `<div class="acap">${t}</div>`;
+      const kp = (ic, l, v, sub, why, cls) => `<div class="akp ${cls ? 'k-' + cls : ''}"><div class="ai">${ic}</div><div><small>${l}</small><b>${v}</b><span>${sub}</span><em>${why}</em></div></div>`, seated = P.filter(s => info(s.k).bus).length;
+      const gd = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
+      return `<div class="ahead"><div><b>📈 Trip Analysis</b><span>${esc(CUR.place)} · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''} · live — updates as payments, buses and rooms change</span></div><button class="btn pay" data-a="anx">⬇ Download analysis (Excel)</button></div>
  <div class="chips"><span class="k">Show:</span>${chips}</div>
- <div class="grid">${kp('Collection rate', a.pc + '%', rs(a.c) + ' of ' + rs(a.f), a.pc >= 70 ? 'ok' : a.pc >= 40 ? 'pt' : 'no')}${kp('Amount received', rs(a.c), last7 ? 'Last 7 days: ' + rs(last7) : 'No payments in last 7 days', 'ok')}${kp('Outstanding', rs(a.due), dues.length + ' students with balance', 'no')}${kp('Fully paid', a.Paid + ' / ' + a.t, a.Partial + ' partial · ' + a.Pending + ' pending')}${kp('Average paid', rs(a.Paid + a.Partial ? a.c / (a.Paid + a.Partial) : 0), 'per paying student')}${kp('Seats used', P.filter(s => info(s.k).bus).length + ' / ' + totSeats(), 'across ' + c.buses + ' bus' + (c.buses == 1 ? '' : 'es'))}</div>
- <div class="card"><b>💡 Smart insights</b><div style="margin-top:8px">${ins.map(x => `<div class="ains"><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join('')}</div></div>
- <div class="ag"><div class="card"><b>Payment status</b>${donutSvg([{ v: a.Paid, c: '#0f9d6b' }, { v: a.Partial, c: '#2563eb' }, { v: a.Pending, c: '#f59e0b' }], a.t ? Math.round(a.Paid / a.t * 100) + '%' : '0%', 'fully paid')}<div class="lgd"><span><i style="background:#0f9d6b"></i>Paid <b>${a.Paid}</b></span><span><i style="background:#2563eb"></i>Partial <b>${a.Partial}</b></span><span><i style="background:#f59e0b"></i>Pending <b>${a.Pending}</b></span></div></div>
- <div class="card"><b>Payment methods</b>${donutSvg(methods.map((m, i) => ({ v: m[1], c: mcol[i % mcol.length] })), kshort(mt), 'received')}<div class="lgd">${methods.map((m, i) => `<span><i style="background:${mcol[i % mcol.length]}"></i>${esc(m[0])} <b>${mt ? Math.round(m[1] / mt * 100) : 0}%</b></span>`).join('') || '<span class="k">No payments yet.</span>'}</div></div>
- <div class="card"><b>Trip readiness funnel</b><div class="k" style="margin-bottom:6px">From registration to a printed pass</div>${hbars(fRows)}</div></div>
- <div class="card"><b>Collection timeline</b><div class="k" style="margin-bottom:6px">Money received day by day</div>${timeline(days)}</div>
- <div class="card"><b>Section-wise payment status</b><div class="k" style="margin-bottom:6px">Share of students in each section · best collection first</div><div class="lgd" style="margin:4px 0 8px"><span><i style="background:#0f9d6b"></i>Paid</span><span><i style="background:#2563eb"></i>Partial</span><span><i style="background:#f59e0b"></i>Pending</span></div>${hbars(secRows)}</div>
- <div class="ag"><div class="card"><b>Bus seats</b><div class="k" style="margin-bottom:6px">Booked vs capacity (whole trip)</div>${hbars(busRows)}</div><div class="card"><b>Hotel beds</b><div class="k" style="margin-bottom:6px">Occupied vs available beds (whole trip)</div>${hbars(hotRows)}</div></div>
- <div class="card sc"><b>Top pending balances</b><div class="k" style="margin-bottom:6px">Biggest dues first — send a WhatsApp reminder in one tap</div><table><tr><th>#</th><th>Student</th><th>Class / Section</th><th>Roll</th><th>Fee</th><th>Paid</th><th>Balance</th><th></th></tr>${dues.slice(0, 10).map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.s.n)}</b></td><td>${esc(cls2(x.s))}</td><td>${esc(x.s.r)}</td><td>${rs(feeOf(x.s.k))}</td><td>${rs(paid(x.s.k))}</td><td class="no"><b>${rs(x.b)}</b></td><td><button class="btn sm wa" data-a="remind" data-k="${x.s.k}">Remind</button></td></tr>`).join('') || '<tr><td colspan="8" class="k">🎉 Nobody has a pending balance.</td></tr>'}</table>${dues.length > 10 ? `<div class="k" style="margin-top:6px">+ ${dues.length - 10} more — all of them are in the Excel download.</div>` : ''}</div>`
+ <div class="acap" style="margin:2px 0 0"><span class="adot" style="background:#0f9d6b"></span>Green = done / healthy &nbsp;&nbsp;<span class="adot" style="background:#2563eb"></span>Blue = in progress &nbsp;&nbsp;<span class="adot" style="background:#f59e0b"></span>Orange = needs follow-up</div>
+ ${sh(1, 'Overview', 'Six numbers that show where the trip stands today.')}
+ <div class="agd">${kp('💰', 'Collection rate', a.pc + '%', rs(a.c) + ' of ' + rs(a.f), 'Money received ÷ money expected.', a.pc >= 70 ? 'ok' : a.pc >= 40 ? 'pt' : 'no')}${kp('📥', 'Amount received', rs(a.c), last7 ? 'Last 7 days: ' + rs(last7) : 'Nothing in the last 7 days', 'All recorded payments added up.', 'ok')}${kp('⏳', 'Outstanding', rs(a.due), dues.length + ' student' + (dues.length == 1 ? '' : 's') + ' still owe money', 'Expected minus received.', dues.length ? 'no' : 'ok')}${kp('✅', 'Fully paid', a.Paid + ' / ' + a.t, a.Partial + ' partial · ' + a.Pending + ' pending', 'Students who paid their whole fee.', 'ok')}${kp('🧮', 'Average paid', rs(a.Paid + a.Partial ? a.c / (a.Paid + a.Partial) : 0), 'per paying student', 'Received ÷ students who paid anything.', 'pt')}${kp('🚌', 'Seats used', seated + ' / ' + totSeats(), c.buses + ' bus' + (c.buses == 1 ? '' : 'es'), 'Students + teachers booked in buses.', 'pt')}</div>
+ ${sh(2, 'Key insights', 'Plain-language findings written automatically from your data. Read these first.')}
+ <div class="card">${ins.map(x => `<div class="ains"><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join('')}</div>
+ ${sh(3, 'Payments', 'How much money has come in, how it was paid, and which sections are ahead or behind.')}
+ <div class="ag"><div class="card"><b>Payment status</b>${cap('Every student is counted once. Paid = full fee, Partial = part of the fee, Pending = nothing yet. The centre % is students paid in full.')}${donutSvg([{ v: a.Paid, c: '#0f9d6b' }, { v: a.Partial, c: '#2563eb' }, { v: a.Pending, c: '#f59e0b' }], a.t ? Math.round(a.Paid / a.t * 100) + '%' : '0%', 'fully paid')}<div class="lgd"><span><i style="background:#0f9d6b"></i>Paid <b>${a.Paid}</b></span><span><i style="background:#2563eb"></i>Partial <b>${a.Partial}</b></span><span><i style="background:#f59e0b"></i>Pending <b>${a.Pending}</b></span></div></div>
+ <div class="card"><b>Payment methods</b>${cap('Share of the money received by how it was paid (cash, bank, wallet…). The centre shows the total received.')}${donutSvg(methods.map((m, i) => ({ v: m[1], c: mcol[i % mcol.length] })), kshort(mt), 'received')}<div class="lgd">${methods.map((m, i) => `<span><i style="background:${mcol[i % mcol.length]}"></i>${esc(m[0])} <b>${mt ? Math.round(m[1] / mt * 100) : 0}%</b></span>`).join('') || '<span class="k">No payments yet.</span>'}</div></div></div>
+ <div class="card"><b>Collection timeline</b>${cap('Blue bars = money received each day (left scale). Green line = running total (right scale). A flat line means no new payments.')}${timeline(days)}</div>
+ <div class="card"><b>Section-wise payment status</b>${cap('One bar per section, sorted from best to weakest, so sections that need a reminder appear at the bottom. The right-hand figure = fully paid ÷ students and the % of fee collected.')}<div class="lgd" style="margin:4px 0 8px"><span><i style="background:#0f9d6b"></i>Paid</span><span><i style="background:#2563eb"></i>Partial</span><span><i style="background:#f59e0b"></i>Pending</span></div>${hbars(secRows)}</div>
+ ${sh(4, 'Trip readiness', 'Are the paid students actually organised for travel — bus, room and pass?')}
+ <div class="card"><b>Readiness funnel</b>${cap('Each step shows how many students reached it. A big drop between two steps shows pending work (for example: paid but no bus yet).')}${hbars(fRows)}</div>
+ <div class="ag"><div class="card"><b>Bus seats</b>${cap('Seats booked ÷ seats available in each bus. Green = bus is full.')}${hbars(busRows)}</div><div class="card"><b>Hotel beds</b>${cap('Beds occupied ÷ beds available in each hotel (students + teachers).')}${hbars(hotRows)}</div></div>
+ ${sh(5, 'Follow-up list', 'The ten biggest unpaid balances. Tap Remind to open a ready-made WhatsApp message.')}
+ <div class="card sc"><table><tr><th>#</th><th>Student</th><th>Class / Section</th><th>Roll</th><th>Fee</th><th>Paid</th><th>Balance</th><th></th></tr>${dues.slice(0, 10).map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.s.n)}</b></td><td>${esc(cls2(x.s))}</td><td>${esc(x.s.r)}</td><td>${rs(feeOf(x.s.k))}</td><td>${rs(paid(x.s.k))}</td><td class="no"><b>${rs(x.b)}</b></td><td><button class="btn sm wa" data-a="remind" data-k="${x.s.k}">Remind</button></td></tr>`).join('') || '<tr><td colspan="8" class="k">🎉 Nobody has a pending balance.</td></tr>'}</table>${dues.length > 10 ? `<div class="k" style="margin-top:6px">+ ${dues.length - 10} more — all of them are in the Excel download.</div>` : ''}</div>
+ ${sh(6, 'Quick guide', 'What the words and charts on this page mean.')}
+ <div class="card"><dl class="agl">${gd('Show (filter)', 'Limits every chart to one group — All, a year, or Outsiders. Bus and hotel charts always cover the whole trip.')}${gd('Paid / Partial / Pending', 'Paid = whole fee received. Partial = some fee received. Pending = nothing received.')}${gd('Collection rate', 'Money received ÷ money expected. 70% or more is healthy, below 40% needs attention.')}${gd('Outstanding', 'Money still to collect = expected fee − received.')}${gd('Readiness funnel', 'Registered → started paying → fully paid → bus → room → pass. Shows where students are getting stuck.')}${gd('Smart insights', 'Short sentences the software writes for you: weakest section, students without a bus, buses almost full, days left.')}${gd('Download (Excel)', 'Takes all these numbers to a spreadsheet: summary, sections, daily collection, methods, pending balances, buses.')}</dl></div>`
     }
     function anaXls() {
       const c = C(), { a, secs, days, methods, dues, funnel } = anaData(), wb = XLSX.utils.book_new(), ap = (n, r) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(r), n);
@@ -3914,14 +4585,17 @@
       });
       return h + `<div class="bcard add" data-a="addhotel"><div class="bnum plus">＋</div><div class="binfo"><b>Add a hotel</b><span>Then add its rooms</span></div></div></div>`
     }
-    function campusCard() { return `<div class="card" style="max-width:520px"><b style="font-size:17px">🏫 Campuses</b><p class="k">Every campus has its own separate students, payments, buses, hotels and teachers. Click a campus to open its software.</p>${CAMPUSES.map(x => `<div class="row" style="margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:10px"><div><b>${esc(x.place)}</b><div class="k">${esc(x.name)}${x.id == CUR.id ? ' · currently open' : ''}</div></div>${x.id == CUR.id ? '<span class="pill ok">Open</span>' : `<button class="btn sm pri" data-a="campus" data-id="${x.id}">Open ›</button>`}</div>`).join('')}</div>` }
-    function sett() { const c = C(); return campusCard() + `<div class="card" style="max-width:520px"><b style="font-size:17px">Trip settings</b><label>Trip name<input id="s1" value="${esc(c.trip)}"></label><label>Destination<input id="s2" value="${esc(c.dest)}"></label><label>Trip date<input id="s3" type="date" value="${esc(c.date)}"></label><label>Fee per student (Rs)<input id="s4" type="number" min="1" value="${c.fee}"></label><label>Default seats per bus (25 – 28)<input id="s5" type="number" min="25" max="28" value="${Math.min(28, Math.max(25, c.cap))}"></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s6" style="width:auto;margin:0" ${c.busPartial ? 'checked' : ''}> Also allow partial-payment students in the bus list</label><button class="btn pri" data-a="savecfg">Save settings</button><p class="k">Class incharge names are entered inside each section (Sections tab).</p></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import students (by discipline)</b><p class="k">Upload Excel (.xlsx) files for each discipline separately. Each sheet tab becomes a section (e.g. ICS-1, BSCS-1). Columns: <b>Roll No</b>, <b>Student Name</b>, <b>Father Name</b> (optional for 2nd Year).</p>${YRS().map(y => `<label>${yn(y)} students (.xlsx / .json)<input type="file" accept=".xlsx,.json" multiple data-c="imp" data-y="${y}"></label>`).join('')}</div><div class="card" style="max-width:520px"><b style="font-size:17px">Import outsiders (by discipline)</b><p class="k">Choose the discipline, then upload the Excel / CSV of outsiders (columns: <b>Name</b>, <b>Father Name</b>, <b>Contact</b>, <b>Reference</b>). You will see a preview first.</p><label>Discipline for outsiders<select id="outdy">${YRS().map(y => `<option value="${y}">${yn(y)} Outsiders</option>`).join('')}</select></label><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="outimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import teachers</b><p class="k">Upload Excel / CSV of teachers (columns: <b>Name</b>, optional <b>Subject</b>/<b>Reference</b>, <b>Contact</b>). Teachers can be assigned to buses and hotel rooms.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="teachimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import payments (students)</b><p class="k">Upload the Excel / CSV of students whose payment is done (columns: Roll No and/or Student Name, optional Amount). You will see a preview first, then matching students are marked as paid automatically.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="payimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import FINAL master list</b><p class="k">Upload <b>KIPS_Trip_FINAL_Master_List.xlsx</b>. It replaces the student list (section-wise), adds the outsiders, records every payment (including Rs 8,000 toppers), contacts, receipt numbers and class incharges. You see a preview first.</p><input type="file" accept=".xlsx" data-c="masterimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Data &amp; backup</b><p class="k">${cloud == 1 ? 'Your data is stored in the cloud database and is the same on every phone that opens this link.' : 'Cloud database is not connected – data is only on this device.'}</p><button class="btn" data-a="bk">Download backup (JSON)</button><label>Restore from backup<input type="file" accept=".json" data-c="rf"></label>${YRS().includes(2) ? '<label>Auto-detect student list (1st + 2nd year together)<input type="file" accept=".xlsx,.json" multiple data-c="imp"></label>' : ''}</div>` }
+    function campusCard() {
+      const em = (typeof auth != 'undefined' && auth && auth.currentUser) ? auth.currentUser.email : '';
+      return `<div class="card" style="max-width:520px"><b style="font-size:17px">🏫 ${ALLOWED.length > 1 ? 'Campuses' : 'Your campus'}</b>${em ? `<p class="k">Signed in as <b>${esc(em)}</b></p>` : ''}<p class="k">${ALLOWED.length > 1 ? 'Every campus has its own separate students, payments, buses, hotels and teachers. Click a campus to open its software.' : 'This account is assigned to the campus below. Its data is separate from the other campus.'}</p>${ALLOWED.map(x => `<div class="row" style="margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:10px"><div><b>${esc(x.place)}</b><div class="k">${esc(x.name)}${x.id == CUR.id ? ' · currently open' : ''}</div></div>${x.id == CUR.id ? '<span class="pill ok">Open</span>' : `<button class="btn sm pri" data-a="campus" data-id="${x.id}">Open ›</button>`}</div>`).join('')}</div>`
+    }
+    function sett() { const c = C(); return campusCard() + `<div class="card" style="max-width:520px"><b style="font-size:17px">Trip settings</b><label>Trip name<input id="s1" value="${esc(c.trip)}"></label><label>Destination<input id="s2" value="${esc(c.dest)}"></label><label>Trip date<input id="s3" type="date" value="${esc(c.date)}"></label><label>Fee per student (Rs)<input id="s4" type="number" min="1" value="${c.fee}"></label><label>Default seats per bus (25 – 28)<input id="s5" type="number" min="25" max="28" value="${Math.min(28, Math.max(25, c.cap))}"></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s6" style="width:auto;margin:0" ${c.busPartial ? 'checked' : ''}> Also allow partial-payment students in the bus list</label><label>Website link inside pass QR codes<input id="s7" value="${esc(c.qrb || '')}" placeholder="${esc(qrBase())}"></label><p class="k">Leave empty to use this page's own address.${/^https?:$/.test(location.protocol) ? '' : ' <b>⚠ This file is opened from your computer, so a scanned QR cannot open anything yet – type your website address here (the link where this software is hosted).</b>'} Print the passes again after changing it.</p><button class="btn pri" data-a="savecfg">Save settings</button><p class="k">Class incharge names are entered inside each section (Sections tab).</p></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import students (by discipline)</b><p class="k">Upload Excel (.xlsx) files for each discipline separately. Each sheet tab becomes a section (e.g. ICS-1, BSCS-1). Columns: <b>Roll No</b>, <b>Student Name</b>, <b>Father Name</b> (optional for 2nd Year).</p>${YRS().map(y => `<label>${yn(y)} students (.xlsx / .json)<input type="file" accept=".xlsx,.json" multiple data-c="imp" data-y="${y}"></label>`).join('')}</div><div class="card" style="max-width:520px"><b style="font-size:17px">Import outsiders (by discipline)</b><p class="k">Choose the discipline, then upload the Excel / CSV of outsiders (columns: <b>Name</b>, <b>Father Name</b>, <b>Contact</b>, <b>Reference</b>). You will see a preview first.</p><label>Discipline for outsiders<select id="outdy">${YRS().map(y => `<option value="${y}">${yn(y)} Outsiders</option>`).join('')}</select></label><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="outimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import teachers</b><p class="k">Upload Excel / CSV of teachers (columns: <b>Name</b>, optional <b>Subject</b>/<b>Reference</b>, <b>Contact</b>). Teachers can be assigned to buses and hotel rooms.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="teachimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import payments (students)</b><p class="k">Upload the Excel / CSV of students whose payment is done (columns: Roll No and/or Student Name, optional Amount). You will see a preview first, then matching students are marked as paid automatically.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="payimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import FINAL master list</b><p class="k">Upload <b>KIPS_Trip_FINAL_Master_List.xlsx</b>. It replaces the student list (section-wise), adds the outsiders, records every payment (including Rs 8,000 toppers), contacts, receipt numbers and class incharges. You see a preview first.</p><input type="file" accept=".xlsx" data-c="masterimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Data &amp; backup</b><p class="k">${cloud == 1 ? 'Your data is stored in the cloud database and is the same on every phone that opens this link.' : 'Cloud database is not connected – data is only on this device.'}</p><button class="btn" data-a="bk">Download backup (JSON)</button><label>Restore from backup<input type="file" accept=".json" data-c="rf"></label>${YRS().includes(2) ? '<label>Auto-detect student list (1st + 2nd year together)<input type="file" accept=".xlsx,.json" multiple data-c="imp"></label>' : ''}</div>` }
     function render() { const a = document.activeElement; if (a && a.id != 'q' && a.id != 'tq' && a.closest && a.closest('#main') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && !document.hidden) { clearTimeout(render.t); render.t = setTimeout(render, 500); return } render0() }
     function render0() {
       const c = C(); BC = {}; PPL().forEach(s => { const b = info(s.k).bus; if (b) BC[b] = (BC[b] || 0) + 1 });
       $('cname').textContent = CUR.name; document.title = CUR.name + ' – Trip Management'; $('sub').textContent = CUR.place + ' · ' + c.trip + (c.dest ? ' · ' + c.dest : '') + (c.date ? ' · ' + new Date(c.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
       $('nav').innerHTML = [['dash', '📊', 'Dashboard'], ['ana', '📈', 'Analyse'], ['sec', '👥', 'Sections'], ['teach', '👨‍🏫', 'Teachers'], ['bus', '🚌', 'Buses'], ['hot', '🏨', 'Hotels'], ['pass', '🎫', 'Passes'], ['set', '⚙️', 'Settings']].map(v => `<button class="${view == v[0] ? 'on' : ''}" data-a="v" data-v="${v[0]}"><i>${v[1]}</i><span>${v[2]}</span></button>`).join('');
-      $('act').innerHTML = '<button data-a="campus" title="Switch campus">🏫 ' + esc(CUR.place) + '</button><button data-a="addteach">＋ Teacher</button><button data-a="addout">＋ Outsider</button><button data-a="csv">⬇ Report</button><button data-a="out">Sign out</button><span class="bdg">' + (cloud == 1 ? '☁ Cloud synced' : cloud < 0 ? '⚠ This device only' : '… Connecting') + '</span>';
+      $('act').innerHTML = (ALLOWED.length > 1 ? '<button data-a="campus" title="Switch campus">🏫 ' + esc(CUR.place) + '</button>' : '<button style="pointer-events:none" title="Your campus">🏫 ' + esc(CUR.place) + '</button>') + '<button data-a="addteach">＋ Teacher</button><button data-a="addout">＋ Outsider</button><button data-a="csv">⬇ Report</button><button data-a="out">Sign out</button><span class="bdg">' + (cloud == 1 ? '☁ Cloud synced' : cloud < 0 ? '⚠ This device only' : '… Connecting') + '</span>';
       const f = document.activeElement && (document.activeElement.id == 'q' || document.activeElement.id == 'tq') ? document.activeElement.id : '';
       $('main').innerHTML = banner() + { dash, ana: anaView, sec: secs, teach, bus: buses, hot: hotels, pass: passesView, set: sett }[view](); if (view == 'dash') cnt(); rp();
       if (f) { const e = $(f); e.focus(); e.setSelectionRange(e.value.length, e.value.length) }
@@ -3973,7 +4647,7 @@
       else if (a == 'addbus') setCfg({ buses: c.buses + 1 }); else if (a == 'rmbus') setCfg({ buses: c.buses - 1 });
       else if (a == 'busrm') { if (confirm('Remove this passenger from the bus?')) { await setInfo(d.k, { bus: null, seat: null }, true); repop(true); render() } }
       else if (a == 'busadd') { const s = D.find(x => x.r + ' · ' + x.n == $('bq').value && elig(x)); if (!s) return toast('Choose a paid student from the list'); calcBC(); const b = +$('bs').value; if ((BC[b] || 0) >= capOf(b)) return toast('Bus ' + b + ' is full'); (put('info', s.k, { ...info(s.k), bus: b, seat: '' }), ensurePn()) }
-      else if (a == 'savecfg') { await setCfg({ trip: $('s1').value.trim() || 'Educational Trip', dest: $('s2').value.trim(), date: $('s3').value, fee: Math.max(1, +$('s4').value || 16000), cap: Math.min(28, Math.max(25, +$('s5').value || 25)), busPartial: $('s6').checked }); toast('Settings saved') }
+      else if (a == 'savecfg') { await setCfg({ trip: $('s1').value.trim() || 'Educational Trip', dest: $('s2').value.trim(), date: $('s3').value, fee: Math.max(1, +$('s4').value || 16000), cap: Math.min(28, Math.max(25, +$('s5').value || 25)), busPartial: $('s6').checked, qrb: $('s7').value.trim() }); try { localStorage.setItem('kipsQrBase', $('s7').value.trim()) } catch (_) { }; toast('Settings saved') }
       else if (a == 'out') auth.signOut();
       else if (a == 'passes') { await ensurePn(); passes(d.b) }
       else if (a == 'psbus') { await ensurePn(); passBusPop(+d.b) }
@@ -3985,7 +4659,11 @@
         const s = S(d.k), n = normPh(info(d.k).ph || ''); if (!n) return toast('No valid WhatsApp number saved for ' + s.n);
         window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(`Assalam o Alaikum,\nReminder – ${c.trip}${c.dest ? ' (' + c.dest + ')' : ''}\n\nStudent: ${s.n}\nRoll No: ${s.r}\nClass: ${cls2(s)}\nBalance due: ${rs(Math.max(0, feeOf(d.k) - paid(d.k)))}\n\nKindly clear the trip fee at your earliest.\n${CUR.name}, ${CUR.place}`), '_blank')
       }
-      else if (a == 'passall') { await ensurePn(); const l = []; for (let b = 1; b <= c.buses; b++) l.push(...busPax(b)); if (!l.length) return toast('No passengers in any bus yet'); showPasses(l, 'All buses – all passes') }
+      else if (a == 'passall') await printAllPasses()
+      else if (a == 'allpass') await printAllPasses()
+      else if (a == 'alllist') await showAllLists()
+      else if (a == 'pubpass') pubDownload('pass')
+      else if (a == 'pubrec') pubDownload('rec')
       else if (a == 'ps1') { await ensurePn(); showPasses([S(d.k)], 'Pass ' + pnf(S(d.k))) }
       else if (a == 'psgo') psgo(); else if (a == 'tile') tileModal(d.k);
       else if (a == 'tok') { const k = d.k, n = $('ts').value.trim(), b = info(k).bus; let v = ''; if (n) { v = Math.round(+n); if (!(v >= 1 && v <= capOf(b))) return toast('Seat must be between 1 and ' + capOf(b)); if (PPL().some(x => x.k != k && info(x.k).bus == b && +info(x.k).seat == v)) return toast('Seat ' + v + ' is already taken in this bus') } const mv = +$('tmv').value; if (mv) { calcBC(); if ((BC[mv] || 0) >= capOf(mv)) return toast(busName(mv) + ' is full'); await setInfo(k, { bus: mv, seat: null }, true); ensurePn(); toast(S(k).n + ' moved to ' + busName(mv)); render(); return busPop(b) } await setInfo(k, { seat: v || null }, true); busPop(b) }
@@ -4136,10 +4814,14 @@
     const FB = { apiKey: "AIzaSyAe3ncRu7e8Zm8XzYoD72YzesU8sFI06vY", authDomain: "kips-trip2026.firebaseapp.com", projectId: "kips-trip2026", storageBucket: "kips-trip2026.firebasestorage.app", messagingSenderId: "1062070382345", appId: "1:1062070382345:web:249f3ac258052dd5a86dd8" };
     let unsub = []; const auth = (() => { try { firebase.initializeApp(FB); return firebase.auth() } catch (e) { return null } })();
     document.addEventListener('keydown', e => { if (e.key == 'Enter' && e.target.id == 'lp') document.querySelector('[data-a=login]').click(); if (e.key == 'Enter' && e.target.id == 'psq') psgo(); if (e.key == 'Enter' && (e.target.id == 'bps' || e.target.id == 'hps')) { const b = document.querySelector('#bpr [data-a],#hpr [data-a]'); b && b.click() } });
-    if (!auth || FB.apiKey.startsWith('PASTE')) $('lerr').textContent = 'Firebase settings are not filled in this file yet (see setup steps).';
+    if (location.hash.indexOf('#v=') == 0) showPub();
+    else if (!auth || FB.apiKey.startsWith('PASTE')) $('lerr').textContent = 'Firebase settings are not filled in this file yet (see setup steps).';
     else auth.onAuthStateChanged(u => {
       unsub.forEach(f => f()); unsub = [];
       if (!u) { db = null; cloud = 0; D = []; D0 = []; OUT = []; TEACH = []; SDOC = {}; Object.keys(M).forEach(c => M[c] = {}); $('login').style.display = 'flex'; return render() }
+      const al = allowedFor(u.email);
+      if (!al.length) { $('lerr').textContent = 'No campus is assigned to ' + (u.email || 'this account') + '. Please contact the administrator.'; db = null; auth.signOut(); return }
+      ALLOWED = al; if (!al.includes(CUR)) CUR = al[0]; try { localStorage.setItem('kipsCampus', CUR.id) } catch (_) { }
       $('login').style.display = 'none'; startData()
     });
     function startData() {
