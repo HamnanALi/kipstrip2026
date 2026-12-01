@@ -3817,6 +3817,12 @@
 .ubtn{display:inline-flex;gap:4px;align-items:center;border:0;background:none;padding:3px 0;cursor:pointer;color:var(--mut);font:inherit;font-size:12px;width:max-content}
 .gtag{display:inline-block;width:max-content;max-width:100%;font-size:11px;font-weight:700;padding:1px 9px;border-radius:20px;background:var(--gc);color:#fff}
 select.rmsel{max-width:230px}
+.gtag,.binfo span.gtag{color:#fff!important}
+.tls .tl i.av{display:grid;place-items:center;color:#fff;flex:none}
+.binfo span.gtag{display:inline-block;font-size:12px;letter-spacing:.3px;line-height:1.5;margin:2px 0 5px}
+.tmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;align-items:center}
+.mchip{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:20px;background:#e8efff;color:#0a1f5c;border:1px solid #c7d7fe}
+.mchip.off{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
 .gbuses{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
 label.gbus{display:flex;gap:10px;align-items:center;margin:0;padding:9px 12px;border:1px solid var(--bd);border-radius:12px;cursor:pointer;background:#fff;color:#12203a}
 label.gbus.on{border-color:#1d4ed8;background:#eef4ff}label.gbus input{width:18px;height:18px;margin:0;flex:none}label.gbus small{display:block;color:#667391}
@@ -3903,6 +3909,7 @@ label.gbus.on{border-color:#1d4ed8;background:#eef4ff}label.gbus input{width:18p
     const GCOL = [['#1d4ed8', 'Blue'], ['#0f766e', 'Green'], ['#b91c1c', 'Red'], ['#7c3aed', 'Purple'], ['#c2410c', 'Orange'], ['#be185d', 'Pink'], ['#334155', 'Grey']];
     const groups = () => C().groups || [], grpById = id => groups().find(g => g.id == id), grpOf = k => grpById((M.info[k] || {}).gp), busGrp = b => grpById(((C().bi || {})[b] || {}).gp);
     const gTag = g => g ? `<span class="gtag" style="--gc:${esc(g.color || '#1d4ed8')}">${esc(g.name)}</span>` : '';
+    const teamOf = k => grpOf(k) || (((M.info[k] || {}).bus) ? busGrp(M.info[k].bus) : undefined);
     const gOpts = cur => `<option value="">— no group —</option>` + groups().map(g => `<option value="${g.id}" ${g.id == cur ? 'selected' : ''}>${esc(g.name)}</option>`).join('');
     const genRoomNames = (raw, cnt) => { raw = String(raw || '').trim(); if (!raw) return []; if (cnt <= 1) return [raw]; const m = raw.match(/^(.*?)(\d+)$/); if (m) { const p = m[1], n = +m[2], w = m[2].length; return Array.from({ length: cnt }, (_, i) => p + String(n + i).padStart(w, '0')) } return Array.from({ length: cnt }, (_, i) => i == 0 ? raw : raw + '-' + (i + 1)) };
     const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-US'), yn = y => y == 1 ? '1st Year' : y == 2 ? '2nd Year' : y == 4 ? 'BS' : y == 5 ? 'Teachers' : 'Outsiders', cls2 = s => s.y == 5 ? ('Teacher' + (s.subj ? ' · ' + s.subj : '')) : s.y == 3 ? (s.dy && s.dy != 3 ? yn(s.dy) + ' Outsider' : 'Outsider') : yn(s.y) + ' · ' + s.s, S = k => D.find(x => x.k == k) || TEACH.find(x => x.k == k);
@@ -3992,17 +3999,18 @@ label.gbus.on{border-color:#1d4ed8;background:#eef4ff}label.gbus input{width:18p
     let PUBM = null;
     function passModel(s) {
       const c = C(), i = info(s.k), b = i.bus || 0, I = c.bi[b] || {}, bno = b ? busNo(b) : 0, role = s.y == 5 ? 'T' : s.y == 3 ? 'O' : 'S', ht = hotelOf(s.k), rm = roomOf(s.k);
-      return { ci: Math.max(0, CAMPUSES.findIndex(x => x.id == CUR.id)), bno, pn: pnf(s), role, n: s.n, f: role == 'S' || role == 'O' ? (s.f || '') : '', val: role == 'T' ? (s.subj || 'Staff') : role == 'O' ? (s.ref || '') : s.s + ' / ' + s.r, bus: b, bn: b ? busName(b) : '', seat: i.seat || '', ht: ht ? ht.name : '', rm: rm ? String(rm.no) : '', fee: role == 'T' ? 0 : feeOf(s.k), pd: role == 'T' ? 0 : paid(s.k), ts: new Date().toISOString(), trip: c.trip, dest: c.dest || '', tdate: c.date || '', pays: role == 'T' ? [] : pays(s.k).map(p => [p.a, p.at, p.rc, p.m || '']), ics: [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]) }
+      return { ci: Math.max(0, CAMPUSES.findIndex(x => x.id == CUR.id)), gp: (teamOf(s.k) || {}).name || '', bno, pn: pnf(s), role, n: s.n, f: role == 'S' || role == 'O' ? (s.f || '') : '', val: role == 'T' ? (s.subj || 'Staff') : role == 'O' ? (s.ref || '') : s.s + ' / ' + s.r, bus: b, bn: b ? busName(b) : '', seat: i.seat || '', ht: ht ? ht.name : '', rm: rm ? String(rm.no) : '', fee: role == 'T' ? 0 : feeOf(s.k), pd: role == 'T' ? 0 : paid(s.k), ts: new Date().toISOString(), trip: c.trip, dest: c.dest || '', tdate: c.date || '', pays: role == 'T' ? [] : pays(s.k).map(p => [p.a, p.at, p.rc, p.m || '']), ics: [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]) }
     }
     function qrUrl(m) {
       const f = [1, m.ci, m.pn, m.role, m.n, m.f, m.val, m.bus, m.bn, m.seat, m.ht, m.rm, m.fee, m.pd, dnum(m.ts).toString(36), m.trip, m.dest, m.tdate, m.pays.length].map(clean);
       f.push(m.pays.slice(-3).map(p => [p[0], dnum(p[1]).toString(36), clean(p[2]), clean(String(p[3]).slice(0, 14))].join('^')).join('~'));
       f.push(clean(m.bno || ''));
+      f.push(clean(m.gp || ''));
       return qrBase() + '#v=' + b64u(f.join('|'))
     }
     function pubDecode(h) {
       const f = ub64(h).split('|'); if (f[0] != '1' || f.length < 19) throw 0; const t0 = new Date('2020-01-01T00:00:00Z').getTime(), dt = x => new Date(t0 + parseInt(x, 36) * 864e5).toISOString();
-      return { ci: +f[1] || 0, pn: f[2], role: f[3], n: f[4], f: f[5], val: f[6], bus: +f[7] || 0, bno: +f[20] || +f[7] || 0, bn: f[8], seat: f[9], ht: f[10], rm: f[11], fee: +f[12] || 0, pd: +f[13] || 0, ts: dt(f[14]), trip: f[15], dest: f[16], tdate: f[17], npay: +f[18] || 0, pays: (f[19] || '').split('~').filter(Boolean).map(p => { const q = p.split('^'); return [+q[0] || 0, dt(q[1]), q[2] || '', q[3] || ''] }), ics: [] }
+      return { ci: +f[1] || 0, pn: f[2], role: f[3], n: f[4], f: f[5], val: f[6], bus: +f[7] || 0, bno: +f[20] || +f[7] || 0, bn: f[8], gp: f[21] || '', seat: f[9], ht: f[10], rm: f[11], fee: +f[12] || 0, pd: +f[13] || 0, ts: dt(f[14]), trip: f[15], dest: f[16], tdate: f[17], npay: +f[18] || 0, pays: (f[19] || '').split('~').filter(Boolean).map(p => { const q = p.split('^'); return [+q[0] || 0, dt(q[1]), q[2] || '', q[3] || ''] }), ics: [] }
     }
     function qrSvg(url, x, y, size) {
       const q = qrEncode(url), u = size / q.n; let d = '';
@@ -4012,6 +4020,16 @@ label.gbus.on{border-color:#1d4ed8;background:#eef4ff}label.gbus input{width:18p
     const fsz = (t, max, size, k) => Math.max(7, Math.min(size, max / (Math.max(1, String(t).length) * (k || .66))));
     const TKP = 'M34 14H387A13 13 0 0 0 413 14H534A26 26 0 0 1 560 40V368A26 26 0 0 1 534 394H413A13 13 0 0 0 387 394H34A26 26 0 0 1 8 368V40A26 26 0 0 1 34 14Z';
     const FONT = `font-family="Arial,Helvetica,'Liberation Sans',sans-serif"`;
+    /* "TEAM A" is drawn like the bus: small word TEAM, big letter A. Longer names use up to two lines. */
+    function teamBlock(name) {
+      name = String(name || '').trim().replace(/\s+/g, ' '); if (!name) return null;
+      const x = name.match(/^(team|group)[\s\-:]+(.+)$/i), label = x ? x[1].toUpperCase() : 'GROUP', v = (x ? x[2] : name).toUpperCase();
+      let lines = [v];
+      if (v.length > 7 && v.includes(' ')) { const w = v.split(' '); let best; for (let i = 1; i < w.length; i++) { const two = [w.slice(0, i).join(' '), w.slice(i).join(' ')], len = Math.max(two[0].length, two[1].length); if (!best || len < best.len) best = { two, len } } lines = best.two }
+      let size = Math.min(lines.length > 1 ? 18 : 40, 112 / (Math.max(...lines.map(l => l.length)) * .72));
+      if (size < 10) { size = 10; lines = lines.map(l => l.length > 15 ? l.slice(0, 14) + '…' : l) }
+      return { label, lines, size: +size.toFixed(2) }
+    }
     const wrapTxt = (t, maxW, size, k) => { t = String(t || '').trim(); for (let sz = size; sz >= 11; sz -= 1) { const L = []; let cur = ''; t.split(/\s+/).forEach(x => { const n = cur ? cur + ' ' + x : x; if (n.length * sz * k <= maxW) cur = n; else { if (cur) L.push(cur); cur = x } }); if (cur) L.push(cur); if (L.length <= 2 && L.every(l => l.length * sz * k <= maxW)) return { L, sz } } return { L: [t.slice(0, Math.max(3, Math.floor(maxW / (11 * k)) - 1)) + '…'], sz: 11 } };
     /* Pass: same layout as the original pass, drawn in pure black so it prints sharply on red paper with a black & white printer (white = unprinted = paper colour) */
     function passSvg(m, o) {
@@ -4020,6 +4038,11 @@ label.gbus.on{border-color:#1d4ed8;background:#eef4ff}label.gbus input{width:18p
       const sub = CUR.pass2 + (m.tdate ? ' · ' + fdd(m.tdate) : ''), nw = wrapTxt(m.n, 238, 21, .58), nb = 136 + (nw.L.length - 1) * nw.sz * 1.14, yA = nb + 26, yB = yA + 44, yC = yB + 44;
       const logo = o.ref ? `<g clip-path="url(#tkl)"><use href="#lgS" x="20" y="16" width="48" height="48"/></g>` : `<image href="${LOGO}" x="20" y="16" width="48" height="48" clip-path="url(#tkl)"/>`;
       const sign = o.ref ? `<use href="#sgS" x="410" y="336" width="98" height="48"/>` : `<image href="${signImg()}" x="410" y="336" width="98" height="48"/>`;
+      const bnum = m.bno || m.bus || '—', team = teamBlock(m.gp);
+      const busBlock = !team ? X(85, 128, 'BUS', 15, 800, 'letter-spacing="5"') + X(85, 236, bnum, fsz(String(bnum), 112, 98, .6), 900)
+        : X(85, 118, 'BUS', 13, 800, 'letter-spacing="5"') + X(85, 189, bnum, fsz(String(bnum), 112, 76, .6), 900)
+        + '<rect x="30" y="204" width="110" height="3" rx="1.5"/>' + X(85, 224, team.label, 13, 800, 'letter-spacing="4"')
+        + team.lines.map((l, i) => X(85, team.lines.length > 1 ? 247 + i * (team.size + 2) : 266, l, team.size, 900)).join('');
       const kv = (x, y, l, v, w) => X(x, y, l, 9, 800, 'letter-spacing="1.8"') + X(x, y + 18, v || '—', fsz(v || '—', w, 15, .56), 700);
       const ics = m.ics && m.ics.length ? m.ics.slice(0, 2).map((c, j) => { const x = 22 + j * 158; return X(x, 347, m.ics.length > 1 ? 'INCHARGE ' + (j + 1) : 'BUS INCHARGE', 9, 800, 'letter-spacing="1.8"') + X(x, 364, c[0] || '—', fsz(c[0] || '—', 150, 15.5, .58), 800) + X(x, 380, '☎ ' + (c[1] || '—'), 13.5, 800) }).join('') : (o.noIc ? X(22, 360, 'Bus incharge: contact the college trip desk', 12, 700) : X(22, 364, 'BUS INCHARGE  —', 12, 800));
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 410" ${o.ref ? 'style="display:block;width:100%;height:100%"' : 'width="1160" height="820"'}><defs><clipPath id="tkc"><rect x="2.5" y="2.5" width="575" height="405" rx="14"/></clipPath><clipPath id="tkl"><circle cx="44" cy="40" r="24"/></clipPath><pattern id="tks" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#000"/></pattern></defs>
@@ -4029,7 +4052,7 @@ label.gbus.on{border-color:#1d4ed8;background:#eef4ff}label.gbus input{width:18p
 <g ${P}>${X(82, 38, CUR.pass1, fsz(CUR.pass1, 368, 25, .72), 900, 'letter-spacing=".3"')}${X(82, 61, sub, fsz(sub, 368, 13.5, .58), 700, 'letter-spacing=".4"')}</g>
 <rect x="466" y="10" width="98" height="56" rx="10" ${P}/><g text-anchor="middle">${X(515, 28, 'TRIP PASS', 9.5, 800, 'letter-spacing="2"')}${X(515, 58, m.pn, 29, 900)}</g>
 <rect x="0" y="76" width="580" height="9" fill="url(#tks)"/><rect x="0" y="76" width="580" height="2.5"/><rect x="0" y="82.5" width="580" height="2.5"/>
-<rect x="20" y="96" width="130" height="224" rx="16"/><g ${P} text-anchor="middle">${X(85, 128, 'BUS', 15, 800, 'letter-spacing="5"')}${X(85, 236, m.bno || m.bus || '—', fsz(String(m.bno || m.bus || '—'), 112, 98, .6), 900)}</g>
+<rect x="20" y="96" width="130" height="224" rx="16"/><g ${P} text-anchor="middle">${busBlock}</g>
 <rect x="34" y="276" width="102" height="25" rx="12.5" ${P}/><text x="85" y="293.5" text-anchor="middle" font-size="12" font-weight="900" letter-spacing="1.6">${role}</text>
 ${X(168, 114, nl, 9.5, 800, 'letter-spacing="2"')}${nw.L.map((l, i) => X(168, 138 + i * nw.sz * 1.14, l, nw.sz, 900)).join('')}
 ${kv(168, yA, lab, m.val, 112)}${kv(292, yA, 'ROOM #', m.rm, 112)}${kv(168, yB, 'HOTEL', m.ht, 238)}${kv(168, yC, 'TRIP', m.trip + (m.dest ? ' · ' + m.dest : ''), 238)}
@@ -4081,7 +4104,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       el.innerHTML = `<div class="pb"><div class="pk"><div class="phd"><img src="${LOGO}" alt=""><div><b>${esc(CUR.pass1)}</b><span>${esc(CUR.pass2)}</span></div></div>
  <div class="ptape">TRIP PASS • ADMIT ONE • TRIP PASS • ADMIT ONE •</div>
  <div class="pbody"><div class="pid"><div class="pav">${esc(ini(m.n))}</div><div style="min-width:0"><h1>${esc(m.n)}</h1>${m.f ? `<p>S/O ${esc(m.f)}</p>` : ''}<span class="pbadge">${t ? 'TEACHER' : m.role == 'O' ? 'OUTSIDER' : 'STUDENT'}</span></div><div class="pno"><small>PASS NO.</small><b>${esc(m.pn)}</b></div></div>
- <div class="ptg">${tile(lab, m.val)}${tile('Bus', m.bus ? (m.bn || 'Bus ' + m.bus) : '—')}${tile('Seat', m.seat)}${tile('Hotel', m.ht)}${tile('Room', m.rm)}${tile('Trip date', m.tdate ? fdd(m.tdate) : '—')}</div>
+ <div class="ptg">${tile(lab, m.val)}${tile('Bus', m.bus ? (m.bn || 'Bus ' + m.bus) : '—')}${tile('Seat', m.seat)}${tile('Hotel', m.ht)}${tile('Room', m.rm)}${tile('Trip date', m.tdate ? fdd(m.tdate) : '—')}${m.gp ? `<div class="ptl" style="grid-column:1/-1"><small>Team / Group</small><b>${esc(m.gp)}</b></div>` : ''}</div>
  <div class="ptrip"><small>TRIP</small><b>${esc(m.trip)}${m.dest ? ' – ' + esc(m.dest) : ''}</b></div></div></div>
  ${t ? '' : `<div class="pk"><div class="pbody"><div class="prow"><b style="font-size:19px;font-weight:900">Payment</b><span class="pst ${stt[1]}">${stt[0].toUpperCase()}</span></div><div class="pm3"><div><small>Fee</small><b>${rs(m.fee)}</b></div><div><small>Paid</small><b>${rs(m.pd)}</b></div><div><small>Balance</small><b>${rs(bal)}</b></div></div><div class="pbr"><i style="width:${pc}%"></i></div>${m.pays.length ? `<div class="prl">${m.pays.map(p => `<div><span>${fdd(p[1])}<small>${esc(p[2])}</small></span><b>${rs(p[0])}</b></div>`).join('')}${m.npay > m.pays.length ? `<small class="pmuted">Showing the latest ${m.pays.length} of ${m.npay} payments</small>` : ''}</div>` : '<p class="pmuted">No payment recorded yet.</p>'}</div></div>`}
  <button class="pbtn" data-a="pubpass">⬇ Download pass</button>${t ? '' : `<button class="pbtn alt" data-a="pubrec" ${m.pd > 0 ? '' : 'disabled'}>⬇ Download payment receipt</button>`}
@@ -4242,6 +4265,9 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
     const busList = b => PPL().filter(s => info(s.k).bus == b).sort((x, y) => (+info(x.k).seat || 999) - (+info(y.k).seat || 999) || (x.y == 5 ? -1 : 0) - (y.y == 5 ? -1 : 0) || x.s.localeCompare(y.s) || x.r.localeCompare(y.r, undefined, { numeric: true }));
     const subTxt = s => s.y == 5 ? 'Teacher' + (s.subj ? ' · ' + esc(s.subj) : '') : s.y == 3 ? 'Outsider · ' + esc(s.ref || '') : s.s + ' · ' + esc(s.r);
     const tileH = (s, cl, rm, extra) => `<div class="tl" ${cl ? `data-a="${cl}" data-k="${s.k}"` : ''} title="${esc(s.n)}"><button class="tx" data-a="${rm}" data-k="${s.k}" title="Remove">✕</button><i class="av${s.y == 5 ? ' tch' : ''}">${ini(s.n)}</i><div><b>${esc(s.n)}</b><small>${subTxt(s)}</small>${extra || ''}</div></div>`;
+    const teamChip = k => gTag(teamOf(k)) || '<span class="mchip off">No team</span>';
+    const stayMeta = s => { const h = hotelOf(s.k), r = roomOf(s.k), seat = info(s.k).seat; return `<div class="tmeta">${seat ? `<span class="mchip">💺 Seat ${esc(seat)}</span>` : ''}${h && r ? `<span class="mchip">🏨 ${esc(h.name)} · Room ${esc(r.no)}</span>` : '<span class="mchip off">🏨 No room yet</span>'}${teamChip(s.k)}</div>` };
+    const rideMeta = s => { const b = info(s.k).bus, seat = info(s.k).seat; return `<div class="tmeta">${b ? `<span class="mchip">🚌 ${esc(busName(b))}${seat ? ' · Seat ' + esc(seat) : ''}</span>` : '<span class="mchip off">🚌 No bus yet</span>'}${teamChip(s.k)}</div>` };
     const sugH = (l, act, ex, fn) => l.map(s => `<div class="sg"><i class="av${s.y == 5 ? ' tch' : ''}">${ini(s.n)}</i><span><b>${esc(s.n)}</b><small>${subTxt(s)}</small></span>${fn ? fn(s) : `<button class="btn sm pri" data-a="${act}" data-k="${s.k}" ${ex}>＋ Add</button>`}</div>`).join('');
     function repop(f) { if (!POP) return; if (POP.t == 'bus') busPop(POP.b, f); else if (POP.t == 'hotel') hotelPop(POP.h); else if (POP.t == 'room') roomPop(POP.h, POP.r, f); else if (POP.t == 'group') groupPop(POP.g, f) }
     function rp() { if (!POP) return; const a = document.activeElement; if (a && a.closest && a.closest('#modal') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return; repop() }
@@ -4256,7 +4282,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
   <div class="bf">${inp('inc', 'Incharge 1 name', I.inc)}${inp('ph', 'Incharge 1 phone', I.ph)}${inp('inc2', 'Incharge 2 name (optional)', I.inc2)}${inp('ph2', 'Incharge 2 phone', I.ph2)}</div>
   </div>
   <div class="pcol"><div class="srch"><input id="bps" placeholder="🔍 Search a paid student or teacher (name / roll no)…" autocomplete="off"><div id="bpr" class="sug"></div></div>
-  <div class="tls big">${l.map(s => tileH(s, 'tile', 'busrm', info(s.k).seat ? `<i>Seat ${info(s.k).seat}</i>` : '')).join('') || '<div class="k" style="padding:14px">No passengers yet – search above to add the first one.</div>'}</div></div></div>`, `<div class="bbadge">${busNo(b)}</div>`));
+  <div class="tls big">${l.map(s => tileH(s, 'tile', 'busrm', stayMeta(s))).join('') || '<div class="k" style="padding:14px">No passengers yet – search above to add the first one.</div>'}</div></div></div>`, `<div class="bbadge">${busNo(b)}</div>`));
       if (f) setTimeout(() => { const e = $('bps'); e && innerWidth > 700 && e.focus({ preventScroll: true }) }, 40)
     }
     function busSug() {
@@ -4303,7 +4329,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
  <div class="capwrap"><div class="capbar"><i class="o" style="width:${R.cap ? l.length / R.cap * 100 : 0}%"></i><i class="s" id="rcs" style="width:${R.cap ? Math.min(100, n / R.cap * 100) : 0}%"></i></div><div class="k"><b>${l.length}</b> in room · <b>${free}</b> free bed${free == 1 ? '' : 's'} · ${R.cap} beds in total</div></div>
  <div class="rtabs"><button class="${RT == 'bus' ? 'on' : ''}" data-a="rtab" data-t="bus">🚌 Add from bus</button><button class="${RT == 'search' ? 'on' : ''}" data-a="rtab" data-t="search">🔍 Search student / teacher</button></div>
  ${RT == 'bus' ? fromBus : search}
- <div class="rsec"><div class="rhead">In this room <span class="pill ${l.length >= R.cap ? 'ok' : 'pt'}">${l.length}/${R.cap}</span></div><div class="tls big" style="margin-top:8px">${l.map(s => tileH(s, 'rtile', 'hrm')).join('') || '<div class="k" style="padding:14px">Empty room – add students from a bus or use search.</div>'}</div></div>`, '<div class="bbadge">🛏️</div>'));
+ <div class="rsec"><div class="rhead">In this room <span class="pill ${l.length >= R.cap ? 'ok' : 'pt'}">${l.length}/${R.cap}</span></div><div class="tls big" style="margin-top:8px">${l.map(s => tileH(s, 'rtile', 'hrm', rideMeta(s))).join('') || '<div class="k" style="padding:14px">Empty room – add students from a bus or use search.</div>'}</div></div>`, '<div class="bbadge">🛏️</div>'));
       if (f && RT == 'search') setTimeout(() => { const e = $('hps'); e && innerWidth > 700 && e.focus({ preventScroll: true }) }, 40)
     }
     function roomSug() {
