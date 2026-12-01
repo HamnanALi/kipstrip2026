@@ -3817,6 +3817,16 @@
 .ubtn{display:inline-flex;gap:4px;align-items:center;border:0;background:none;padding:3px 0;cursor:pointer;color:var(--mut);font:inherit;font-size:12px;width:max-content}
 .gtag{display:inline-block;width:max-content;max-width:100%;font-size:11px;font-weight:700;padding:1px 9px;border-radius:20px;background:var(--gc);color:#fff}
 select.rmsel{max-width:230px}
+/* incharge lists. The header must not be "sticky": in print it covered the first row */
+.lst .lt th{position:static!important;white-space:nowrap;overflow:hidden}
+.lst .lt{table-layout:fixed}
+.lst .lt td{white-space:nowrap;overflow:hidden;padding:0 3px!important}
+.lst .lt td.wr{white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+.lst .lt td.hr{font-size:7pt!important}
+.lst .lt td.rn{text-align:center}
+.lst .lt th.ck,.lst .lt td.ck{width:auto;padding:0!important}
+.lst .lb{text-align:center;line-height:1.15}.lst .lb small{display:block;font-size:11pt;letter-spacing:.5px}
+.lst .li .stay{flex-basis:100%;font-size:8.5pt;line-height:1.25}
 .gtag,.binfo span.gtag{color:#fff!important}
 .tls .tl i.av{display:grid;place-items:center;color:#fff;flex:none}
 .binfo span.gtag{display:inline-block;font-size:12px;letter-spacing:.3px;line-height:1.5;margin:2px 0 5px}
@@ -4123,36 +4133,53 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       if (!(I.inc && I.ph) && !confirm('Bus incharge name or phone is missing. Print anyway?')) return;
       showPasses(l, busName(b) + ' – all passes')
     }
+    const colg = w => '<colgroup>' + w.map(x => `<col style="width:${(x / 2.81).toFixed(3)}%">`).join('') + '</colgroup>';
+    /* hotels and room numbers used by a set of passengers: [[hotel, [rooms]]] */
+    const stayList = ps => { const H = {}; ps.forEach(s => { const h = hotelOf(s.k), r = roomOf(s.k); if (h && r) (H[h.name] = H[h.name] || new Set()).add(String(r.no)) }); return Object.entries(H).map(([h, set]) => [h, [...set].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))]) };
+    const stayText = ps => stayList(ps).map(([h, r]) => h + ': ' + r.join(', ')).join('  |  ');
+    /* the bus's own team first, then any other team found among its passengers */
+    const busTeams = (b, ps) => [...new Set([(busGrp(b) || {}).name, ...ps.map(s => (teamOf(s.k) || {}).name)].filter(Boolean))].join(', ');
+    /* shrink long text so every row stays on one line and the page keeps its height */
+    function fitCells() {
+      document.querySelectorAll('#mb .lst .lt td:not(.ck):not(.wr)').forEach(td => { let z = parseFloat(getComputedStyle(td).fontSize); while (td.scrollWidth > td.clientWidth + 1 && z > 9) { z -= .5; td.style.setProperty('font-size', z + 'px', 'important') } if (td.scrollWidth > td.clientWidth + 1) td.classList.add('wr') })
+    }
     function listPage(b) {
       const c = C(), I = c.bi[b] || {}, cap = capOf(b), TK = 7, l = PPL().filter(s => info(s.k).bus == b).sort((x, y) => (+info(x.k).seat || 999) - (+info(y.k).seat || 999) || (x.y == 5 ? -1 : x.y == 3 ? 1 : 0) - (y.y == 5 ? -1 : y.y == 3 ? 1 : 0) || x.s.localeCompare(y.s) || x.r.localeCompare(y.r, undefined, { numeric: true }));
       if (!l.length) return '';
       const rh = Math.max(4.4, Math.min(8, 146 / (l.length + 0.5))).toFixed(2), fs = rh < 5.6 ? 8 : rh < 6.8 ? 8.5 : 9;
-      const ics = [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]), rows = l.map((s, i) => { const o = info(s.k); return `<tr><td>${i + 1}</td><td>${pnf(s)}</td><td>${o.seat || ''}</td><td><b>${esc(s.n)}</b></td><td>${s.y == 5 ? 'Teacher' : esc(s.f)}</td><td>${s.y == 5 ? esc(s.subj || 'Staff') : s.y == 3 ? 'Ref: ' + esc(s.ref) : esc(s.s) + ' / ' + esc(s.r)}</td><td>${esc([o.ph, o.ph2].filter(Boolean).join(' / '))}</td>${'<td class="ck"></td>'.repeat(TK)}</tr>` }).join('');
-      return `<div class="lst" style="--rh:${rh}mm;--fs:${fs}pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Passenger list · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">${esc(busName(b).toUpperCase())}</div></div>
- <div class="li">${ics.map((x, j) => `<span><b>Incharge ${j + 1}:</b> ${esc(x[0]) || '—'} ☎ ${esc(x[1]) || '—'}</span>`).join('') || '<span><b>Incharge:</b> —</span>'}<span><b>Passengers:</b> ${l.length} / ${cap}</span></div>
- <table class="lt"><thead><tr><th>#</th><th>Pass</th><th>Seat</th><th>Name</th><th>Father / Role</th><th>Section / Roll #</th><th>Contact</th>${'<th class="ck">✓</th>'.repeat(TK)}</tr></thead><tbody>${rows}</tbody></table>
+      const ics = [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]), rows = l.map((s, i) => { const o = info(s.k); return `<tr><td>${i + 1}</td><td>${pnf(s)}</td><td>${o.seat || ''}</td><td><b>${esc(s.n)}</b></td><td>${s.y == 5 ? 'Teacher' : esc(s.f)}</td><td>${s.y == 5 ? esc(s.subj || 'Staff') : s.y == 3 ? 'Ref: ' + esc(s.ref) : esc(s.s) + ' / ' + esc(s.r)}</td><td>${esc([o.ph, o.ph2].filter(Boolean).join(' / '))}</td><td><b>${esc((teamOf(s.k) || {}).name || '—')}</b></td><td>${esc((roomOf(s.k) && hotelOf(s.k) || {}).name || '—')}</td><td class="rn"><b>${esc((roomOf(s.k) || {}).no || '—')}</b></td>${'<td class="ck"></td>'.repeat(TK)}</tr>` }).join('');
+      const teams = busTeams(b, l), stay = stayText(l);
+      return `<div class="lst" style="--rh:${rh}mm;--fs:${fs}pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Passenger list · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">${esc(busName(b).toUpperCase())}${teams ? `<small>${esc(teams)}</small>` : ''}</div></div>
+ <div class="li">${ics.map((x, j) => `<span><b>Incharge ${j + 1}:</b> ${esc(x[0]) || '—'} ☎ ${esc(x[1]) || '—'}</span>`).join('') || '<span><b>Incharge:</b> —</span>'}<span><b>Passengers:</b> ${l.length} / ${cap}</span><span><b>Team:</b> ${esc(teams) || '—'}</span><span class="stay"><b>Hotel &amp; rooms:</b> ${esc(stay) || '—'}</span></div>
+ <table class="lt">${colg([6, 10, 8, 40, 33, 28, 28, 18, 32, 14, ...Array(TK).fill(64 / TK)])}<thead><tr><th>#</th><th>Pass</th><th>Seat</th><th>Name</th><th>Father / Role</th><th>Section / Roll #</th><th>Contact</th><th>Team</th><th>Hotel</th><th>Room</th>${'<th class="ck">✓</th>'.repeat(TK)}</tr></thead><tbody>${rows}</tbody></table>
  <div class="lf"><span>Bus Incharge</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal / Trip Head</span></div></div>`
     }
     function dirPage() {
-      const c = C(), bs = Array.from({ length: c.buses }, (_, i) => i + 1), rh = Math.max(8, Math.min(13, 128 / (bs.length + 1))).toFixed(2);
-      const rows = bs.map(b => { const I = c.bi[b] || {}, n = PPL().filter(s => info(s.k).bus == b).length; return `<tr><td>${busNo(b)}</td><td><b>${esc(busName(b))}</b></td><td><b>${esc(I.inc) || '—'}</b></td><td>${esc(I.ph) || '—'}</td><td><b>${esc(I.inc2) || '—'}</b></td><td>${esc(I.ph2) || '—'}</td><td>${n} / ${capOf(b)}</td><td style="width:38mm"></td></tr>` }).join('');
-      return `<div class="lst" style="--rh:${rh}mm;--fs:10.5pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Bus incharges directory · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">ALL BUSES</div></div>
- <div class="li"><span><b>Total buses:</b> ${c.buses}</span><span><b>Passengers:</b> ${PPL().filter(s => info(s.k).bus).length}</span></div>
- <table class="lt"><thead><tr><th>#</th><th>Bus</th><th>Incharge 1</th><th>Phone</th><th>Incharge 2</th><th>Phone</th><th>Passengers</th><th>Signature</th></tr></thead><tbody>${rows}</tbody></table>
- <div class="lf"><span>Trip Head</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal</span></div></div>`
+      const c = C(), all = PPL(), bs = Array.from({ length: c.buses }, (_, i) => i + 1), base = Math.max(6.2, Math.min(12, 128 / (bs.length + 1)));
+      const rows = bs.map(b => {
+        const I = c.bi[b] || {}, ps = all.filter(s => info(s.k).bus == b), stay = stayList(ps).map(([h, r]) => h + ': ' + r.join(', ')), lines = stay.reduce((a, t) => a + Math.ceil(t.length / 62), 0), h = Math.max(base, lines * 2.9 + 1);
+        return { h, html: `<tr style="--rh:${h.toFixed(2)}mm"><td>${busNo(b)}</td><td><b>${esc(busName(b))}</b></td><td><b>${esc(busTeams(b, ps)) || '—'}</b></td><td><b>${esc(I.inc) || '—'}</b></td><td>${esc(I.ph) || '—'}</td><td><b>${esc(I.inc2) || '—'}</b></td><td>${esc(I.ph2) || '—'}</td><td>${ps.length} / ${capOf(b)}</td><td class="wr hr">${stay.map(esc).join('<br>') || '—'}</td><td></td></tr>` }
+      });
+      const pages = []; let cur = [], used = 0; rows.forEach(r => { if (cur.length && used + r.h > 146) { pages.push(cur); cur = []; used = 0 } cur.push(r); used += r.h }); if (cur.length) pages.push(cur);
+      const teamSum = groups().map(g => { const l = bs.filter(b => (busGrp(b) || {}).id == g.id); return l.length ? `${g.name}: ${l.map(b => 'Bus ' + busNo(b)).join(', ')}` : '' }).filter(Boolean);
+      return pages.map((pg, i) => `<div class="lst dir" style="--fs:9pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Bus incharges directory · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">ALL BUSES${pages.length > 1 ? `<small>Page ${i + 1} of ${pages.length}</small>` : ''}</div></div>
+ <div class="li"><span><b>Total buses:</b> ${c.buses}</span><span><b>Passengers:</b> ${all.filter(s => info(s.k).bus).length}</span>${teamSum.length ? `<span class="stay"><b>Teams:</b> ${esc(teamSum.join('  |  '))}</span>` : ''}</div>
+ <table class="lt">${colg([8, 19, 19, 45, 22, 36, 22, 13, 77, 20])}<thead><tr><th>#</th><th>Bus</th><th>Team</th><th>Incharge 1</th><th>Phone</th><th>Incharge 2</th><th>Phone</th><th>Seats</th><th>Hotel &amp; room numbers</th><th>Signature</th></tr></thead><tbody>${pg.map(r => r.html).join('')}</tbody></table>
+ <div class="lf"><span>Trip Head</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal</span></div></div>`).join('')
     }
     function showList(b) {
       POP = null; const h = listPage(b); if (!h) return toast('No passengers in ' + busName(b)); PL = { list: [], title: '' };
       modal(`<div class="tools noprint" style="max-width:760px"><b>${esc(busName(b))} – incharge list</b><span class="k">${PPL().filter(s => info(s.k).bus == b).length} passengers</span><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">Choose <b>Save as PDF</b>, paper size A4, <b>Landscape</b>, Margins: <b>None</b>, Scale: <b>100%</b>. It fits on one page automatically.</span></div>
  <div class="pgs">${h}</div>`);
-      $('pgs').textContent = '@page{size:A4 landscape;margin:0}'
+      $('pgs').textContent = '@page{size:A4 landscape;margin:0}'; fitCells()
     }
     async function showAllLists() {
       await ensurePn(); POP = null; const c = C(), bl = []; for (let b = 1; b <= c.buses; b++) if (PPL().some(s => info(s.k).bus == b)) bl.push(b);
       if (!bl.length) return toast('No passengers in any bus yet'); PL = { list: [], title: '' };
-      modal(`<div class="tools noprint" style="max-width:760px"><b>All incharge lists</b><span class="k">${bl.length} bus list(s) + 1 directory page</span><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">Page 1 shows every bus incharge with phone numbers, then one list page per bus. Choose <b>Save as PDF</b> (or your printer), paper <b>A4 Landscape</b>, Margins: <b>None</b>, Scale: <b>100%</b>.</span></div>
- <div class="pgs">${dirPage()}${bl.map(b => listPage(b)).join('')}</div>`);
-      $('pgs').textContent = '@page{size:A4 landscape;margin:0}'
+      const dir = dirPage(), dn = dir.split('class="lst dir"').length - 1;
+      modal(`<div class="tools noprint" style="max-width:760px"><b>All incharge lists</b><span class="k">${bl.length} bus list(s) + ${dn} directory page(s)</span><button class="btn pri" data-a="print">Print / Save PDF</button>${PBK ? '<button class="btn" data-a="psback">← Back to bus list</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">The directory comes first with every bus, team, incharge, phone, hotel and room numbers, then one list page per bus. Choose <b>Save as PDF</b> (or your printer), paper <b>A4 Landscape</b>, Margins: <b>None</b>, Scale: <b>100%</b>.</span></div>
+ <div class="pgs">${dir}${bl.map(b => listPage(b)).join('')}</div>`);
+      $('pgs').textContent = '@page{size:A4 landscape;margin:0}'; fitCells()
     }
     async function printAllPasses() { await ensurePn(); const c = C(), l = []; for (let b = 1; b <= c.buses; b++) l.push(...busPax(b)); if (!l.length) return toast('No passengers in any bus yet'); showPasses(l, 'All buses – all passes') }
     const nz = x => cl(x).toUpperCase().replace(/[^A-Z0-9]/g, ''); let PI = {};
