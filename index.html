@@ -3838,6 +3838,35 @@ label.gbus{display:flex;gap:10px;align-items:center;margin:0;padding:9px 12px;bo
 label.gbus.on{border-color:#1d4ed8;background:#eef4ff}label.gbus input{width:18px;height:18px;margin:0;flex:none}label.gbus small{display:block;color:#667391}
 @media(max-width:900px){#nav{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important}#nav button{flex:1 0 58px!important}}
 @media(max-width:700px){.rtbl td{white-space:normal}.rtabs button{font-size:12.5px;padding:9px 6px}}
+
+.tsp{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;border:1px solid transparent;line-height:1.4}
+.tsp.going{background:#dcfce7;color:#166534;border-color:#86efac}
+.tsp.boarded{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.tsp.notgoing{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.tsp.health{background:#ffedd5;color:#9a3412;border-color:#fdba74}
+.tsp.late{background:#fef9c3;color:#854d0e;border-color:#fde047}
+.tsp.other{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.tsp.none{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+.tsl{cursor:pointer;display:inline-block}
+small.tsn{display:block;font-size:11px;color:#475569;max-width:170px;line-height:1.3;margin-top:2px;white-space:normal}
+.mchip.ts.going{background:#dcfce7;color:#166534;border-color:#86efac}
+.mchip.ts.boarded{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.mchip.ts.notgoing{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.mchip.ts.health{background:#ffedd5;color:#9a3412;border-color:#fdba74}
+.mchip.ts.late{background:#fef9c3;color:#854d0e;border-color:#fde047}
+.mchip.ts.other{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.tsopts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tso{border:2px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.tso.on.going{background:#dcfce7;border-color:#16a34a}.tso.on.boarded{background:#dbeafe;border-color:#2563eb}.tso.on.notgoing{background:#fee2e2;border-color:#dc2626}.tso.on.health{background:#ffedd5;border-color:#ea580c}.tso.on.late{background:#fef9c3;border-color:#ca8a04}.tso.on.other{background:#ede9fe;border-color:#7c3aed}
+label.fl textarea{width:100%;min-height:80px;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;font:inherit;resize:vertical;background:var(--card,#fff);color:inherit;box-sizing:border-box}
+select.tssel{min-width:128px;font-weight:700}
+select.tssel.going{background:#dcfce7;color:#166534}select.tssel.boarded{background:#dbeafe;color:#1e40af}select.tssel.notgoing{background:#fee2e2;color:#991b1b}select.tssel.health{background:#ffedd5;color:#9a3412}select.tssel.late{background:#fef9c3;color:#854d0e}select.tssel.other{background:#ede9fe;color:#5b21b6}
+.tsrow input[data-c=tn]{min-width:200px;width:100%}
+.bkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--bd)}
+.bkrow .bi{flex:1;min-width:200px}.bkrow .bi small{display:block;color:#64748b;font-size:12px}
+.bkok{color:#166534;font-weight:700}.bkbad{color:#b91c1c;font-weight:700}
+.bktbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.bktbl td,.bktbl th{padding:4px 8px;border-bottom:1px solid var(--bd);text-align:right}.bktbl td:first-child,.bktbl th:first-child{text-align:left}
+.rsopt{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px}.rsopt input{width:auto;margin:3px 0 0}
 </style>
 </head>
 
@@ -4147,11 +4176,11 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       const c = C(), I = c.bi[b] || {}, cap = capOf(b), TK = 7, l = PPL().filter(s => info(s.k).bus == b).sort((x, y) => (+info(x.k).seat || 999) - (+info(y.k).seat || 999) || (x.y == 5 ? -1 : x.y == 3 ? 1 : 0) - (y.y == 5 ? -1 : y.y == 3 ? 1 : 0) || x.s.localeCompare(y.s) || x.r.localeCompare(y.r, undefined, { numeric: true }));
       if (!l.length) return '';
       const rh = Math.max(4.4, Math.min(8, 146 / (l.length + 0.5))).toFixed(2), fs = rh < 5.6 ? 8 : rh < 6.8 ? 8.5 : 9;
-      const ics = [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]), rows = l.map((s, i) => { const o = info(s.k); return `<tr><td>${i + 1}</td><td>${pnf(s)}</td><td>${o.seat || ''}</td><td><b>${esc(s.n)}</b></td><td>${s.y == 5 ? 'Teacher' : esc(s.f)}</td><td>${s.y == 5 ? esc(s.subj || 'Staff') : s.y == 3 ? 'Ref: ' + esc(s.ref) : esc(s.s) + ' / ' + esc(s.r)}</td><td>${esc([o.ph, o.ph2].filter(Boolean).join(' / '))}</td><td><b>${esc((teamOf(s.k) || {}).name || '—')}</b></td><td>${esc((roomOf(s.k) && hotelOf(s.k) || {}).name || '—')}</td><td class="rn"><b>${esc((roomOf(s.k) || {}).no || '—')}</b></td>${'<td class="ck"></td>'.repeat(TK)}</tr>` }).join('');
+      const ics = [[I.inc, I.ph], [I.inc2, I.ph2]].filter(x => x[0] || x[1]), rows = l.map((s, i) => { const o = info(s.k); return `<tr><td>${i + 1}</td><td>${pnf(s)}</td><td>${o.seat || ''}</td><td><b>${esc(s.n)}</b></td><td>${s.y == 5 ? 'Teacher' : esc(s.f)}</td><td>${s.y == 5 ? esc(s.subj || 'Staff') : s.y == 3 ? 'Ref: ' + esc(s.ref) : esc(s.s) + ' / ' + esc(s.r)}</td><td>${esc([o.ph, o.ph2].filter(Boolean).join(' / '))}</td><td><b>${esc((teamOf(s.k) || {}).name || '—')}</b></td><td>${esc((roomOf(s.k) && hotelOf(s.k) || {}).name || '—')}</td><td class="rn"><b>${esc((roomOf(s.k) || {}).no || '—')}</b></td><td class="wr hr">${esc(tsNote(s.k))}</td>${'<td class="ck"></td>'.repeat(TK)}</tr>` }).join('');
       const teams = busTeams(b, l), stay = stayText(l);
       return `<div class="lst" style="--rh:${rh}mm;--fs:${fs}pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>Passenger list · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">${esc(busName(b).toUpperCase())}${teams ? `<small>${esc(teams)}</small>` : ''}</div></div>
  <div class="li">${ics.map((x, j) => `<span><b>Incharge ${j + 1}:</b> ${esc(x[0]) || '—'} ☎ ${esc(x[1]) || '—'}</span>`).join('') || '<span><b>Incharge:</b> —</span>'}<span><b>Passengers:</b> ${l.length} / ${cap}</span><span><b>Team:</b> ${esc(teams) || '—'}</span><span class="stay"><b>Hotel &amp; rooms:</b> ${esc(stay) || '—'}</span></div>
- <table class="lt">${colg([6, 10, 8, 40, 33, 28, 28, 18, 32, 14, ...Array(TK).fill(64 / TK)])}<thead><tr><th>#</th><th>Pass</th><th>Seat</th><th>Name</th><th>Father / Role</th><th>Section / Roll #</th><th>Contact</th><th>Team</th><th>Hotel</th><th>Room</th>${'<th class="ck">✓</th>'.repeat(TK)}</tr></thead><tbody>${rows}</tbody></table>
+ <table class="lt">${colg([6, 10, 8, 38, 28, 26, 26, 16, 28, 12, 26, ...Array(TK).fill(57 / TK)])}<thead><tr><th>#</th><th>Pass</th><th>Seat</th><th>Name</th><th>Father / Role</th><th>Section / Roll #</th><th>Contact</th><th>Team</th><th>Hotel</th><th>Room</th><th>Note</th>${'<th class="ck">✓</th>'.repeat(TK)}</tr></thead><tbody>${rows}</tbody></table>
  <div class="lf"><span>Bus Incharge</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal / Trip Head</span></div></div>`
     }
     function dirPage() {
@@ -4293,8 +4322,8 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
     const subTxt = s => s.y == 5 ? 'Teacher' + (s.subj ? ' · ' + esc(s.subj) : '') : s.y == 3 ? 'Outsider · ' + esc(s.ref || '') : s.s + ' · ' + esc(s.r);
     const tileH = (s, cl, rm, extra) => `<div class="tl" ${cl ? `data-a="${cl}" data-k="${s.k}"` : ''} title="${esc(s.n)}"><button class="tx" data-a="${rm}" data-k="${s.k}" title="Remove">✕</button><i class="av${s.y == 5 ? ' tch' : ''}">${ini(s.n)}</i><div><b>${esc(s.n)}</b><small>${subTxt(s)}</small>${extra || ''}</div></div>`;
     const teamChip = k => gTag(teamOf(k)) || '<span class="mchip off">No team</span>';
-    const stayMeta = s => { const h = hotelOf(s.k), r = roomOf(s.k), seat = info(s.k).seat; return `<div class="tmeta">${seat ? `<span class="mchip">💺 Seat ${esc(seat)}</span>` : ''}${h && r ? `<span class="mchip">🏨 ${esc(h.name)} · Room ${esc(r.no)}</span>` : '<span class="mchip off">🏨 No room yet</span>'}${teamChip(s.k)}</div>` };
-    const rideMeta = s => { const b = info(s.k).bus, seat = info(s.k).seat; return `<div class="tmeta">${b ? `<span class="mchip">🚌 ${esc(busName(b))}${seat ? ' · Seat ' + esc(seat) : ''}</span>` : '<span class="mchip off">🚌 No bus yet</span>'}${teamChip(s.k)}</div>` };
+    const stayMeta = s => { const h = hotelOf(s.k), r = roomOf(s.k), seat = info(s.k).seat; return `<div class="tmeta">${seat ? `<span class="mchip">💺 Seat ${esc(seat)}</span>` : ''}${h && r ? `<span class="mchip">🏨 ${esc(h.name)} · Room ${esc(r.no)}</span>` : '<span class="mchip off">🏨 No room yet</span>'}${teamChip(s.k)}${tsChip(s.k)}</div>` };
+    const rideMeta = s => { const b = info(s.k).bus, seat = info(s.k).seat; return `<div class="tmeta">${b ? `<span class="mchip">🚌 ${esc(busName(b))}${seat ? ' · Seat ' + esc(seat) : ''}</span>` : '<span class="mchip off">🚌 No bus yet</span>'}${teamChip(s.k)}${tsChip(s.k)}</div>` };
     const sugH = (l, act, ex, fn) => l.map(s => `<div class="sg"><i class="av${s.y == 5 ? ' tch' : ''}">${ini(s.n)}</i><span><b>${esc(s.n)}</b><small>${subTxt(s)}</small></span>${fn ? fn(s) : `<button class="btn sm pri" data-a="${act}" data-k="${s.k}" ${ex}>＋ Add</button>`}</div>`).join('');
     function repop(f) { if (!POP) return; if (POP.t == 'bus') busPop(POP.b, f); else if (POP.t == 'hotel') hotelPop(POP.h); else if (POP.t == 'room') roomPop(POP.h, POP.r, f); else if (POP.t == 'group') groupPop(POP.g, f) }
     function rp() { if (!POP) return; const a = document.activeElement; if (a && a.closest && a.closest('#modal') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return; repop() }
@@ -4321,13 +4350,13 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       $('bpr').innerHTML = sugH(l, 'bpadd', 'data-b="' + POP.b + '"', s => {
         const b = info(s.k).bus, ok = elig(s), stx = st(s.k);
         if (b) return `<span class="pill ${b == POP.b ? 'ok' : 'pt'}">${b == POP.b ? 'In this bus' : 'In ' + esc(busName(b))}</span>`;
-        if (!ok) return `<span class="pill ${CL[stx]}">${stx == 'Partial' ? 'Partial (' + rs(paid(s.k)) + '/' + rs(feeOf(s.k)) + ')' : 'Fee Pending'}</span>`;
+        if (!ok) return tsOf(s.k) == 'notgoing' ? '<span class="pill pt">❌ Not going</span>' : `<span class="pill ${CL[stx]}">${stx == 'Partial' ? 'Partial (' + rs(paid(s.k)) + '/' + rs(feeOf(s.k)) + ')' : 'Fee Pending'}</span>`;
         return `<button class="btn sm pri" data-a="bpadd" data-k="${s.k}" data-b="${POP.b}">＋ Add</button>`;
       }) || `<div class="k" style="padding:10px">No student or teacher found matching "${esc(raw)}".</div>`;
     }
     function hotelPop(hid) {
       POP = { t: 'hotel', h: hid }; const H = (C().hotels || []).find(x => x.id == hid); if (!H) return close(); const rr = H.rooms || [], occ = rr.reduce((a, r) => a + rcount(r.id), 0), bd = rr.reduce((a, r) => a + (+r.cap || 0), 0);
-      modal(pshell(esc(H.name), `${rr.length} rooms · ${occ}/${bd} beds occupied · ${rr.filter(r => r.use == 'teacher').length} reserved for teachers · ${rr.filter(r => r.use == 'student').length} for students`, `<div class="row" style="margin-bottom:14px"><input data-c="hname" data-h="${hid}" value="${esc(H.name)}" style="font-weight:700;flex:1;min-width:180px;padding:10px 14px"><span class="row" style="gap:8px"><button class="btn pri" data-a="addroom" data-h="${hid}">＋ Add room</button><button class="btn" data-a="delhotel" data-h="${hid}">Delete hotel</button></span></div>
+      modal(pshell(esc(H.name), `${rr.length} rooms · ${occ}/${bd} beds occupied · ${rr.filter(r => r.use == 'teacher').length} reserved for teachers · ${rr.filter(r => r.use == 'student').length} for students`, `<div class="row" style="margin-bottom:14px"><input data-c="hname" data-h="${hid}" value="${esc(H.name)}" style="font-weight:700;flex:1;min-width:180px;padding:10px 14px"><span class="row" style="gap:8px"><button class="btn pri" data-a="addroom" data-h="${hid}">＋ Add room</button><button class="btn" data-a="prhotel" data-h="${hid}">🖨 Print</button><button class="btn" data-a="delhotel" data-h="${hid}">Delete hotel</button></span></div>
  <div class="bgrid">${rr.map((r, i) => { const l = PPL().filter(s => info(s.k).rid == r.id); return `<div class="rbox ${l.length >= r.cap ? 'full' : ''}" data-a="room" data-h="${hid}" data-r="${r.id}" style="animation-delay:${i * 30}ms"><div class="rno">${esc(r.no)}</div><div class="binfo"><b>Room ${esc(r.no)}</b><button class="ubtn" data-a="rcyc" data-h="${hid}" data-r="${r.id}" title="Tap to change who this room is for">${useTag(r)} ⇄</button><div class="bar2"><i style="width:${Math.min(100, l.length / r.cap * 100)}%"></i></div><small>${l.length}/${r.cap} beds</small><div class="mini">${l.slice(0, 5).map(s => `<i class="av sm${s.y == 5 ? ' tch' : ''}" title="${esc(s.n)}">${ini(s.n)}</i>`).join('')}${l.length > 5 ? `<i class="av sm more">+${l.length - 5}</i>` : ''}</div></div></div>` }).join('') || '<div class="k">No rooms yet – tap “Add room”.</div>'}</div>`, '<div class="bbadge">🏨</div>'))
     }
     const roomState = () => { const H = (C().hotels || []).find(x => x.id == POP.h), R = H && (H.rooms || []).find(x => x.id == POP.r); return { H, R, free: R ? Math.max(0, R.cap - rcount(R.id)) : 0 } };
@@ -4368,7 +4397,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       $('hpr').innerHTML = sugH(l, 'hpadd', 'data-h="' + POP.h + '" data-r="' + POP.r + '"', s => {
         const rid = info(s.k).rid, ok = elig(s), stx = st(s.k);
         if (rid) { const h = hotelOf(s.k), r = roomOf(s.k); return `<span class="pill ${rid == POP.r ? 'ok' : 'pt'}">${rid == POP.r ? 'In this room' : 'In ' + (h ? esc(h.name) + ' · ' : '') + 'Room ' + (r ? esc(r.no) : '?')}</span>` }
-        if (!ok) return `<span class="pill ${CL[stx]}">${stx == 'Partial' ? 'Partial (' + rs(paid(s.k)) + '/' + rs(feeOf(s.k)) + ')' : 'Fee Pending'}</span>`;
+        if (!ok) return tsOf(s.k) == 'notgoing' ? '<span class="pill pt">❌ Not going</span>' : `<span class="pill ${CL[stx]}">${stx == 'Partial' ? 'Partial (' + rs(paid(s.k)) + '/' + rs(feeOf(s.k)) + ')' : 'Fee Pending'}</span>`;
         const RM = roomState().R; if (RM && !roomOk(RM, s)) return `<span class="pill no">${RM.use == 'teacher' ? 'Teachers only room' : 'Students only room'}</span>`;
         return `<button class="btn sm pri" data-a="hpadd" data-k="${s.k}" data-h="${POP.h}" data-r="${POP.r}">＋ Add</button>`;
       }) || `<div class="k" style="padding:10px">No student or teacher found matching "${esc(raw)}".</div>`;
@@ -4378,8 +4407,8 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       modal(pshell(esc(s.n), cls2(s) + ' · ' + esc(s.r), `<div class="prof">${tc ? '<span class="pill ok">Staff / Teacher</span>' : `<span class="pill ${CL[st(k)]}">${st(k)}</span>`}</div><div class="pgd">
   ${tc ? `<div><label>Role / Subject</label><p>${esc(s.subj || 'Staff')}</p></div><div><label>Contact</label><p>${esc(o.ph || s.ph || '') || '—'}</p></div>` : `<div><label>Father</label><p>${esc(s.f) || '—'}</p></div><div><label>${s.y == 3 ? 'Reference' : 'Contact'}</label><p>${s.y == 3 ? esc(s.ref) || '—' : esc([o.ph, o.ph2].filter(Boolean).join(' / ')) || '—'}</p></div>
   <div><label>Trip fee</label><p>${rs(f)}</p></div><div><label>Paid</label><p>${rs(p)}</p></div><div><label>Balance</label><p>${rs(Math.max(0, f - p))}</p></div>`}<div><label>Pass no.</label><p>${o.pn ? pnf(s) : '—'}</p></div>
-  <div><label>Bus / Seat</label><p>${o.bus ? esc(busName(o.bus)) + (o.seat ? ' · Seat ' + o.seat : '') : '—'}</p></div><div><label>Hotel / Room</label><p>${ht ? esc(ht.name) + (rm ? ' · Room ' + esc(rm.no) + ' (' + rcount(rm.id) + '/' + rm.cap + ' beds)' : '') : '—'}</p></div>${s.y == 3 ? `<div><label>Contact</label><p>${esc(o.ph || '') || '—'}</p></div>` : ''}<div><label>Group</label><p>${gTag(grpOf(k)) || '—'}</p></div></div>
-  <div class="row" style="justify-content:flex-start;gap:8px;margin-top:16px">${!tc && f > p ? `<button class="btn pay" data-a="pay" data-k="${k}">Record payment</button>` : ''}${!tc && ps.length ? `<button class="btn" data-a="rc" data-k="${k}" data-i="${ps.length - 1}">Receipt</button>` : ''}<button class="btn" data-a="${tc ? 'editteach' : s.y == 3 ? 'editout' : 'editstu'}" data-k="${k}">✏️ Edit</button>${ph ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${ph}">WhatsApp</a>` : ''}</div>`, `<div class="bbadge">${ini(s.n)}</div>`))
+  <div><label>Bus / Seat</label><p>${o.bus ? esc(busName(o.bus)) + (o.seat ? ' · Seat ' + o.seat : '') : '—'}</p></div><div><label>Hotel / Room</label><p>${ht ? esc(ht.name) + (rm ? ' · Room ' + esc(rm.no) + ' (' + rcount(rm.id) + '/' + rm.cap + ' beds)' : '') : '—'}</p></div>${s.y == 3 ? `<div><label>Contact</label><p>${esc(o.ph || '') || '—'}</p></div>` : ''}<div><label>Group</label><p>${gTag(grpOf(k)) || '—'}</p></div><div style="grid-column:1/-1"><label>Trip status</label><p>${tsPill(k, true)}</p></div></div>
+  <div class="row" style="justify-content:flex-start;gap:8px;margin-top:16px">${!tc && f > p ? `<button class="btn pay" data-a="pay" data-k="${k}">Record payment</button>` : ''}${!tc && ps.length ? `<button class="btn" data-a="rc" data-k="${k}" data-i="${ps.length - 1}">Receipt</button>` : ''}<button class="btn" data-a="tsedit" data-k="${k}">🧳 Trip status</button><button class="btn" data-a="${tc ? 'editteach' : s.y == 3 ? 'editout' : 'editstu'}" data-k="${k}">✏️ Edit</button>${ph ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${ph}">WhatsApp</a>` : ''}</div>`, `<div class="bbadge">${ini(s.n)}</div>`))
     }
     function hotelForm() {
       modal(`<div class="mc form"><div class="fh"><i>🏨</i><div><b>Add hotel</b><span>Create a hotel and its rooms</span></div><button class="pcx" data-a="x" title="Close">✕</button></div><div class="fb">
@@ -4406,19 +4435,65 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       if (!quiet) render(); return ok
     }
     const nl = () => L ? ['payments', 'info', 'cfg'].reduce((n, c) => n + Object.keys(L[c] || {}).length, 0) : 0;
-    function banner() {
+    function banner() { return banner0() + bkRemind() }
+    function banner0() {
       if (cloud < 0) return `<div class="warn">⚠ <b>Database not connected.</b> Check the internet, the login account and the Firestore rules, then reload the page.</div>`;
       if (cloud == 1 && !D0.length) return `<div class="warn inf">${CUR.root ? 'No student list found. Go to Settings → Import student list and choose students.json.' : 'This campus is empty. Open <b>Sections → Manage sections</b> to create your sections, then add students one by one or import an Excel file from <b>Settings</b>.'}</div>`;
       if (cloud == 1 && nl()) return `<div class="warn inf">☁ This device has <b>${nl()}</b> saved records that are not in the cloud database yet. <button class="btn sm pri" data-a="upl">Upload to cloud</button> <button class="btn sm" data-a="dis">Discard</button></div>`; return ''
     }
     const setCfg = (p, q) => put('cfg', 'main', { ...(M.cfg.main || {}), ...p }, q);
-    const elig = s => s.y == 5 || st(s.k) == 'Paid' || (C().busPartial && st(s.k) == 'Partial');
+    const elig = s => tsOf(s.k) != 'notgoing' && (s.y == 5 || st(s.k) == 'Paid' || (C().busPartial && st(s.k) == 'Partial'));
+    /* ===== trip status ===== */
+    const TS = { going: ['✅', 'Going'], boarded: ['🚌', 'On the bus'], notgoing: ['❌', 'Not going'], health: ['🩺', 'Health issue'], late: ['⏰', 'Joining late'], other: ['📝', 'Other'] };
+    const TSNEED = { notgoing: 1, health: 1, other: 1 }, TSLONG = { notgoing: 'Reason for not going *', health: 'Health issue – details *', late: 'Joining late – details (optional)', other: 'Details *', going: 'Note (optional)', boarded: 'Note (optional)' };
+    const tsOf = k => { const v = (M.info[k] || {}).ts; return TS[v] ? v : '' };
+    const tsPill = (k, full) => { const v = tsOf(k), n = (M.info[k] || {}).tn; return v ? `<span class="tsp ${v}">${TS[v][0]} ${TS[v][1]}</span>` + (full && n ? `<small class="tsn">${esc(n)}</small>` : '') : '<span class="tsp none">Not marked</span>' };
+    const tsBtn = k => `<span class="tsl" data-a="tsedit" data-k="${k}" title="Tap to update trip status">${tsPill(k, true)}</span>`;
+    const tsChip = k => { const v = tsOf(k), n = (M.info[k] || {}).tn; return v ? `<span class="mchip ts ${v}">${TS[v][0]} ${TS[v][1]}${n ? ': ' + esc(n.length > 40 ? n.slice(0, 40) + '…' : n) : ''}</span>` : '' };
+    const tsNote = k => { const v = tsOf(k), n = (M.info[k] || {}).tn || ''; return v && v != 'going' && v != 'boarded' ? TS[v][1] + (n ? ': ' + (n.length > 60 ? n.slice(0, 60) + '…' : n) : '') : '' };
+    async function applyTrip(k, v, n) {
+      const o = info(k), p = { ts: v || null, tu: v ? new Date().toISOString() : null };
+      p.tn = v ? (n !== undefined ? (n || null) : (v == 'going' || v == 'boarded' ? null : o.tn || null)) : null;
+      if (v == 'notgoing' && (o.bus || o.rid) && confirm(S(k).n + ' is marked as NOT going.\n\nOK = also free their bus seat and hotel room so someone else can use them.\nCancel = keep them assigned.')) Object.assign(p, { bus: null, seat: null, hid: null, rid: null });
+      return setInfo(k, p, true)
+    }
+    let TSL = 'all', TSB = 'all', TSS = 'all', tsq = '', TSEL = '';
+    const tripPeople = () => { const ord = y => [1, 2, 4, 3].indexOf(y); return [...D].sort((a, b) => ord(a.y) - ord(b.y) || a.s.localeCompare(b.s) || a.r.localeCompare(b.r, undefined, { numeric: true })).concat(TEACH) };
+    const secKey = s => s.y == 5 ? 'T' : s.y + '|' + s.s, secLabel = s => s.y == 5 ? 'Teachers & staff' : s.y == 3 ? 'Outsiders' + (/^OUT-/.test(s.s) ? ' · ' + yn(+s.s.slice(4)) : '') : yn(s.y) + ' · ' + s.s;
+    function tripView() {
+      const all = tripPeople(), ql = tsq.toLowerCase(), c = C();
+      const base = all.filter(s => (TSB == 'all' || (TSB == '0' ? !info(s.k).bus : info(s.k).bus == TSB)) && (TSS == 'all' || secKey(s) == TSS) && (!ql || (s.n + ' ' + s.r + ' ' + (s.f || '')).toLowerCase().includes(ql)));
+      const cnt = { none: 0 }; Object.keys(TS).forEach(v => cnt[v] = 0); base.forEach(s => cnt[tsOf(s.k) || 'none']++);
+      const L = base.filter(s => TSL == 'all' || (TSL == 'none' ? !tsOf(s.k) : tsOf(s.k) == TSL)), unm = L.filter(s => !tsOf(s.k)).length, LIM = 300, secs0 = []; all.forEach(s => { if (!secs0.some(x => x[0] == secKey(s))) secs0.push([secKey(s), secLabel(s)]) });
+      const chip = (v, lbl, n) => `<button class="chip ${TSL == v ? 'on' : ''}" data-a="tsf" data-v="${v}">${lbl} <small>${n}</small></button>`;
+      let h = `<div class="card"><div class="row"><div><b style="font-size:17px">✅ Trip status</b><div class="k">Update this when the tour starts – going, not going (with reason), health issue (with details), joining late…</div></div></div>
+ <div class="chips" style="margin-top:10px">${chip('all', 'All', base.length)}${chip('none', 'Not marked', cnt.none)}${Object.entries(TS).map(([v, x]) => chip(v, x[0] + ' ' + x[1], cnt[v])).join('')}</div>
+ <div class="row" style="margin-top:10px"><input type="search" id="tsq" placeholder="Search name / roll no" value="${esc(tsq)}" style="flex:1;min-width:160px">
+ <select data-c="tsb"><option value="all">All buses</option><option value="0" ${TSB == '0' ? 'selected' : ''}>No bus yet</option>${Array.from({ length: c.buses }, (_, i) => i + 1).map(b => `<option value="${b}" ${TSB == b ? 'selected' : ''}>${esc(busName(b))}</option>`).join('')}</select>
+ <select data-c="tss"><option value="all">All sections</option>${secs0.map(x => `<option value="${esc(x[0])}" ${TSS == x[0] ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select></div>
+ <div class="row" style="margin-top:10px;justify-content:flex-start;gap:8px"><span class="k">${L.length} shown · ${unm} not marked yet</span><button class="btn sm pri" data-a="prtrip">🖨 Print this list</button><button class="btn sm" data-a="tsbulk" data-v="going" ${unm ? '' : 'disabled'}>✅ Mark unmarked as Going</button><button class="btn sm" data-a="tsbulk" data-v="boarded" ${unm ? '' : 'disabled'}>🚌 Mark unmarked as On the bus</button></div></div>
+ <div class="card sc"><table><tr><th>#</th><th>Name</th><th>Section / Roll</th><th>Bus</th><th>Trip status</th><th>Reason / details</th></tr>`;
+      L.slice(0, LIM).forEach((s, i) => {
+        const k = s.k, v = tsOf(k), b = info(k).bus;
+        h += `<tr class="tsrow"><td>${i + 1}</td><td><span class="nm"><i class="av ${s.y == 5 ? 'tch' : ''}">${ini(s.n)}</i><a class="lk" data-a="prof" data-k="${k}">${esc(s.n)}</a></span></td><td>${esc(secLabel(s))}${s.y == 5 ? '' : ' · ' + esc(s.r)}</td><td>${b ? esc(busName(b)) : '<span class="k">—</span>'}</td><td><select class="tssel ${v}" data-c="ts" data-k="${k}"><option value="">Not marked</option>${Object.entries(TS).map(([x, l]) => `<option value="${x}" ${x == v ? 'selected' : ''}>${l[0]} ${l[1]}</option>`).join('')}</select></td><td><input data-c="tn" data-k="${k}" value="${esc(info(k).tn || '')}" placeholder="${v ? (TSNEED[v] ? 'Required – write the reason / details' : 'Optional note') : 'Choose a status first'}"></td></tr>`
+      });
+      return h + `</table>${L.length ? '' : '<p class="k">Nobody matches these filters.</p>'}${L.length > LIM ? `<p class="k">Showing the first ${LIM} of ${L.length} – use the filters or search to narrow the list.</p>` : ''}</div>`
+    }
+    function statusForm(k, sel, note) {
+      const s = S(k), o = info(k); TSEL = sel || tsOf(k) || 'going'; if (note === undefined) note = o.tn || '';
+      modal(`<div class="mc form"><div class="fh"><i>✅</i><div><b>Trip status</b><span>${esc(s.n)} · ${esc(s.r)}</span></div><button class="pcx" data-a="x" title="Close">✕</button></div><div class="fb">
+ <div class="tsopts">${Object.entries(TS).map(([v, x]) => `<button class="tso ${v} ${v == TSEL ? 'on' : ''}" data-a="tsopt" data-v="${v}" data-k="${k}">${x[0]} ${x[1]}</button>`).join('')}</div>
+ <label class="fl">${TSLONG[TSEL]}<textarea id="tsn" rows="3" placeholder="${TSEL == 'notgoing' ? 'e.g. family emergency, exams, parents did not allow…' : TSEL == 'health' ? 'e.g. fever, asthma – carries inhaler, allergy to…' : 'Write details here'}">${esc(note)}</textarea></label>
+ ${o.tu && tsOf(k) ? `<p class="k">Last updated: ${esc(fdt(o.tu))}</p>` : ''}
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-a="tsok" data-k="${k}">Save</button>${tsOf(k) ? `<button class="btn" data-a="tsclr" data-k="${k}">Clear status</button>` : ''}<button class="btn" data-a="x">Cancel</button></div></div></div>`);
+      setTimeout(() => { const e = $('tsn'); e && e.focus() }, 60)
+    }
     const feeOf = k => +info(k).fee || C().fee;
     const setInfo = (k, p, q) => { const o = { ...info(k), ...p }; Object.keys(o).forEach(x => { if (o[x] == null || o[x] === '') delete o[x] }); return put('info', k, o, q) };
     const hotelOf = k => (C().hotels || []).find(h => h.id == info(k).hid), roomOf = k => { const h = hotelOf(k); return h && (h.rooms || []).find(r => r.id == info(k).rid) };
     const hrTxt = k => { const h = hotelOf(k), r = roomOf(k); return h ? esc(h.name) + (r ? ' · ' + esc(r.no) : '') : '—' }, rcount = id => PPL().filter(s => info(s.k).rid == id).length;
     async function bulk(ops) {
-      if (!db) throw 0; for (let i = 0; i < ops.length; i += 400) { const b = db.batch(); ops.slice(i, i + 400).forEach(o => { const r = db.doc(o.p); o.v === null ? b.delete(r) : b.set(r, o.v) }); await b.commit() }
+      if (!db) throw 0; if (ops.length > 25) await autoSnap('Before a big change', 120000); for (let i = 0; i < ops.length; i += 400) { const b = db.batch(); ops.slice(i, i + 400).forEach(o => { const r = db.doc(o.p); o.v === null ? b.delete(r) : b.set(r, o.v) }); await b.commit() }
       ops.forEach(o => { const [c, id] = o.p.split('/'); if (M[c]) { o.v === null ? delete M[c][id] : M[c][id] = o.v } }); try { localStorage.setItem(BKEY(), JSON.stringify(M)) } catch (_) { } render()
     }
     const capOf = b => { const c = C(), x = +((c.bi || {})[b] || {}).cap || +c.cap || 25; return Math.min(28, Math.max(25, x)) };
@@ -4496,7 +4571,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
     function roomSel(s, RC) {
       const H = C().hotels || [], cur = roomOf(s.k) ? info(s.k).rid : '';
       if (!H.some(h => (h.rooms || []).length)) return '<span class="k">No rooms yet</span>';
-      if (!cur && !elig(s)) return '<span class="k">Payment pending</span>';
+      if (!cur && !elig(s)) return (tsOf(s.k) == 'notgoing' ? '<span class="k">Not going</span>' : '<span class="k">Payment pending</span>');
       return `<select class="rmsel" data-c="room" data-k="${s.k}"><option value="">—</option>${H.map(h => { const o = (h.rooms || []).filter(r => r.id == cur || roomOk(r, s)).map(r => { const n = RC[r.id] || 0; return `<option value="${h.id}|${r.id}" ${r.id == cur ? 'selected' : ''} ${n >= r.cap && r.id != cur ? 'disabled' : ''}>${esc(h.name)} · Room ${esc(r.no)} (${n}/${r.cap})${useShort(r)}</option>` }).join(''); return o ? `<optgroup label="${esc(h.name)}">${o}</optgroup>` : '' }).join('')}</select>`
     }
     const grpSel = k => `<select data-c="grp" data-k="${k}">${gOpts((grpOf(k) || {}).id)}</select>`;
@@ -4524,7 +4599,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
     const gBuses = id => Array.from({ length: C().buses }, (_, i) => i + 1).filter(b => (busGrp(b) || {}).id == id);
     function groupsView() {
       const G = groups(), inG = PPL().filter(s => grpOf(s.k)).length;
-      let h = `<div class="sum"><div class="sx"><b>${G.length}</b><span>Groups</span></div><div class="sx"><b>${inG}</b><span>People in a group</span></div><div class="sx"><b>${PPL().length - inG}</b><span>Without a group</span></div></div>
+      let h = `<div class="sum"><div class="sx"><b>${G.length}</b><span>Groups</span></div><div class="sx"><b>${inG}</b><span>People in a group</span></div><div class="sx"><b>${PPL().length - inG}</b><span>Without a group</span></div><button class="btn pri" data-a="prgroups">🖨 Print all groups</button></div>
  <p class="k">A group can hold students and teachers and can be given one or more buses. Each person and each bus belongs to one group at a time.</p><div class="bgrid">`;
       G.forEach((g, i) => {
         const m = gMembers(g.id), t = m.filter(s => s.y == 5).length, bs = gBuses(g.id);
@@ -4544,7 +4619,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       const m = gMembers(id).sort((a, b) => (a.y == 5 ? -1 : 0) - (b.y == 5 ? -1 : 0) || a.s.localeCompare(b.s) || a.r.localeCompare(b.r, undefined, { numeric: true })), t = m.filter(s => s.y == 5).length, bs = gBuses(id), seated = m.filter(s => bs.includes(+info(s.k).bus)).length, wait = m.filter(s => !info(s.k).bus && elig(s)).length;
       const secOpts = SEC.flatMap(x => x.l.map(sc => { const n = D.filter(s => s.y == x.y && s.s == sc).length; return n ? `<option value="${x.y}|${esc(sc)}">${yn(x.y)} · ${esc(sc)} (${n})</option>` : '' })).join('') + (TEACH.length ? `<option value="T">All teachers (${TEACH.length})</option>` : '');
       const busChecks = Array.from({ length: C().buses }, (_, i) => i + 1).map(b => { const o = busGrp(b), mine = o && o.id == id; return `<label class="gbus ${mine ? 'on' : ''}"><input type="checkbox" data-c="gbus" data-g="${id}" data-b="${b}" ${mine ? 'checked' : ''}><span><b>${esc(busName(b))}</b><small>${BC[b] || 0}/${capOf(b)} booked${o && !mine ? ' · now in ' + esc(o.name) : ''}</small></span></label>` }).join('');
-      modal(pshell(esc(g.name), `${m.length - t} student(s) · ${t} teacher(s) · ${bs.length} bus(es)`, `<div class="row" style="margin-bottom:14px"><input data-c="gname" data-g="${id}" value="${esc(g.name)}" maxlength="30" style="font-weight:700;flex:1;min-width:180px;padding:10px 14px"><span class="row" style="gap:8px"><select data-c="gcolor" data-g="${id}">${GCOL.map(([v, l]) => `<option value="${v}" ${v == g.color ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn" data-a="delgroup" data-g="${id}">Delete group</button></span></div>
+      modal(pshell(esc(g.name), `${m.length - t} student(s) · ${t} teacher(s) · ${bs.length} bus(es)`, `<div class="row" style="margin-bottom:14px"><input data-c="gname" data-g="${id}" value="${esc(g.name)}" maxlength="30" style="font-weight:700;flex:1;min-width:180px;padding:10px 14px"><span class="row" style="gap:8px"><select data-c="gcolor" data-g="${id}">${GCOL.map(([v, l]) => `<option value="${v}" ${v == g.color ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn" data-a="prgroup" data-g="${id}">🖨 Print</button><button class="btn" data-a="delgroup" data-g="${id}">Delete group</button></span></div>
  <div class="rsec"><div class="rhead">🚌 Buses of this group</div><div class="gbuses">${busChecks}</div>
  <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn pri" data-a="gseat" data-g="${id}" ${bs.length && wait ? '' : 'disabled'}>Seat waiting members in these buses (${wait})</button><span class="k">${seated} of ${m.length} members are in the group's buses. Only paid students and teachers without a bus are seated.</span></div></div>
  <div class="rsec"><div class="rhead">👥 Add students &amp; teachers</div><div class="srch" style="margin-top:8px"><input id="gps" placeholder="🔍 Search a student or teacher (name / roll no)…" autocomplete="off"><div id="gpr" class="sug"></div></div>
@@ -4584,13 +4659,13 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       h += `<div class="card"><div class="row"><div><b style="font-size:17px">${secTitle}</b><div class="k">${x.t} students · ${x.Paid} paid · ${x.Partial} partial · ${x.Pending} pending · ${rs(x.c)} collected</div></div>
  <label style="margin:0;${cy == 3 ? 'display:none' : ''}">Class Incharge<input data-c="inc" value="${esc(c.inc[cy + '|' + cs] || '')}" placeholder="Enter incharge name"></label></div>
  <div class="row" style="margin-top:10px"><input type="search" id="q" placeholder="Search name / roll no" value="${esc(q)}"><select data-c="flt">${['all', 'Paid', 'Partial', 'Pending'].map(f => `<option ${f == flt ? 'selected' : ''} value="${f}">${f == 'all' ? 'All students' : f}</option>`).join('')}</select></div></div>
- <div class="card sc"><table><tr><th>#</th><th>Roll No</th><th>Student</th>${cy != 2 ? '<th>Father</th>' : ''}${cy == 3 ? '<th>Reference</th>' : ''}<th>${cy == 3 ? 'Contact' : 'WhatsApp'}</th><th>Bus</th><th>Hotel / Room</th>${groups().length ? '<th>Group</th>' : ''}<th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr>`;
+ <div class="card sc"><table><tr><th>#</th><th>Roll No</th><th>Student</th>${cy != 2 ? '<th>Father</th>' : ''}${cy == 3 ? '<th>Reference</th>' : ''}<th>${cy == 3 ? 'Contact' : 'WhatsApp'}</th><th>Bus</th><th>Hotel / Room</th>${groups().length ? '<th>Group</th>' : ''}<th>Paid</th><th>Balance</th><th>Status</th><th>Trip status</th><th>Action</th></tr>`;
       const RC = roomCounts();
       L.forEach(s => {
         const k = s.k, p = paid(k), b = Math.max(0, feeOf(k) - p), sb = info(k).bus || 0;
         h += `<tr><td>${all.indexOf(s) + 1}</td><td>${esc(s.r)}</td><td><span class="nm"><i class="av">${ini(s.n)}</i><a class="lk" data-a="prof" data-k="${k}">${esc(s.n)}</a></span></td>${cy != 2 ? `<td>${esc(s.f)}</td>` : ''}${cy == 3 ? `<td>${esc(s.ref)}${s.sec ? ` <small class="k">· ${esc(s.sec)}</small>` : ''}</td>` : ''}<td><input data-c="ph" data-k="${k}" value="${esc(info(k).ph || '')}" placeholder="03xx xxxxxxx"></td>
-  <td>${(elig(s) || sb) ? `<select data-c="bus" data-k="${k}"><option value="0">—</option>${Array.from({ length: c.buses }, (_, i) => i + 1).map(n => `<option value="${n}" ${n == sb ? 'selected' : ''} ${(BC[n] || 0) >= capOf(n) && n != sb ? 'disabled' : ''}>${esc(busName(n))} (${BC[n] || 0}/${capOf(n)})</option>`).join('')}</select>` : '<span class="k">Payment pending</span>'}</td>
-  <td>${roomSel(s, RC)}</td>${groups().length ? `<td>${grpSel(k)}</td>` : ''}<td>${rs(p)}</td><td>${rs(b)}</td><td><span class="pill ${CL[st(k)]}">${st(k)}</span></td>
+  <td>${(elig(s) || sb) ? `<select data-c="bus" data-k="${k}"><option value="0">—</option>${Array.from({ length: c.buses }, (_, i) => i + 1).map(n => `<option value="${n}" ${n == sb ? 'selected' : ''} ${(BC[n] || 0) >= capOf(n) && n != sb ? 'disabled' : ''}>${esc(busName(n))} (${BC[n] || 0}/${capOf(n)})</option>`).join('')}</select>` : (tsOf(s.k) == 'notgoing' ? '<span class="k">Not going</span>' : '<span class="k">Payment pending</span>')}</td>
+  <td>${roomSel(s, RC)}</td>${groups().length ? `<td>${grpSel(k)}</td>` : ''}<td>${rs(p)}</td><td>${rs(b)}</td><td><span class="pill ${CL[st(k)]}">${st(k)}</span></td><td>${tsBtn(k)}</td>
   <td>${b ? `<button class="btn sm pay" data-a="pay" data-k="${k}">${p ? 'Pay balance' : 'Pay ' + rs(feeOf(k))}</button>` : ''} ${p ? `<button class="btn sm" data-a="rc" data-k="${k}" data-i="${pays(k).length - 1}">Receipt</button>` : ''} <button class="btn sm" data-a="${cy == 3 ? 'editout' : 'editstu'}" data-k="${k}">✏️ Edit</button>${cy == 3 && !p ? ` <button class="btn sm" data-a="delout" data-k="${k}">Delete</button>` : ''}</td></tr>`
       });
       return h + `</table>${L.length ? '' : '<p class="k">No student found.</p>'}</div><div style="margin:4px 0 14px"><button class="btn pri" data-a="${cy == 3 ? 'addout' : 'addstu'}">＋ Add ${cy == 3 ? 'outsider' : 'student to ' + cs}</button></div>`
@@ -4599,15 +4674,15 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       const c = C(), ql = tq.toLowerCase(), all = TEACH, L = all.filter(s => !ql || (s.n + ' ' + (s.subj || '') + ' ' + s.r).toLowerCase().includes(ql));
       const inB = all.filter(s => info(s.k).bus).length, inR = all.filter(s => info(s.k).rid).length;
       let h = `<div class="sum"><div class="sx"><b>${all.length}</b><span>Teachers</span></div><div class="sx"><b>${inB}</b><span>In buses</span></div><div class="sx"><b>${inR}</b><span>In hotel rooms</span></div><div class="sx"><b>${all.length - inR}</b><span>No room yet</span></div></div>
-      <div class="card"><div class="row"><div><b style="font-size:17px">Teachers &amp; Staff</b><div class="k">${all.length} teacher(s) · Assign buses &amp; hotel rooms directly</div></div><button class="btn pri" data-a="addteach">＋ Add teacher</button></div>
+      <div class="card"><div class="row"><div><b style="font-size:17px">Teachers &amp; Staff</b><div class="k">${all.length} teacher(s) · Assign buses &amp; hotel rooms directly</div></div><span class="row" style="gap:8px"><button class="btn" data-a="prteach">🖨 Print list</button><button class="btn pri" data-a="addteach">＋ Add teacher</button></span></div>
       <div class="row" style="margin-top:10px"><input type="search" id="tq" placeholder="Search teacher name / subject / ID" value="${esc(tq)}" style="flex:1"></div></div>
-      <div class="card sc"><table><tr><th>#</th><th>ID</th><th>Teacher</th><th>Subject / Role</th><th>Contact</th><th>Bus</th><th>Hotel / Room</th>${groups().length ? '<th>Group</th>' : ''}<th>Action</th></tr>`;
+      <div class="card sc"><table><tr><th>#</th><th>ID</th><th>Teacher</th><th>Subject / Role</th><th>Contact</th><th>Bus</th><th>Hotel / Room</th>${groups().length ? '<th>Group</th>' : ''}<th>Trip status</th><th>Action</th></tr>`;
       const RC = roomCounts();
       L.forEach(s => {
         const k = s.k, sb = info(k).bus || 0;
         h += `<tr><td>${all.indexOf(s) + 1}</td><td>${esc(s.r)}</td><td><span class="nm"><i class="av tch">${ini(s.n)}</i><a class="lk" data-a="prof" data-k="${k}">${esc(s.n)}</a></span></td><td>${esc(s.subj || '—')}</td><td><input data-c="ph" data-k="${k}" value="${esc(info(k).ph || '')}" placeholder="03xx xxxxxxx"></td>
         <td><select data-c="bus" data-k="${k}"><option value="0">—</option>${Array.from({ length: c.buses }, (_, i) => i + 1).map(n => `<option value="${n}" ${n == sb ? 'selected' : ''} ${(BC[n] || 0) >= capOf(n) && n != sb ? 'disabled' : ''}>${esc(busName(n))} (${BC[n] || 0}/${capOf(n)})</option>`).join('')}</select></td>
-        <td>${roomSel(s, RC)}</td>${groups().length ? `<td>${grpSel(k)}</td>` : ''}
+        <td>${roomSel(s, RC)}</td>${groups().length ? `<td>${grpSel(k)}</td>` : ''}<td>${tsBtn(k)}</td>
         <td><button class="btn sm" data-a="editteach" data-k="${k}">✏️ Edit</button> <button class="btn sm danger" data-a="delteach" data-k="${k}">Delete</button></td></tr>`;
       });
       return h + `</table>${L.length ? '' : '<p class="k">No teachers added yet – click "＋ Add teacher" above or import from Settings.</p>'}</div>`;
@@ -4742,7 +4817,7 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
     }
     function hotels() {
       const H = C().hotels || [], all = H.flatMap(h => h.rooms || []), beds = all.reduce((a, r) => a + (+r.cap || 0), 0), placed = PPL().filter(s => info(s.k).rid).length, un = PPL().filter(s => !info(s.k).rid && elig(s)).length;
-      let h = `<div class="sum"><div class="sx"><b>${H.length}</b><span>Hotels</span></div><div class="sx"><b>${all.length}</b><span>Rooms</span></div><div class="sx" data-a="dl" data-t="room" data-b="0"><b>${placed}/${beds}</b><span>Beds occupied</span></div><div class="sx" data-a="dl" data-t="rwait" data-b="0"><b>${un}</b><span>Waiting for a room</span></div></div><div class="bgrid">`;
+      let h = `<div class="sum"><div class="sx"><b>${H.length}</b><span>Hotels</span></div><div class="sx"><b>${all.length}</b><span>Rooms</span></div><div class="sx" data-a="dl" data-t="room" data-b="0"><b>${placed}/${beds}</b><span>Beds occupied</span></div><div class="sx" data-a="dl" data-t="rwait" data-b="0"><b>${un}</b><span>Waiting for a room</span></div><button class="btn pri" data-a="prhotels">🖨 Print all hotels</button></div><div class="bgrid">`;
       H.forEach((x, i) => {
         const rr = x.rooms || [], occ = rr.reduce((a, r) => a + rcount(r.id), 0), bd = rr.reduce((a, r) => a + (+r.cap || 0), 0);
         h += `<div class="bcard hc" data-a="hotel" data-h="${x.id}" style="animation-delay:${i * 40}ms"><div class="bnum">🏨</div><div class="binfo"><b>${esc(x.name)}</b><span>${rr.length} rooms</span><div class="bar2"><i style="width:${bd ? Math.min(100, occ / bd * 100) : 0}%"></i></div><small>${occ}/${bd} beds occupied</small></div></div>`
@@ -4753,15 +4828,209 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       const em = (typeof auth != 'undefined' && auth && auth.currentUser) ? auth.currentUser.email : '';
       return `<div class="card" style="max-width:520px"><b style="font-size:17px">🏫 ${ALLOWED.length > 1 ? 'Campuses' : 'Your campus'}</b>${em ? `<p class="k">Signed in as <b>${esc(em)}</b></p>` : ''}<p class="k">${ALLOWED.length > 1 ? 'Every campus has its own separate students, payments, buses, hotels and teachers. Click a campus to open its software.' : 'This account is assigned to the campus below. Its data is separate from the other campus.'}</p>${ALLOWED.map(x => `<div class="row" style="margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:10px"><div><b>${esc(x.place)}</b><div class="k">${esc(x.name)}${x.id == CUR.id ? ' · currently open' : ''}</div></div>${x.id == CUR.id ? '<span class="pill ok">Open</span>' : `<button class="btn sm pri" data-a="campus" data-id="${x.id}">Open ›</button>`}</div>`).join('')}</div>`
     }
-    function sett() { const c = C(); return campusCard() + `<div class="card" style="max-width:520px"><b style="font-size:17px">Trip settings</b><label>Trip name<input id="s1" value="${esc(c.trip)}"></label><label>Destination<input id="s2" value="${esc(c.dest)}"></label><label>Trip date<input id="s3" type="date" value="${esc(c.date)}"></label><label>Fee per student (Rs)<input id="s4" type="number" min="1" value="${c.fee}"></label><label>Default seats per bus (25 – 28)<input id="s5" type="number" min="25" max="28" value="${Math.min(28, Math.max(25, c.cap))}"></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s6" style="width:auto;margin:0" ${c.busPartial ? 'checked' : ''}> Also allow partial-payment students in the bus list</label><label>Website link inside pass QR codes<input id="s7" value="${esc(c.qrb || '')}" placeholder="${esc(qrBase())}"></label><p class="k">Leave empty to use this page's own address.${/^https?:$/.test(location.protocol) ? '' : ' <b>⚠ This file is opened from your computer, so a scanned QR cannot open anything yet – type your website address here (the link where this software is hosted).</b>'} Print the passes again after changing it.</p><button class="btn pri" data-a="savecfg">Save settings</button><p class="k">Class incharge names are entered inside each section (Sections tab).</p></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import students (by discipline)</b><p class="k">Upload Excel (.xlsx) files for each discipline separately. Each sheet tab becomes a section (e.g. ICS-1, BSCS-1). Columns: <b>Roll No</b>, <b>Student Name</b>, <b>Father Name</b> (optional for 2nd Year).</p>${YRS().map(y => `<label>${yn(y)} students (.xlsx / .json)<input type="file" accept=".xlsx,.json" multiple data-c="imp" data-y="${y}"></label>`).join('')}</div><div class="card" style="max-width:520px"><b style="font-size:17px">Import outsiders (by discipline)</b><p class="k">Choose the discipline, then upload the Excel / CSV of outsiders (columns: <b>Name</b>, <b>Father Name</b>, <b>Contact</b>, <b>Reference</b>). You will see a preview first.</p><label>Discipline for outsiders<select id="outdy">${YRS().map(y => `<option value="${y}">${yn(y)} Outsiders</option>`).join('')}</select></label><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="outimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import teachers</b><p class="k">Upload Excel / CSV of teachers (columns: <b>Name</b>, optional <b>Subject</b>/<b>Reference</b>, <b>Contact</b>). Teachers can be assigned to buses and hotel rooms.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="teachimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import payments (students)</b><p class="k">Upload the Excel / CSV of students whose payment is done (columns: Roll No and/or Student Name, optional Amount). You will see a preview first, then matching students are marked as paid automatically.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="payimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import FINAL master list</b><p class="k">Upload <b>KIPS_Trip_FINAL_Master_List.xlsx</b>. It replaces the student list (section-wise), adds the outsiders, records every payment (including Rs 8,000 toppers), contacts, receipt numbers and class incharges. You see a preview first.</p><input type="file" accept=".xlsx" data-c="masterimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Data &amp; backup</b><p class="k">${cloud == 1 ? 'Your data is stored in the cloud database and is the same on every phone that opens this link.' : 'Cloud database is not connected – data is only on this device.'}</p><button class="btn" data-a="bk">Download backup (JSON)</button><label>Restore from backup<input type="file" accept=".json" data-c="rf"></label>${YRS().includes(2) ? '<label>Auto-detect student list (1st + 2nd year together)<input type="file" accept=".xlsx,.json" multiple data-c="imp"></label>' : ''}</div>` }
-    function render() { const a = document.activeElement; if (a && a.id != 'q' && a.id != 'tq' && a.closest && a.closest('#main') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && !document.hidden) { clearTimeout(render.t); render.t = setTimeout(render, 500); return } render0() }
+
+
+    /* ===== printable lists (A4 landscape, same look as the bus incharge lists) ===== */
+    let SHBACK = null;
+    function sheetHtml(o) {
+      const c = C(), per = o.per || 20, tw = o.cols.reduce((a, x) => a + x.w, 0), cg = colg(o.cols.map(x => x.w / tw * 281)), pages = [];
+      const rows = o.rows.length ? o.rows : [o.cols.map((_, i) => i == 1 ? '<span class="k">Nothing to show</span>' : '')];
+      for (let i = 0; i < rows.length; i += per) pages.push(rows.slice(i, i + per));
+      return pages.map((pg, n) => `<div class="lst" style="--rh:6.8mm;--fs:9pt"><div class="lh"><img src="${LOGO}" alt=""><div><b>${esc(CUR.list1)}</b><span>${esc(o.sub)} · ${esc(c.trip)}${c.dest ? ' · ' + esc(c.dest) : ''}</span></div><div class="lb">${esc(o.title)}${pages.length > 1 ? `<small>Page ${n + 1} of ${pages.length}</small>` : ''}</div></div>
+ <div class="li">${(o.info || []).join('')}</div>
+ <table class="lt">${cg}<thead><tr>${o.cols.map(x => `<th>${esc(x.h)}</th>`).join('')}</tr></thead><tbody>${pg.map(r => `<tr>${r.map((v, j) => `<td class="${o.cols[j].c || ''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <div class="lf"><span>Trip Incharge</span><span class="dv">Software Developed by: Hamnan Ali</span><span>Principal / Trip Head</span></div></div>`).join('')
+    }
+    function showSheets(list, title, back) {
+      POP = null; SHBACK = back || null; PL = { list: [], title: '' }; const h = list.map(sheetHtml).join(''), n = h.split('class="lst"').length - 1;
+      modal(`<div class="tools noprint" style="max-width:760px"><b>${esc(title)}</b><span class="k">${n} page(s)</span><button class="btn pri" data-a="print">Print / Save PDF</button>${back ? '<button class="btn" data-a="shback">← Back</button>' : ''}<button class="btn" data-a="x">Close</button><span class="k" style="width:100%">Choose <b>Save as PDF</b> (or your printer), paper size A4, <b>Landscape</b>, Margins: <b>None</b>, Scale: <b>100%</b>. It fits on the page automatically.</span></div>
+ <div class="pgs">${h}</div>`);
+      $('pgs').textContent = '@page{size:A4 landscape;margin:0}'; fitCells()
+    }
+    const pFr = s => s.y == 5 ? esc(s.subj || 'Staff') : esc(s.f || ''), pSec = s => s.y == 5 ? 'Teacher' : s.y == 3 ? 'Ref: ' + esc(s.ref || '') : esc(s.s) + ' / ' + esc(s.r), pPh = s => esc([info(s.k).ph, info(s.k).ph2].filter(Boolean).join(' / ')), pBus = s => info(s.k).bus ? esc(busName(info(s.k).bus)) : '—';
+    const pSt = s => { const v = tsOf(s.k), n = info(s.k).tn; return v ? esc(TS[v][1] + (n ? ': ' + n : '')) : '' };
+    const pSort = (a, b) => (a.y == 5 ? -1 : 0) - (b.y == 5 ? -1 : 0) || a.s.localeCompare(b.s) || a.r.localeCompare(b.r, undefined, { numeric: true });
+    const tripList = () => { const ql = tsq.toLowerCase(); return tripPeople().filter(s => (TSB == 'all' || (TSB == '0' ? !info(s.k).bus : info(s.k).bus == TSB)) && (TSS == 'all' || secKey(s) == TSS) && (!ql || (s.n + ' ' + s.r + ' ' + (s.f || '')).toLowerCase().includes(ql)) && (TSL == 'all' || (TSL == 'none' ? !tsOf(s.k) : tsOf(s.k) == TSL))) };
+    function printTrip() {
+      const L = tripList(), cnt = {}; L.forEach(s => { const v = tsOf(s.k) || 'none'; cnt[v] = (cnt[v] || 0) + 1 });
+      const lbl = TSL == 'all' ? 'All' : TSL == 'none' ? 'Not marked' : TS[TSL][1], inf = [`<span><b>Status:</b> ${esc(lbl)}</span>`];
+      if (TSB != 'all') inf.push(`<span><b>Bus:</b> ${TSB == '0' ? 'No bus yet' : esc(busName(TSB))}</span>`);
+      if (TSS != 'all') inf.push(`<span><b>Section:</b> ${esc(secLabel(L[0] || { y: 5, s: '' }) && (tripPeople().find(s => secKey(s) == TSS) ? secLabel(tripPeople().find(s => secKey(s) == TSS)) : TSS))}</span>`);
+      if (tsq) inf.push(`<span><b>Search:</b> ${esc(tsq)}</span>`);
+      inf.push(`<span><b>Total:</b> ${L.length}</span>`, `<span class="stay"><b>Summary:</b> ${Object.entries(cnt).map(([v, n]) => (v == 'none' ? 'Not marked' : TS[v][1]) + ' ' + n).join('  |  ') || '—'}</span>`);
+      showSheets([{ title: TSL == 'all' ? 'TRIP STATUS' : lbl.toUpperCase(), sub: 'Trip status list', info: inf, rows: L.map((s, i) => [i + 1, '<b>' + esc(s.n) + '</b>', pFr(s), pSec(s), pPh(s), pBus(s), tsOf(s.k) ? esc(TS[tsOf(s.k)][1]) : '', esc(info(s.k).tn || ''), '']), cols: [{ h: '#', w: 6 }, { h: 'Name', w: 42 }, { h: 'Father / Role', w: 32 }, { h: 'Section / Roll #', w: 32 }, { h: 'Contact', w: 30 }, { h: 'Bus', w: 24 }, { h: 'Status', w: 24 }, { h: 'Reason / details', w: 58, c: 'wr hr' }, { h: 'Remarks', w: 24 }] }], 'Trip status list')
+    }
+    function printTeachers() {
+      const ql = tq.toLowerCase(), L = TEACH.filter(s => !ql || (s.n + ' ' + (s.subj || '') + ' ' + s.r).toLowerCase().includes(ql));
+      showSheets([{ title: 'TEACHERS', sub: 'Teachers & staff list', info: [`<span><b>Teachers:</b> ${L.length}</span>`, `<span><b>In buses:</b> ${L.filter(s => info(s.k).bus).length}</span>`, `<span><b>With a room:</b> ${L.filter(s => info(s.k).rid).length}</span>`, ...(ql ? [`<span><b>Search:</b> ${esc(tq)}</span>`] : [])], rows: L.map((s, i) => [i + 1, esc(s.r), '<b>' + esc(s.n) + '</b>', esc(s.subj || 'Staff'), pPh(s), pBus(s), esc((teamOf(s.k) || {}).name || '—'), esc((hotelOf(s.k) || {}).name || '—'), '<b>' + esc((roomOf(s.k) || {}).no || '—') + '</b>', pSt(s)]), cols: [{ h: '#', w: 6 }, { h: 'ID', w: 14 }, { h: 'Teacher', w: 40 }, { h: 'Subject / Role', w: 30 }, { h: 'Contact', w: 28 }, { h: 'Bus', w: 22 }, { h: 'Team', w: 16 }, { h: 'Hotel', w: 28 }, { h: 'Room', w: 12, c: 'rn' }, { h: 'Trip status', w: 44, c: 'wr hr' }] }], 'Teachers list')
+    }
+    const gSheet = g => { const m = gMembers(g.id).sort(pSort), bs = gBuses(g.id), t = m.filter(s => s.y == 5).length;
+      return { title: g.name.toUpperCase(), sub: 'Group list', info: [`<span><b>Students:</b> ${m.length - t}</span>`, `<span><b>Teachers:</b> ${t}</span>`, `<span><b>Total:</b> ${m.length}</span>`, `<span class="stay"><b>Buses:</b> ${bs.length ? esc(bs.map(busName).join(', ')) : 'none assigned'}</span>`, ...(stayText(m) ? [`<span class="stay"><b>Hotel &amp; rooms:</b> ${esc(stayText(m))}</span>`] : [])], rows: m.map((s, i) => [i + 1, '<b>' + esc(s.n) + '</b>', pFr(s), pSec(s), pPh(s), pBus(s), esc((hotelOf(s.k) || {}).name || '—'), '<b>' + esc((roomOf(s.k) || {}).no || '—') + '</b>', pSt(s)]), cols: [{ h: '#', w: 6 }, { h: 'Name', w: 42 }, { h: 'Father / Role', w: 32 }, { h: 'Section / Roll #', w: 32 }, { h: 'Contact', w: 30 }, { h: 'Bus', w: 24 }, { h: 'Hotel', w: 30 }, { h: 'Room', w: 12, c: 'rn' }, { h: 'Trip status', w: 40, c: 'wr hr' }] } };
+    function printGroups(id) {
+      const G = id ? [grpById(id)].filter(Boolean) : groups(); if (!G.length) return toast('No groups yet');
+      const dir = { title: 'ALL GROUPS', sub: 'Groups directory', info: [`<span><b>Groups:</b> ${groups().length}</span>`, `<span><b>People in a group:</b> ${PPL().filter(s => grpOf(s.k)).length}</span>`, `<span><b>Without a group:</b> ${PPL().filter(s => !grpOf(s.k)).length}</span>`], rows: groups().map((g, i) => { const m = gMembers(g.id), t = m.filter(s => s.y == 5).length, bs = gBuses(g.id); return [i + 1, '<b>' + esc(g.name) + '</b>', m.length - t, t, m.length, esc(bs.map(busName).join(', ') || '—'), esc(stayText(m) || '—')] }), cols: [{ h: '#', w: 6 }, { h: 'Group', w: 34 }, { h: 'Students', w: 18 }, { h: 'Teachers', w: 18 }, { h: 'Total', w: 14 }, { h: 'Buses', w: 70, c: 'wr hr' }, { h: 'Hotel & rooms', w: 110, c: 'wr hr' }] };
+      showSheets(id ? [gSheet(G[0])] : [dir, ...G.map(gSheet)], id ? G[0].name : 'All groups', id ? () => groupPop(id) : null)
+    }
+    const hSheet = H => {
+      const rr = [...(H.rooms || [])].sort((a, b) => String(a.no).localeCompare(String(b.no), undefined, { numeric: true })), rows = []; let occ = 0;
+      rr.forEach(r => { const l = PPL().filter(s => info(s.k).rid == r.id).sort((a, b) => a.n.localeCompare(b.n)); occ += l.length; const use = ROOMUSE[r.use || ''], bd = l.length + '/' + r.cap;
+        if (!l.length) rows.push(['<b>' + esc(r.no) + '</b>', esc(use), bd, '<span class="k">— empty —</span>', '', '', '', '', '']);
+        l.forEach((s, i) => rows.push(['<b>' + esc(r.no) + '</b>', i ? '' : esc(use), i ? '' : bd, '<b>' + esc(s.n) + '</b>', pFr(s), pSec(s), pPh(s), pBus(s), esc((teamOf(s.k) || {}).name || '—')])) });
+      return { title: H.name.toUpperCase(), sub: 'Hotel rooming list', info: [`<span><b>Rooms:</b> ${rr.length}</span>`, `<span><b>Beds occupied:</b> ${occ} / ${rr.reduce((a, r) => a + (+r.cap || 0), 0)}</span>`, `<span><b>For teachers:</b> ${rr.filter(r => r.use == 'teacher').length} room(s)</span>`, `<span><b>For students:</b> ${rr.filter(r => r.use == 'student').length} room(s)</span>`], rows, cols: [{ h: 'Room', w: 14, c: 'rn' }, { h: 'Reserved for', w: 26 }, { h: 'Beds', w: 12 }, { h: 'Name', w: 44 }, { h: 'Father / Role', w: 32 }, { h: 'Section / Roll #', w: 32 }, { h: 'Contact', w: 28 }, { h: 'Bus', w: 24 }, { h: 'Team', w: 18 }] }
+    };
+    function printHotels(id) {
+      const Hs = (C().hotels || []).filter(h => !id || h.id == id); if (!Hs.length) return toast('No hotels yet');
+      showSheets(Hs.map(hSheet), id ? Hs[0].name : 'All hotels', id ? () => hotelPop(id) : null)
+    }
+    /* ===== backup & restore ===== */
+    const BCOLS = ['students', 'outsiders', 'teachers', 'payments', 'info', 'cfg'], BCN = { students: 'Section lists', outsiders: 'Outsiders', teachers: 'Teachers', payments: 'Payments', info: 'Bus / room / status records', cfg: 'Settings, buses, hotels, groups' };
+    const RAW = { outsiders: {}, teachers: {} }; let LOADED = new Set(), SNAPS = null, RS = null, lastSnapT = 0, AUTO_T = 0, BKBUSY = false;
+    const rawDb = () => firebase.firestore(), pfx = () => CUR.root ? '' : CUR.id + '~';
+    const ownerOf = id => { const i = id.indexOf('~'); if (i > 0) { const c = CAMPUSES.find(x => !x.root && x.id == id.slice(0, i)); if (c) return c.id } const r = CAMPUSES.find(x => x.root); return r ? r.id : CAMPUSES[0].id };
+    const campName = id => (CAMPUSES.find(c => c.id == id) || {}).place || id;
+    const jstr = v => JSON.stringify(v, (k, x) => x && typeof x == 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, y) => (o[y] = x[y], o), {}) : x);
+    const hashStr = s => { let h = 5381; for (let i = 0; i < s.length; i++)h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length.toString(36) };
+    const countsOf = c => { const o = {}; BCOLS.forEach(n => o[n] = Object.keys(c[n] || {}).length); return o };
+    const totalOf = c => Object.values(c).reduce((a, b) => a + b, 0);
+    const mkBackup = (cols, camps) => ({ format: 'kips-trip-backup', version: 2, created: new Date().toISOString(), campus: CUR.id, campuses: camps, collections: cols, counts: countsOf(cols) });
+    /* full copy of every collection (all campuses this login may read) */
+    async function gather() {
+      const out = {}, bad = []; const ok = new Set(ALLOWED.map(c => c.id));
+      for (const n of BCOLS) {
+        out[n] = {};
+        try { (await rawDb().collection(n).get()).docs.forEach(d => { if (ok.has(ownerOf(d.id))) out[n][d.id] = d.data() }) }
+        catch (e) { bad.push(n) }
+      }
+      if (bad.length) { /* not allowed to read everything – fall back to this campus only */
+        for (const n of BCOLS) { out[n] = {}; (await db.collection(n).get()).docs.forEach(d => out[n][pfx() + d.id] = d.data()) }
+        return mkBackup(out, [CUR.id])
+      }
+      return mkBackup(out, ALLOWED.map(c => c.id))
+    }
+    /* free copy of what is already loaded on screen (this campus only) – used for the automatic snapshots */
+    function gatherLocal() {
+      const P = pfx(), out = {}, add = (n, o) => { out[n] = {}; Object.entries(o || {}).forEach(([id, v]) => out[n][P + id] = v) };
+      add('students', SDOC); add('outsiders', RAW.outsiders); add('teachers', RAW.teachers); add('payments', M.payments); add('info', M.info); add('cfg', M.cfg);
+      return mkBackup(JSON.parse(JSON.stringify(out)), [CUR.id])
+    }
+    const idb = () => new Promise((res, rej) => { try { const r = indexedDB.open('kipsBackups', 1); r.onupgradeneeded = () => { r.result.createObjectStore('snaps', { keyPath: 'id', autoIncrement: true }); r.result.createObjectStore('blobs') }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error) } catch (e) { rej(e) } });
+    const idbRun = async (stores, mode, fn) => { const d = await idb(); try { return await new Promise((res, rej) => { const tx = d.transaction(stores, mode); let out; tx.oncomplete = () => res(out); tx.onerror = tx.onabort = () => rej(tx.error); fn(tx, v => out = v) }) } finally { d.close() } };
+    const snapList = () => idbRun(['snaps'], 'readonly', (tx, o) => { const r = tx.objectStore('snaps').getAll(); r.onsuccess = () => o(r.result.sort((a, b) => b.id - a.id)) });
+    const snapGet = id => idbRun(['blobs'], 'readonly', (tx, o) => { const r = tx.objectStore('blobs').get(id); r.onsuccess = () => o(r.result) });
+    const snapDel = id => idbRun(['snaps', 'blobs'], 'readwrite', tx => { tx.objectStore('snaps').delete(id); tx.objectStore('blobs').delete(id) });
+    const snapAdd = (meta, text) => idbRun(['snaps', 'blobs'], 'readwrite', tx => { const r = tx.objectStore('snaps').add(meta); r.onsuccess = () => tx.objectStore('blobs').put(text, r.result) });
+    async function snapSave(b, why, force) {
+      try {
+        if (!totalOf(b.counts)) return false;
+        const text = JSON.stringify(b), h = hashStr(jstr(b.collections)), list = await snapList(), mine = list.filter(s => s.campus == b.campus);
+        if (!force && mine[0] && mine[0].hash == h) return false;
+        await snapAdd({ t: b.created, why, hash: h, campus: b.campus, campuses: b.campuses, counts: b.counts, size: text.length }, text);
+        for (const s of mine.slice(24)) await snapDel(s.id);
+        lastSnapT = Date.now(); SNAPS = null; if (view == 'bak') render(); return true
+      } catch (e) { return false }
+    }
+    async function autoSnap(why, gap) {
+      if (!db || cloud != 1 || LOADED.size < 6) return;
+      if (gap && Date.now() - lastSnapT < gap) return;
+      await snapSave(gatherLocal(), why)
+    }
+    async function onLoadSnap() { try { const l = (await snapList()).filter(s => s.campus == CUR.id); if (!l[0] || Date.now() - new Date(l[0].t) > 3600e3) await autoSnap('Opened the app') } catch (_) { } }
+    setInterval(() => { autoSnap('Automatic (every 30 min)') }, 30 * 60e3);
+    function refreshSnaps() { snapList().then(l => { SNAPS = l }).catch(() => { SNAPS = [] }).then(() => { if (view == 'bak') render() }) }
+    const dlKey = id => 'kipsBkDl_' + id;
+    const lastDl = () => { try { return localStorage.getItem(dlKey(CUR.id)) || '' } catch (_) { return '' } };
+    function bkDue() { try { if (Date.now() < +(localStorage.getItem('kipsBkSnooze') || 0)) return false } catch (_) { } const t = lastDl(); return !t || Date.now() - new Date(t) > 24 * 3600e3 }
+    const ago = t => { const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 2 ? 'just now' : m < 90 ? m + ' minutes ago' : m < 2880 ? Math.round(m / 60) + ' hours ago' : Math.round(m / 1440) + ' days ago' };
+    const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '_' + z(d.getHours()) + z(d.getMinutes()) };
+    function putFile(b, name) { saveFile(name, JSON.stringify(b)); try { b.campuses.forEach(id => localStorage.setItem(dlKey(id), new Date().toISOString())) } catch (_) { } }
+    async function downloadBackup() {
+      if (BKBUSY) return; BKBUSY = true; toast('Preparing full backup…');
+      try { const b = await gather(); if (!totalOf(b.counts)) { toast('Nothing to back up yet – the database looks empty'); return } putFile(b, 'KIPS_backup_' + (b.campuses.length > 1 ? 'ALL' : CUR.id) + '_' + stamp() + '.json'); snapSave(b, 'Downloaded backup'); toast('Backup downloaded – ' + totalOf(b.counts) + ' records. Keep the file somewhere safe (Drive / email / USB).') }
+      catch (e) { toast('Backup failed – check the internet and try again') }
+      finally { BKBUSY = false; render() }
+    }
+    function bkRemind() {
+      if (cloud != 1 || view == 'bak' || !(D0.length || TEACH.length || OUT.length) || !bkDue()) return ''; const t = lastDl();
+      return `<div class="warn inf">💾 <b>Backup reminder:</b> ${t ? 'your last downloaded backup was ' + ago(t) + '.' : 'you have not downloaded a backup on this device yet.'} <button class="btn sm pri" data-a="bkfull">Download backup now</button> <button class="btn sm" data-a="bklater">Later</button></div>`
+    }
+    function backupView() {
+      if (SNAPS == null) { SNAPS = []; refreshSnaps(); SNAPS = null }
+      const t = lastDl(), due = bkDue(), L = (SNAPS || []).filter(s => s.campus == CUR.id), nm = n => n == null ? 0 : n;
+      return `<div class="card" style="max-width:760px"><b style="font-size:17px">🛟 Backup &amp; restore</b>
+ <p class="k">Your data lives only in the cloud database – there is no other copy. A backup file contains <b>everything</b>: section lists (students), outsiders, teachers, payments, buses, seats, hotels &amp; rooms, groups, trip status and settings${ALLOWED.length > 1 ? ' – for every campus you can open' : ''}.</p>
+ <p>${t ? `Last backup file downloaded: <b class="${due ? 'bkbad' : 'bkok'}">${esc(fdt(t))}</b> (${ago(t)})` : '<b class="bkbad">No backup file has been downloaded on this device yet.</b>'}</p>
+ <div class="row" style="justify-content:flex-start"><button class="btn pri" data-a="bkfull">⬇ Download full backup now</button></div>
+ <p class="k" style="margin-top:8px">Download one every day during the trip preparation, and again before and after the tour. Save it to Google Drive / email it to yourself – a copy only on this computer is not safe.</p></div>
+ <div class="card" style="max-width:760px"><b style="font-size:17px">Restore from a backup file</b><p class="k">Choose a backup file. You will see exactly what will change before anything is written, and a safety copy of the current data is taken first.</p><input type="file" accept=".json,application/json" data-c="rf"></div>
+ <div class="card" style="max-width:760px"><div class="row"><div><b style="font-size:17px">Automatic snapshots on this device</b><div class="k">Saved inside this browser when you open the app and every 30 minutes if something changed (latest 25 for this campus). Also taken just before restores and big imports.</div></div><button class="btn sm" data-a="snapnow">📸 Take snapshot now</button></div>
+ ${SNAPS == null ? '<p class="k">Loading…</p>' : L.length ? L.map(s => `<div class="bkrow"><div class="bi"><b>${esc(fdt(s.t))}</b> <span class="k">· ${ago(s.t)}</span><small>${esc(s.why || '')} · ${nm(s.counts.students)} section docs · ${nm(s.counts.payments)} payments · ${nm(s.counts.info)} records · ${nm(s.counts.teachers)} teachers · ${nm(s.counts.outsiders)} outsiders · ${Math.round(s.size / 1024)} KB</small></div><button class="btn sm" data-a="snapdl" data-id="${s.id}">⬇ Download</button><button class="btn sm" data-a="snaprs" data-id="${s.id}">↩ Restore</button><button class="btn sm danger" data-a="snapdel" data-id="${s.id}">Delete</button></div>`).join('') : '<p class="k">No snapshots yet.</p>'}
+ <p class="k" style="margin-top:10px">⚠ Snapshots live only in this browser on this device. If the browser data is cleared or you use another computer they are gone – so the downloaded file above is your real backup.</p></div>
+ <div class="card" style="max-width:760px"><b style="font-size:17px">Extra safety (recommended)</b><p class="k">For a real server-side copy, ask whoever owns the Firebase project to turn on scheduled backups for Firestore (Firebase console → Firestore → Disaster recovery / Backups; this needs the Blaze plan) and to keep a second admin on the project.</p></div>`
+    }
+    /* ----- restore ----- */
+    function normBackup(j) {
+      if (j && j.format == 'kips-trip-backup' && j.collections) { const c = {}; BCOLS.forEach(n => { if (j.collections[n]) c[n] = j.collections[n] }); return { ...j, collections: c, campuses: j.campuses || (j.campus ? [j.campus] : [CUR.id]), legacy: false } }
+      if (j && (j.payments || j.info || j.cfg)) { /* old format of this app: this campus only, no section lists */
+        const P = pfx(), c = { payments: {}, info: {}, cfg: {}, outsiders: {}, teachers: {} }, at = new Date().toISOString();
+        for (const n of ['payments', 'info', 'cfg']) for (const [id, v] of Object.entries(j[n] || {})) c[n][P + id] = v;
+        for (const o of j.outsiders || []) c.outsiders[P + o.id] = JSON.parse(JSON.stringify({ n: o.n, f: o.f, ref: o.ref, ph: o.ph, no: o.no, ...(o.dy ? { dy: o.dy } : {}), at }));
+        for (const t of j.teachers || []) c.teachers[P + t.id] = JSON.parse(JSON.stringify({ n: t.n, subj: t.subj || '', ph: t.ph || '', no: t.no, at }));
+        return { format: 'kips-trip-backup', version: 1, legacy: true, created: '', campus: CUR.id, campuses: [CUR.id], collections: c, counts: countsOf(c) }
+      }
+      return null
+    }
+    async function restoreOpen(j, src) {
+      const b = normBackup(j); if (!b) return toast('This is not a valid backup file');
+      if (!db) return toast('Database not connected – please sign in first'); toast('Checking the backup…');
+      let cur; try { cur = await gather() } catch (e) { return toast('Could not read the current database') }
+      const mine = b.campuses.includes(CUR.id), others = b.campuses.filter(id => id != CUR.id && ALLOWED.some(c => c.id == id));
+      RS = { b, src, cur, scope: mine ? 'cur' : others.length ? 'all' : 'cur', mode: 'merge' }; restoreModal()
+    }
+    const rsSet = () => new Set(RS.scope == 'all' ? RS.b.campuses.filter(id => ALLOWED.some(c => c.id == id)) : [CUR.id]);
+    function rsPlan() {
+      const S0 = rsSet(), plan = {}, ops = []; let del = 0;
+      for (const n of BCOLS) {
+        const f = RS.b.collections[n]; if (!f) continue; const cur = RS.cur.collections[n] || {}, p = { file: 0, add: 0, chg: 0, same: 0, del: 0 };
+        for (const [id, v] of Object.entries(f)) { if (!S0.has(ownerOf(id))) continue; p.file++; if (!(id in cur)) { p.add++; ops.push({ p: n + '/' + id, v }) } else if (jstr(cur[id]) != jstr(v)) { p.chg++; ops.push({ p: n + '/' + id, v }) } else p.same++ }
+        if (RS.mode == 'exact') for (const id of Object.keys(cur)) if (S0.has(ownerOf(id)) && !(id in f)) { p.del++; ops.push({ p: n + '/' + id, v: null }) }
+        plan[n] = p
+      }
+      return { plan, ops, S0 }
+    }
+    function restoreModal() {
+      const b = RS.b, { plan, ops, S0 } = rsPlan(), multi = b.campuses.filter(id => ALLOWED.some(c => c.id == id)).length > 1 || !b.campuses.includes(CUR.id);
+      const rows = BCOLS.filter(n => plan[n]).map(n => { const p = plan[n]; return `<tr><td>${BCN[n]}</td><td>${p.file}</td><td>${p.add}</td><td>${p.chg}</td><td>${p.same}</td>${RS.mode == 'exact' ? `<td>${p.del}</td>` : ''}</tr>` }).join('');
+      modal(`<div class="mc" style="margin:auto;max-width:640px"><h3>Restore from backup – preview</h3>
+ <p class="k">File: <b>${esc(RS.src || 'backup')}</b>${b.created ? ' · made ' + esc(fdt(b.created)) : ''} · campus(es): ${esc(b.campuses.map(campName).join(', '))}</p>
+ ${b.legacy ? '<div class="warn">⚠ This is an <b>old-format</b> backup. It has no section lists (students), so students cannot be restored from it – only payments, bus / room records, settings, teachers and outsiders.</div>' : ''}
+ <div style="margin:8px 0"><b>What to restore</b>
+ <label class="rsopt"><input type="radio" name="rsscope" data-c="rsopt" data-o="scope" value="cur" ${RS.scope == 'cur' ? 'checked' : ''} ${b.campuses.includes(CUR.id) ? '' : 'disabled'}> Only this campus (${esc(CUR.place)})</label>
+ ${multi ? `<label class="rsopt"><input type="radio" name="rsscope" data-c="rsopt" data-o="scope" value="all" ${RS.scope == 'all' ? 'checked' : ''}> All campuses in the file (${esc([...S0].map(campName).join(', '))})</label>` : ''}</div>
+ <div style="margin:8px 0"><b>How</b>
+ <label class="rsopt"><input type="radio" name="rsmode" data-c="rsopt" data-o="mode" value="merge" ${RS.mode == 'merge' ? 'checked' : ''}> <span><b>Merge</b> – put the file's records back; anything that is only in the database stays untouched (safest)</span></label>
+ <label class="rsopt"><input type="radio" name="rsmode" data-c="rsopt" data-o="mode" value="exact" ${RS.mode == 'exact' ? 'checked' : ''}> <span><b>Exact copy</b> – also <u>delete</u> records that are not in the file, so the database matches the file exactly</span></label></div>
+ <table class="bktbl"><tr><th></th><th>In file</th><th>New</th><th>Different</th><th>Same</th>${RS.mode == 'exact' ? '<th>Delete</th>' : ''}</tr>${rows}</table>
+ <p class="k">${ops.length ? '<b>' + ops.length + '</b> record(s) will be written' + (RS.mode == 'exact' ? ' or deleted' : '') + '. A safety snapshot of the current data is saved first.' : 'Nothing to do – the database already matches this file for the chosen option.'}</p>
+ <div class="row" style="margin-top:12px"><button class="btn pay" data-a="rsapply" ${ops.length ? '' : 'disabled'}>Restore now</button><button class="btn" data-a="x">Cancel</button></div></div>`)
+    }
+    async function restoreApply() {
+      if (!RS) return; const { ops, S0 } = rsPlan(); if (!ops.length) return;
+      const dl = ops.filter(o => o.v === null).length;
+      if (!confirm('Restore ' + ops.length + ' record(s) into ' + [...S0].map(campName).join(', ') + (dl ? ' and DELETE ' + dl + ' record(s) that are not in the file' : '') + '?\n\nA safety snapshot of the current data is saved first.')) return;
+      toast('Restoring…'); await snapSave(RS.cur, 'Before restore', true);
+      try { const r = rawDb(); for (let i = 0; i < ops.length; i += 400) { const bt = r.batch(); ops.slice(i, i + 400).forEach(o => { const ref = r.doc(o.p); o.v === null ? bt.delete(ref) : bt.set(ref, o.v) }); await bt.commit() } }
+      catch (e) { toast('Restore stopped – ' + ((e && e.code) == 'permission-denied' ? 'only Editors can restore' : 'check the internet and try again') + '. Nothing is lost: try again.'); return }
+      RS = null; close(); render(); toast('Restored ' + ops.length + ' record(s)')
+    }
+    function sett() { const c = C(); return campusCard() + `<div class="card" style="max-width:520px"><b style="font-size:17px">Trip settings</b><label>Trip name<input id="s1" value="${esc(c.trip)}"></label><label>Destination<input id="s2" value="${esc(c.dest)}"></label><label>Trip date<input id="s3" type="date" value="${esc(c.date)}"></label><label>Fee per student (Rs)<input id="s4" type="number" min="1" value="${c.fee}"></label><label>Default seats per bus (25 – 28)<input id="s5" type="number" min="25" max="28" value="${Math.min(28, Math.max(25, c.cap))}"></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s6" style="width:auto;margin:0" ${c.busPartial ? 'checked' : ''}> Also allow partial-payment students in the bus list</label><label>Website link inside pass QR codes<input id="s7" value="${esc(c.qrb || '')}" placeholder="${esc(qrBase())}"></label><p class="k">Leave empty to use this page's own address.${/^https?:$/.test(location.protocol) ? '' : ' <b>⚠ This file is opened from your computer, so a scanned QR cannot open anything yet – type your website address here (the link where this software is hosted).</b>'} Print the passes again after changing it.</p><button class="btn pri" data-a="savecfg">Save settings</button><p class="k">Class incharge names are entered inside each section (Sections tab).</p></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import students (by discipline)</b><p class="k">Upload Excel (.xlsx) files for each discipline separately. Each sheet tab becomes a section (e.g. ICS-1, BSCS-1). Columns: <b>Roll No</b>, <b>Student Name</b>, <b>Father Name</b> (optional for 2nd Year).</p>${YRS().map(y => `<label>${yn(y)} students (.xlsx / .json)<input type="file" accept=".xlsx,.json" multiple data-c="imp" data-y="${y}"></label>`).join('')}</div><div class="card" style="max-width:520px"><b style="font-size:17px">Import outsiders (by discipline)</b><p class="k">Choose the discipline, then upload the Excel / CSV of outsiders (columns: <b>Name</b>, <b>Father Name</b>, <b>Contact</b>, <b>Reference</b>). You will see a preview first.</p><label>Discipline for outsiders<select id="outdy">${YRS().map(y => `<option value="${y}">${yn(y)} Outsiders</option>`).join('')}</select></label><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="outimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import teachers</b><p class="k">Upload Excel / CSV of teachers (columns: <b>Name</b>, optional <b>Subject</b>/<b>Reference</b>, <b>Contact</b>). Teachers can be assigned to buses and hotel rooms.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="teachimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import payments (students)</b><p class="k">Upload the Excel / CSV of students whose payment is done (columns: Roll No and/or Student Name, optional Amount). You will see a preview first, then matching students are marked as paid automatically.</p><input type="file" accept=".xlsx,.xls,.csv" multiple data-c="payimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Import FINAL master list</b><p class="k">Upload <b>KIPS_Trip_FINAL_Master_List.xlsx</b>. It replaces the student list (section-wise), adds the outsiders, records every payment (including Rs 8,000 toppers), contacts, receipt numbers and class incharges. You see a preview first.</p><input type="file" accept=".xlsx" data-c="masterimp"></div><div class="card" style="max-width:520px"><b style="font-size:17px">Data &amp; backup</b><p class="k">${cloud == 1 ? 'Your data is stored in the cloud database and is the same on every phone that opens this link.' : 'Cloud database is not connected – data is only on this device.'}</p><div class="row" style="justify-content:flex-start;gap:8px"><button class="btn pri" data-a="bkfull">⬇ Download full backup</button><button class="btn" data-a="v" data-v="bak">🛟 Backup &amp; restore</button></div><p class="k">The Backup tab also keeps automatic snapshots and restores from a file.</p>${YRS().includes(2) ? '<label>Auto-detect student list (1st + 2nd year together)<input type="file" accept=".xlsx,.json" multiple data-c="imp"></label>' : ''}</div>` }
+    function render() { const a = document.activeElement; if (a && a.id != 'q' && a.id != 'tq' && a.id != 'tsq' && a.closest && a.closest('#main') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && !document.hidden) { clearTimeout(render.t); render.t = setTimeout(render, 500); return } render0() }
     function render0() {
       const c = C(); BC = {}; PPL().forEach(s => { const b = info(s.k).bus; if (b) BC[b] = (BC[b] || 0) + 1 });
       $('cname').textContent = CUR.name; document.title = CUR.name + ' – Trip Management'; $('sub').textContent = CUR.place + ' · ' + c.trip + (c.dest ? ' · ' + c.dest : '') + (c.date ? ' · ' + new Date(c.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
-      $('nav').innerHTML = [['dash', '📊', 'Dashboard'], ['ana', '📈', 'Analyse'], ['sec', '👥', 'Sections'], ['teach', '👨‍🏫', 'Teachers'], ['bus', '🚌', 'Buses'], ['hot', '🏨', 'Hotels'], ['grp', '🧩', 'Groups'], ['pass', '🎫', 'Passes'], ['set', '⚙️', 'Settings']].map(v => `<button class="${view == v[0] ? 'on' : ''}" data-a="v" data-v="${v[0]}"><i>${v[1]}</i><span>${v[2]}</span></button>`).join('');
+      $('nav').innerHTML = [['dash', '📊', 'Dashboard'], ['ana', '📈', 'Analyse'], ['sec', '👥', 'Sections'], ['teach', '👨‍🏫', 'Teachers'], ['bus', '🚌', 'Buses'], ['hot', '🏨', 'Hotels'], ['grp', '🧩', 'Groups'], ['trip', '✅', 'Trip status'], ['pass', '🎫', 'Passes'], ['bak', '🛟', 'Backup'], ['set', '⚙️', 'Settings']].map(v => `<button class="${view == v[0] ? 'on' : ''}" data-a="v" data-v="${v[0]}"><i>${v[1]}</i><span>${v[2]}</span></button>`).join('');
       $('act').innerHTML = (ALLOWED.length > 1 ? '<button data-a="campus" title="Switch campus">🏫 ' + esc(CUR.place) + '</button>' : '<button style="pointer-events:none" title="Your campus">🏫 ' + esc(CUR.place) + '</button>') + '<button data-a="addteach">＋ Teacher</button><button data-a="addout">＋ Outsider</button><button data-a="csv">⬇ Report</button><button data-a="out">Sign out</button><span class="bdg">' + (cloud == 1 ? '☁ Cloud synced' : cloud < 0 ? '⚠ This device only' : '… Connecting') + '</span>';
-      const f = document.activeElement && (document.activeElement.id == 'q' || document.activeElement.id == 'tq') ? document.activeElement.id : '';
-      $('main').innerHTML = banner() + { dash, ana: anaView, sec: secs, teach, bus: buses, hot: hotels, grp: groupsView, pass: passesView, set: sett }[view](); if (view == 'dash') cnt(); rp();
+      const f = document.activeElement && (document.activeElement.id == 'q' || document.activeElement.id == 'tq' || document.activeElement.id == 'tsq') ? document.activeElement.id : '';
+      $('main').innerHTML = banner() + { dash, ana: anaView, sec: secs, teach, bus: buses, hot: hotels, grp: groupsView, trip: tripView, bak: backupView, pass: passesView, set: sett }[view](); if (view == 'dash') cnt(); rp();
       if (f) { const e = $(f); e.focus(); e.setSelectionRange(e.value.length, e.value.length) }
     }
     const modal = h => { $('mb').innerHTML = h; $('modal').style.display = 'flex' }, close = () => { POP = null; PBK = 0; $('modal').style.display = 'none'; $('pgs').textContent = '' };
@@ -4962,15 +5231,38 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
       else if (a == 'login') { if (!auth) return; $('lerr').textContent = ''; auth.signInWithEmailAndPassword($('le').value.trim(), $('lp').value).catch(() => $('lerr').textContent = 'Wrong email or password') }
       else if (a == 'upl') { try { for (const col of ['payments', 'info', 'cfg']) for (const [id, v] of Object.entries(L[col] || {})) if (!M[col][id]) await db.doc(col + '/' + id).set(v); localStorage.removeItem(LK); L = null; toast('Uploaded to cloud database') } catch (_) { toast('Upload failed – you need Editor access') } render() }
       else if (a == 'dis') { if (confirm('Delete the records saved only on this device?')) { localStorage.removeItem(LK); L = null; render() } }
-      else if (a == 'bk') { saveFile('trip_backup_' + CUR.id + '_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ ...M, outsiders: OUT.map(o => ({ id: o.k, n: o.n, f: o.f, ref: o.ref, ph: o.ph, no: o.no, dy: o.dy })), teachers: TEACH.map(t => ({ id: t.k, n: t.n, subj: t.subj, ph: t.ph, no: t.no })) })) }
+      else if (a == 'bk' || a == 'bkfull') downloadBackup();
+      else if (a == 'bklater') { try { localStorage.setItem('kipsBkSnooze', String(Date.now() + 4 * 3600e3)) } catch (_) { } render() }
+      else if (a == 'snapnow') { toast('Taking snapshot…'); try { const ok = await snapSave(await gather(), 'Manual snapshot'); toast(ok ? 'Snapshot saved' : 'No changes since the last snapshot (or nothing to save)') } catch (_) { toast('Snapshot failed') } SNAPS = null; render() }
+      else if (a == 'snapdl') { const m = (await snapList()).find(s => s.id == +d.id), tx = await snapGet(+d.id); if (tx && m) saveFile('KIPS_snapshot_' + m.campus + '_' + m.t.slice(0, 16).replace(/[:T]/g, '-') + '.json', tx); else toast('Snapshot not found') }
+      else if (a == 'snaprs') { const tx = await snapGet(+d.id); if (!tx) return toast('Snapshot not found'); const m = (await snapList()).find(s => s.id == +d.id); restoreOpen(JSON.parse(tx), 'Snapshot ' + (m ? fdt(m.t) : '')) }
+      else if (a == 'snapdel') { if (confirm('Delete this snapshot?')) { await snapDel(+d.id); SNAPS = null; render() } }
+      else if (a == 'rsapply') restoreApply();
+      else if (a == 'prtrip') printTrip();
+      else if (a == 'prteach') printTeachers();
+      else if (a == 'prgroups') printGroups();
+      else if (a == 'prgroup') printGroups(d.g);
+      else if (a == 'prhotels') printHotels();
+      else if (a == 'prhotel') printHotels(d.h);
+      else if (a == 'shback') { if (SHBACK) SHBACK() }
+      else if (a == 'tsf') { TSL = d.v; render() }
+      else if (a == 'tsedit') statusForm(d.k)
+      else if (a == 'tsopt') statusForm(d.k, d.v, $('tsn') ? $('tsn').value : '')
+      else if (a == 'tsok') { const n = ($('tsn').value || '').trim(); if (TSNEED[TSEL] && !n) { toast('Please write the reason / details'); return $('tsn').focus() } await applyTrip(d.k, TSEL, n); close(); render(); toast('Trip status saved') }
+      else if (a == 'tsclr') { await applyTrip(d.k, ''); close(); render(); toast('Trip status cleared') }
+      else if (a == 'tsbulk') {
+        const ql = tsq.toLowerCase(), L = tripPeople().filter(s => !tsOf(s.k) && (TSB == 'all' || (TSB == '0' ? !info(s.k).bus : info(s.k).bus == TSB)) && (TSS == 'all' || secKey(s) == TSS) && (TSL == 'all' || TSL == 'none') && (!ql || (s.n + ' ' + s.r + ' ' + (s.f || '')).toLowerCase().includes(ql)));
+        if (!L.length) return; if (!confirm('Mark ' + L.length + ' unmarked person(s) as "' + TS[d.v][1] + '"?')) return;
+        const now = new Date().toISOString(); try { await bulk(L.map(s => ({ p: 'info/' + s.k, v: { ...info(s.k), ts: d.v, tu: now } }))); toast(L.length + ' marked as ' + TS[d.v][1]) } catch (_) { toast('Could not save – check the connection') }
+      }
       else if (a == 'csv') {
-        const r = [['Year / Role', 'Section', 'Class Incharge', 'Roll / ID', 'Name', 'Father / Subject', 'WhatsApp', 'Bus', 'Paid', 'Balance', 'Status', 'Reference', 'Seat', 'Pass No', 'Hotel', 'Room', 'Room Reserved For', 'Group']];
-        PPL().forEach(s => r.push([s.y == 5 ? 'Teacher' : s.y == 3 && s.dy && s.dy != 3 ? yn(s.dy) + ' Outsiders' : yn(s.y), s.s, c.inc[s.y + '|' + s.s] || '', s.r, s.n, s.y == 5 ? (s.subj || '') : s.f, info(s.k).ph || '', info(s.k).bus ? busName(info(s.k).bus) : '', s.y == 5 ? '' : paid(s.k), s.y == 5 ? '' : Math.max(0, feeOf(s.k) - paid(s.k)), s.y == 5 ? 'Staff' : st(s.k), s.ref || '', info(s.k).seat || '', info(s.k).pn ? pnf(s) : '', (hotelOf(s.k) || {}).name || '', (roomOf(s.k) || {}).no || '', roomOf(s.k) ? ROOMUSE[roomOf(s.k).use || ''] : '', (grpOf(s.k) || {}).name || '']));
+        const r = [['Year / Role', 'Section', 'Class Incharge', 'Roll / ID', 'Name', 'Father / Subject', 'WhatsApp', 'Bus', 'Paid', 'Balance', 'Status', 'Reference', 'Seat', 'Pass No', 'Hotel', 'Room', 'Room Reserved For', 'Group', 'Trip Status', 'Status Note']];
+        PPL().forEach(s => r.push([s.y == 5 ? 'Teacher' : s.y == 3 && s.dy && s.dy != 3 ? yn(s.dy) + ' Outsiders' : yn(s.y), s.s, c.inc[s.y + '|' + s.s] || '', s.r, s.n, s.y == 5 ? (s.subj || '') : s.f, info(s.k).ph || '', info(s.k).bus ? busName(info(s.k).bus) : '', s.y == 5 ? '' : paid(s.k), s.y == 5 ? '' : Math.max(0, feeOf(s.k) - paid(s.k)), s.y == 5 ? 'Staff' : st(s.k), s.ref || '', info(s.k).seat || '', info(s.k).pn ? pnf(s) : '', (hotelOf(s.k) || {}).name || '', (roomOf(s.k) || {}).no || '', roomOf(s.k) ? ROOMUSE[roomOf(s.k).use || ''] : '', (grpOf(s.k) || {}).name || '', tsOf(s.k) ? TS[tsOf(s.k)][1] : '', info(s.k).tn || '']));
         const csv = '\ufeff' + r.map(x => x.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
         saveFile('trip_report_' + CUR.id + '.csv', csv)
       }
     });
-    document.addEventListener('input', e => { if (e.target.id == 'q') { q = e.target.value; render() } else if (e.target.id == 'tq') { tq = e.target.value; render() } else if (e.target.id == 'psq') psr(); else if (e.target.id == 'bps') busSug(); else if (e.target.id == 'hps') roomSug(); else if (e.target.id == 'gps') groupSug() });
+    document.addEventListener('input', e => { if (e.target.id == 'q') { q = e.target.value; render() } else if (e.target.id == 'tq') { tq = e.target.value; render() } else if (e.target.id == 'tsq') { tsq = e.target.value; render() } else if (e.target.id == 'psq') psr(); else if (e.target.id == 'bps') busSug(); else if (e.target.id == 'hps') roomSug(); else if (e.target.id == 'gps') groupSug() });
     document.addEventListener('change', e => {
       const t = e.target, d = t.dataset; if (!d.c) return;
       if (d.c == 'imp') {
@@ -4986,7 +5278,8 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
           } catch (err) { console.error('Import error:', err); toast('Import failed: ' + (err && err.message ? err.message : 'check the files and your login')) }
         })()
       }
-      else if (d.c == 'rf') { const f = t.files[0]; if (!f) return; f.text().then(async tx => { try { const j = JSON.parse(tx); for (const col of ['payments', 'info', 'cfg']) for (const [id, v] of Object.entries(j[col] || {})) await put(col, id, v, true); for (const o of j.outsiders || []) await db.doc('outsiders/' + o.id).set({ n: o.n, f: o.f, ref: o.ref, ph: o.ph, no: o.no, ...(o.dy ? { dy: o.dy } : {}), at: new Date().toISOString() }); for (const tc of j.teachers || []) await db.doc('teachers/' + tc.id).set({ n: tc.n, subj: tc.subj || '', ph: tc.ph || '', no: tc.no, at: new Date().toISOString() }); render(); toast('Backup restored') } catch (_) { toast('Invalid backup file') } }) }
+      else if (d.c == 'rf') { const f = t.files[0]; t.value = ''; if (!f) return; f.text().then(tx => { let j; try { j = JSON.parse(tx) } catch (_) { return toast('This file is not a valid backup') } restoreOpen(j, f.name) }) }
+      else if (d.c == 'rsopt') { RS[d.o] = t.value; restoreModal() }
       else if (d.c == 'po') { PO = t.value; try { localStorage.setItem('kipsPO', PO) } catch (_) { } showPasses(PL.list, PL.title) }
       else if (d.c == 'bi') {
         if (d.f == 'num' || d.f == 'name') {
@@ -5011,6 +5304,10 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
         if (!roomOk(R, s)) { toast('Room ' + R.no + ' is not for ' + (s.y == 5 ? 'teachers' : 'students')); return render() }
         setInfo(k, { hid: h, rid: r }, true).then(ok => { render(); if (ok) toast(s.n + ' → Room ' + R.no) })
       }
+      else if (d.c == 'tsb') { TSB = t.value; render() }
+      else if (d.c == 'tss') { TSS = t.value; render() }
+      else if (d.c == 'ts') { t.blur(); const v = t.value; if (!v) applyTrip(d.k, '').then(() => render()); else if (TSNEED[v]) { statusForm(d.k, v); render() } else applyTrip(d.k, v).then(() => render()) }
+      else if (d.c == 'tn') { t.blur(); const v = t.value.trim(); if (!tsOf(d.k)) { toast('Choose a status first'); return render() } if (TSNEED[tsOf(d.k)] && !v) { toast('A reason / detail is required for this status'); return render() } setInfo(d.k, { tn: v || null, tu: new Date().toISOString() }, true).then(() => render()) }
       else if (d.c == 'grp') { t.blur(); setInfo(d.k, { gp: t.value || null }, true).then(() => render()) }
       else if (d.c == 'gname') { const n = t.value.trim(), g = grpById(d.g); if (!n || groups().some(x => x.id != d.g && x.name.toLowerCase() == n.toLowerCase())) { toast(n ? 'This group already exists' : 'Enter a group name'); t.value = g.name; return } setCfg({ groups: groups().map(x => x.id == d.g ? { ...x, name: n } : x) }, true).then(() => render()) }
       else if (d.c == 'gcolor') { t.blur(); setCfg({ groups: groups().map(x => x.id == d.g ? { ...x, color: t.value } : x) }, true).then(() => { render(); groupPop(d.g) }) }
@@ -5044,12 +5341,12 @@ ${trs}${m.npay > pays.length ? X(34, sY - 6, 'Showing the latest ' + pays.length
     });
     function startData() {
       unsub.forEach(f => f()); unsub = [];
-      D = []; D0 = []; OUT = []; TEACH = []; SDOC = {}; Object.keys(M).forEach(c => M[c] = {}); cloud = 0; cy = 1; cs = ''; view = 'dash'; q = ''; tq = ''; flt = 'all'; RBUS = 0; PSB = 0; PBK = 0; HOPEN = new Set(); ANF = 'all'; RSEL.clear(); BC = {}; Object.keys(PV).forEach(k => delete PV[k]); POP = null; SEC = [1, 2, 4, 3].map(y => ({ y, l: [] }));
+      D = []; D0 = []; OUT = []; TEACH = []; SDOC = {}; Object.keys(M).forEach(c => M[c] = {}); cloud = 0; RAW.outsiders = {}; RAW.teachers = {}; LOADED = new Set(); SNAPS = null; RS = null; clearTimeout(AUTO_T); AUTO_T = setTimeout(onLoadSnap, 8000); cy = 1; cs = ''; view = 'dash'; q = ''; tq = ''; flt = 'all'; RBUS = 0; PSB = 0; PBK = 0; HOPEN = new Set(); ANF = 'all'; RSEL.clear(); BC = {}; Object.keys(PV).forEach(k => delete PV[k]); POP = null; SEC = [1, 2, 4, 3].map(y => ({ y, l: [] }));
       db = scoped(firebase.firestore()); render(); const er = () => { cloud = -1; render() };
-      unsub.push(db.collection('students').onSnapshot(sn => { SDOC = {}; sn.docs.forEach(d => SDOC[d.id] = d.data()); const a = sn.docs.map(d => d.data()).sort((x, y) => x.o - y.o); D0 = []; a.forEach(g => (g.list || []).forEach(s => D0.push({ ...s, y: g.y, s: g.s }))); rebuild() }, er));
-      unsub.push(db.collection('outsiders').onSnapshot(sn => { OUT = sn.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.no - b.no).map(x => { const dy = x.dy ? +x.dy : (/^bs/i.test(x.sec || '') ? 4 : 3); return { k: x.id, y: 3, dy, s: dy == 3 ? 'OUTSIDERS' : 'OUT-' + dy, r: 'OUT-' + String(x.no).padStart(3, '0'), n: x.n, f: x.f, ref: x.ref, ph: x.ph, no: x.no, sec: x.sec || '' } }); rebuild() }, er));
-      unsub.push(db.collection('teachers').onSnapshot(sn => { TEACH = sn.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.no - b.no).map(x => ({ k: x.id, y: 5, s: 'TEACHERS', r: 'TCH-' + String(x.no).padStart(3, '0'), n: x.n, subj: x.subj || '', ph: x.ph || '', no: x.no })); render() }, er));
-      ['payments', 'info', 'cfg'].forEach(col => unsub.push(db.collection(col).onSnapshot(sn => { cloud = 1; M[col] = {}; sn.docs.forEach(d => M[col][d.id] = d.data()); render() }, er)))
+      unsub.push(db.collection('students').onSnapshot(sn => { SDOC = {}; sn.docs.forEach(d => SDOC[d.id] = d.data()); LOADED.add('students'); const a = sn.docs.map(d => d.data()).sort((x, y) => x.o - y.o); D0 = []; a.forEach(g => (g.list || []).forEach(s => D0.push({ ...s, y: g.y, s: g.s }))); rebuild() }, er));
+      unsub.push(db.collection('outsiders').onSnapshot(sn => { RAW.outsiders = {}; sn.docs.forEach(d => RAW.outsiders[d.id] = d.data()); LOADED.add('outsiders'); OUT = sn.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.no - b.no).map(x => { const dy = x.dy ? +x.dy : (/^bs/i.test(x.sec || '') ? 4 : 3); return { k: x.id, y: 3, dy, s: dy == 3 ? 'OUTSIDERS' : 'OUT-' + dy, r: 'OUT-' + String(x.no).padStart(3, '0'), n: x.n, f: x.f, ref: x.ref, ph: x.ph, no: x.no, sec: x.sec || '' } }); rebuild() }, er));
+      unsub.push(db.collection('teachers').onSnapshot(sn => { RAW.teachers = {}; sn.docs.forEach(d => RAW.teachers[d.id] = d.data()); LOADED.add('teachers'); TEACH = sn.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.no - b.no).map(x => ({ k: x.id, y: 5, s: 'TEACHERS', r: 'TCH-' + String(x.no).padStart(3, '0'), n: x.n, subj: x.subj || '', ph: x.ph || '', no: x.no })); render() }, er));
+      ['payments', 'info', 'cfg'].forEach(col => unsub.push(db.collection(col).onSnapshot(sn => { cloud = 1; LOADED.add(col); M[col] = {}; sn.docs.forEach(d => M[col][d.id] = d.data()); render() }, er)))
     }
   </script>
 </body>
